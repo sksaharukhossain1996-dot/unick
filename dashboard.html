@@ -641,7 +641,8 @@ input,select,textarea{background:var(--card2);border-color:#bccbe2}
 
 /* watermark also on the navy sign-in backdrop */
 body.loginopen::after{content:"";position:fixed;inset:0;z-index:15001;pointer-events:none;
- background-image:var(--wm);background-repeat:no-repeat;background-position:center;background-size:min(56vw,560px);opacity:.05}
+ background-image:var(--wm);background-repeat:no-repeat;background-position:center;background-size:min(56vw,560px);
+ filter:brightness(0) invert(1);opacity:.07}
 body.loginopen .win.login{position:fixed!important;z-index:15002}
 
 </style>
@@ -1361,7 +1362,7 @@ setTimeout(function(){
 function boot(){
   buildTopbar();buildSidebar();
   const style=document.createElement('style');
-  style.textContent='#desk::before{--wm:url("'+LOGO+'")}';
+  style.textContent=':root{--wm:url("'+LOGO+'")}#desk::before{--wm:url("'+LOGO+'")}';
   document.head.appendChild(style);
   /* re-render whatever the old shell opened (last window wins) */
   const wins=document.querySelectorAll('#desk .win');
