@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNICK DIGITAL SOLUTIONS — GST invoice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2240;--navy2:#162f52;--ink:#233043;--muted:#5b6676;--gold:#b8893b;--gold2:#e2bd78;--line:#e3e7ee;--cream:#fbf7ee}
+*{box-sizing:border-box}
+html,body{margin:0;background:#eef1f6;color:var(--ink);font-family:'Manrope',system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:14px}
+.appbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.appbar .t{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
+.btn{border:0;border-radius:10px;padding:12px 16px;font:700 14px/1 'Manrope',sans-serif;cursor:pointer;white-space:nowrap}
+@media(max-width:420px){.btn{padding:11px 12px;font-size:13px}.appbar .t{font-size:11px}}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.grid>div{min-width:0}
+@media(min-width:1000px){.grid{grid-template-columns:380px 1fr;align-items:start}}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(15,34,64,.08)}
+.card h2{margin:0 0 12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800}
+label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:500 14px/1.4 'Manrope',sans-serif;color:var(--ink);background:#fcfdff}
+input:focus,select:focus,textarea:focus{outline:2px solid #cfe0f7;border-color:#9dbde6}
+textarea{min-height:64px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:11px;color:#8a94a4;margin-top:6px;line-height:1.5}
+.printbar{position:sticky;bottom:0;background:rgba(238,241,246,.95);backdrop-filter:blur(6px);padding:10px 0;display:flex;gap:10px;justify-content:flex-end}
+
+/* ---------- the invoice sheet ---------- */
+.sheetwrap{overflow:hidden;width:100%;background:#fff;border-radius:14px;padding:0;box-shadow:0 1px 3px rgba(15,34,64,.08)}
+.sheet{width:210mm;min-height:297mm;background:#fff;color:var(--ink);display:flex;flex-direction:column;margin:0 auto;position:relative}
+@media(max-width:999px){
+  .sheetwrap{padding:0}
+  .sheet{transform-origin:top left;width:210mm}
+}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:8mm;background:linear-gradient(135deg,#162f52 0%,#0f2240 55%,#0b1a2b 100%);
+  padding:6.5mm 10mm;position:relative;overflow:hidden}
+.strip .wm{position:absolute;right:-6mm;bottom:-22mm;width:62mm;opacity:.05}
+.lock{display:flex;align-items:center;gap:4mm;position:relative;z-index:2}
+.lock svg{width:15mm;height:15mm;display:block}
+.lt b{display:block;font:400 8.4mm/.95 Georgia,'Times New Roman',serif;color:var(--gold2);letter-spacing:.14em;text-transform:uppercase}
+.lt .rule{height:.45mm;margin:1.5mm 0 1.4mm;background:linear-gradient(90deg,var(--gold2),rgba(226,189,120,0))}
+.lt small{display:block;font:700 2.2mm/1 'Manrope',sans-serif;letter-spacing:.40em;color:#fff;text-transform:uppercase}
+.strip .r{text-align:right;position:relative;z-index:2}
+.strip .r .t{font:400 6mm/1 Georgia,serif;color:#fff;letter-spacing:.06em;text-transform:uppercase}
+.strip .r .s{font-size:2.5mm;line-height:1.75;color:#c3cddb;margin-top:1.6mm}
+.strip .r .s b{color:var(--gold2)}
+.goldline{height:1.1mm;background:linear-gradient(90deg,#b8893b,#e2bd78 45%,#b8893b)}
+.sample{background:#8c1d1d;color:#fff;font-size:2.5mm;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:1.9mm 0}
+.body{flex:1;padding:8.5mm 13mm 0}
+.top{display:flex;gap:8mm;justify-content:space-between;align-items:flex-start}
+.billto{width:96mm}
+.lbl{font-size:2.1mm;font-weight:800;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin-bottom:2mm}
+.cname{font-size:4.1mm;font-weight:800;color:var(--navy);line-height:1.25;margin-bottom:1.6mm;white-space:pre-line}
+.caddr{font-size:2.9mm;line-height:1.65;color:#3a4658;white-space:pre-line}
+.cgst{font-size:2.7mm;color:var(--muted);margin-top:1.4mm}
+.cgst b{color:var(--navy)}
+table.meta{width:78mm;border-collapse:collapse}
+table.meta td{padding:1.25mm 0;font-size:2.75mm;vertical-align:top;border-bottom:.25mm solid #edf0f5}
+table.meta tr:last-child td{border-bottom:0}
+table.meta td:first-child{color:var(--muted);width:33mm}
+table.meta td:last-child{text-align:right;font-weight:700;color:var(--navy);font-size:2.6mm}
+h3.sec{font-size:2.1mm;font-weight:800;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin:7.5mm 0 2.2mm}
+table.items{width:100%;border-collapse:collapse}
+table.items th{background:var(--navy);color:#fff;font-size:2.35mm;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2.3mm 1.8mm;text-align:right}
+table.items th.l{text-align:left}
+table.items td{padding:2.6mm 1.8mm;font-size:2.75mm;border-bottom:.25mm solid var(--line);text-align:right;vertical-align:top;line-height:1.45}
+table.items td.l{text-align:left}
+table.items td.desc b{display:block;color:var(--navy);font-size:2.9mm;font-weight:700}
+table.items td.desc span{color:var(--muted);font-size:2.5mm}
+.mid{display:flex;justify-content:space-between;gap:8mm;margin-top:4.5mm;align-items:flex-start}
+.words{width:92mm;background:var(--cream);border-left:1.1mm solid var(--gold2);padding:3mm 3.5mm}
+.words .k{font-size:2.05mm;font-weight:800;letter-spacing:.2em;color:#8a6a2c;text-transform:uppercase}
+.words .v{font-size:2.8mm;font-weight:600;margin-top:1.2mm;line-height:1.5}
+table.tot{width:70mm;border-collapse:collapse}
+table.tot td{padding:1.35mm 0;font-size:2.75mm;color:#3a4658}
+table.tot td:last-child{text-align:right;font-weight:600;color:var(--navy)}
+table.tot tr.grand td{border-top:.35mm solid var(--navy);padding-top:2.2mm;font-size:3.7mm;font-weight:800;color:var(--navy)}
+.pay{display:flex;gap:5mm;margin-top:6mm}
+.pay .box{flex:1;border:.25mm solid var(--line);border-radius:1.6mm;padding:3mm 3.5mm;background:#fcfdff}
+.pay .box .k{font-size:2.05mm;font-weight:800;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:1.6mm}
+.pay .box .row{font-size:2.65mm;color:#3a4658;line-height:1.7;display:flex;justify-content:space-between;gap:3mm}
+.pay .box .row b{color:var(--navy);font-weight:700}
+.pay .box .note{font-size:2.4mm;color:#6b7688;line-height:1.5;margin-top:1.4mm}
+.terms{margin-top:5.5mm;font-size:2.45mm;color:var(--muted);line-height:1.65}
+.terms .k{font-size:2.05mm;font-weight:800;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:1.4mm}
+.terms ol{margin:0;padding-left:4.2mm}
+.terms li{margin-bottom:.9mm}
+.signrow{display:flex;justify-content:space-between;align-items:flex-end;margin-top:5mm;gap:10mm}
+.gen{font-size:2.3mm;color:#8a94a4;line-height:1.5;max-width:100mm}
+.sign{text-align:center;width:62mm}
+.sign .for{font-size:2.45mm;color:#3a4658;line-height:1.5}
+.sign .line{border-top:.3mm solid var(--navy);margin:9mm 0 1.6mm}
+.sign .who{font-size:2.7mm;font-weight:800;color:var(--navy)}
+.sign .role{font-size:2.3mm;color:var(--muted);margin-top:.6mm}
+.foot{margin-top:auto;background:#0b1a2b;color:#c3cddb;padding:4.2mm 13mm 4.6mm;display:flex;justify-content:space-between;gap:8mm;align-items:flex-end}
+.foot .l{font-size:2.35mm;line-height:1.75}
+.foot .l b{color:#fff;font-size:2.6mm;letter-spacing:.05em}
+.foot .l span{color:var(--gold2)}
+.foot .r{text-align:right;font-size:2.3mm;line-height:1.8;color:#9fb0c6}
+.foot .r b{color:var(--gold2)}
+
+@media print{
+  html,body{background:#fff;width:210mm;height:297mm;overflow:hidden}
+  .wrap{padding:0;max-width:none}
+  .appbar,.card,.printbar,.hint{display:none !important}
+  .grid{display:block}
+  .sheetwrap{box-shadow:none;border-radius:0;overflow:visible}
+  .sheet{width:210mm;height:296.8mm;min-height:0;overflow:hidden;transform:none !important}
+  @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="appbar">
+    <div class="t">UNICK invoice</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn ghost" id="sampleBtn" type="button">Load sample</button>
+      <button class="btn primary" id="printBtn" type="button">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="formCard">
+      <h2>Invoice details</h2>
+      <label for="f_no">Invoice number</label>
+      <input id="f_no" value="UNICK/26-27/001">
+      <div class="row2">
+        <div><label for="f_date">Invoice date</label><input id="f_date" type="date"></div>
+        <div><label for="f_due">Payment status</label>
+          <select id="f_paid"><option value="unpaid">Payment due</option><option value="paid">Paid</option></select></div>
+      </div>
+
+      <label for="f_client">Client name</label>
+      <input id="f_client" placeholder="M/s Example Traders">
+      <label for="f_addr">Client address</label>
+      <textarea id="f_addr" placeholder="Street, area&#10;City, State PIN"></textarea>
+      <div class="row2">
+        <div><label for="f_cgstin">Client GSTIN</label><input id="f_cgstin" placeholder="Leave blank if unregistered"></div>
+        <div><label for="f_state">Place of supply</label><select id="f_state"></select></div>
+      </div>
+      <div class="hint">Tax is CGST + SGST when the place of supply is West Bengal, IGST for any other state.</div>
+
+      <label for="f_desc">Service</label>
+      <input id="f_desc" placeholder="GST Registration — professional service fee">
+      <label for="f_detail">Description line (optional)</label>
+      <input id="f_detail" placeholder="Application preparation, filing support and follow-up">
+      <div class="row2">
+        <div><label for="f_sac">SAC</label><input id="f_sac" value="9982"></div>
+        <div><label for="f_qty">Qty</label><input id="f_qty" type="number" min="1" step="1" value="1"></div>
+      </div>
+      <div class="row2">
+        <div><label for="f_rate">Rate (₹)</label><input id="f_rate" type="number" min="0" step="0.01" value="1299"></div>
+        <div><label for="f_disc">Discount (₹)</label><input id="f_disc" type="number" min="0" step="0.01" value="0"></div>
+      </div>
+      <label for="f_round">Round total to nearest rupee</label>
+      <select id="f_round"><option value="yes">Yes</option><option value="no">No</option></select>
+      <div class="hint">Bank details, UPI and terms are fixed on the invoice. Nothing is saved or sent from this page.</div>
+    </div>
+
+    <div>
+      <div class="hint" style="margin:0 0 8px">Preview phone par chhota dikhega - Print / Save PDF se poora A4 page milta hai.</div>
+      <div class="sheetwrap">
+        <div class="sheet" id="sheet">
+          <div class="strip">
+            <div class="lock">
+              <svg viewBox="0 0 512 512" aria-label="UNICK Digital Solutions" role="img">
+                <defs>
+                  <radialGradient id="bg" cx=".3" cy=".2" r="1.1"><stop offset="0" stop-color="#21436f"/><stop offset=".55" stop-color="#0f2240"/><stop offset="1" stop-color="#060f1c"/></radialGradient>
+                  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7b0"/><stop offset=".35" stop-color="#e2bd78"/><stop offset=".7" stop-color="#b8893b"/><stop offset="1" stop-color="#7d5a1e"/></linearGradient>
+                  <linearGradient id="goldD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9983f"/><stop offset=".6" stop-color="#94692a"/><stop offset="1" stop-color="#5f4116"/></linearGradient>
+                </defs>
+                <rect x="8" y="8" width="496" height="496" rx="120" fill="url(#bg)"/>
+                <rect x="22" y="22" width="468" height="468" rx="108" fill="none" stroke="url(#gold)" stroke-width="5"/>
+                <path d="M146 176V300a110 110 0 0 0 220 0V176H302V300a46 46 0 0 1-92 0V176Z" fill="url(#gold)"/>
+                <path d="M302 176H366V300a110 110 0 0 1-110 110v-64a46 46 0 0 0 46-46Z" fill="url(#goldD)"/>
+                <path d="M256 104L296 148L256 212L216 148Z" fill="url(#gold)"/>
+                <path d="M256 104L296 148H256Z" fill="#fff4d2"/>
+                <path d="M256 104L216 148H256Z" fill="#f0d08a"/>
+                <path d="M256 212L296 148H256Z" fill="#a9792c"/>
+                <path d="M256 212L216 148H256Z" fill="#cf9f4c"/>
+              </svg>
+              <div class="lt"><b>Unick</b><div class="rule"></div><small>Digital Solutions</small></div>
+            </div>
+            <div class="r">
+              <div class="t">Tax Invoice</div>
+              <div class="s"><b>GSTIN 19AODPH1519N1ZS</b> · UNICK DIGITAL E-COMMERCE SOLUTIONS<br>
+              unickdigitalsolutions@gmail.com · +91 98454 85437 · unick.udecs.store</div>
+            </div>
+          </div>
+          <div class="goldline"></div>
+          <div class="sample" id="sampleBand" style="display:none">Sample / test invoice · not valid for GST input credit</div>
+
+          <div class="body">
+            <div class="top">
+              <div class="billto">
+                <div class="lbl">Bill to</div>
+                <div class="cname" id="v_client">Client name</div>
+                <div class="caddr" id="v_addr">Client address</div>
+                <div class="cgst">GSTIN: <b id="v_cgstin">Unregistered</b></div>
+              </div>
+              <table class="meta">
+                <tr><td>Invoice No.</td><td id="v_no">UNICK/26-27/001</td></tr>
+                <tr><td>Invoice Date</td><td id="v_date">—</td></tr>
+                <tr><td>Place of Supply</td><td id="v_pos">West Bengal (19)</td></tr>
+                <tr><td>Reverse Charge</td><td>No</td></tr>
+                <tr><td>Service Accounting Code</td><td id="v_sac">9982</td></tr>
+                <tr><td>Payment</td><td id="v_paid">Due</td></tr>
+              </table>
+            </div>
+
+            <h3 class="sec">Service details</h3>
+            <table class="items">
+              <thead><tr>
+                <th class="l" style="width:7mm">#</th>
+                <th class="l">Description of service</th>
+                <th style="width:14mm">SAC</th>
+                <th style="width:9mm">Qty</th>
+                <th style="width:17mm">Rate</th>
+                <th style="width:19mm">Taxable</th>
+                <th id="th_t1" style="width:18mm">CGST</th>
+                <th id="th_t2" style="width:18mm">SGST</th>
+                <th style="width:21mm">Amount</th>
+              </tr></thead>
+              <tbody id="v_rows"></tbody>
+            </table>
+
+            <div class="mid">
+              <div class="words"><div class="k">Amount in words</div><div class="v" id="v_words">—</div></div>
+              <table class="tot">
+                <tr><td>Taxable value</td><td id="v_taxable">₹ 0.00</td></tr>
+                <tr><td id="lbl_t1">CGST @ 9%</td><td id="v_t1">₹ 0.00</td></tr>
+                <tr><td id="lbl_t2">SGST @ 9%</td><td id="v_t2">₹ 0.00</td></tr>
+                <tr id="row_round" style="display:none"><td>Round off</td><td id="v_round">+0.00</td></tr>
+                <tr class="grand"><td>Total payable</td><td id="v_total">₹ 0.00</td></tr>
+              </table>
+            </div>
+
+            <h3 class="sec">Payment details</h3>
+            <div class="pay">
+              <div class="box">
+                <div class="k">Bank transfer · NEFT / RTGS / IMPS</div>
+                <div class="row"><span>Account name</span><b>UNICK DIGITAL SOLUTIONS</b></div>
+                <div class="row"><span>Account number</span><b>94262550UNICK</b></div>
+                <div class="row"><span>IFSC</span><b>UTIB0CCH274</b></div>
+                <div class="row"><span>Bank</span><b>Axis Bank (Cashfree virtual account)</b></div>
+              </div>
+              <div class="box">
+                <div class="k">UPI</div>
+                <div class="row"><span>UPI ID</span><b>unickdigitaleqr.payu@indus</b></div>
+                <div class="row"><span>Payee name</span><b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b></div>
+                <div class="note">Bank account takes NEFT / RTGS / IMPS only. For UPI use only the PayU UPI ID shown here. Share the UTR or reference after paying.</div>
+              </div>
+            </div>
+
+            <div class="terms">
+              <div class="k">Terms</div>
+              <ol>
+                <li>Service fees are professional charges. Government fees, portal charges and third-party costs are billed separately at actuals.</li>
+                <li>Work starts after the payment is confirmed. The timeline for each service is shared in writing before you pay.</li>
+                <li>Cancellation and refund follow the written terms for this service, shared before payment.</li>
+                <li>Subject to jurisdiction of Purba Medinipur, West Bengal.</li>
+              </ol>
+            </div>
+
+            <div class="signrow">
+              <div class="gen">This is a computer-generated invoice issued by UNICK DIGITAL E-COMMERCE SOLUTIONS under GSTIN 19AODPH1519N1ZS.<br>
+                Service fees are professional charges; government and third-party fees are billed separately at actuals.</div>
+              <div class="sign">
+                <div class="for">For <b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b></div>
+                <div class="line"></div>
+                <div class="who">Authorised Signatory</div>
+                <div class="role">UNICK DIGITAL SOLUTIONS</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="foot">
+            <div class="l"><b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b><br>
+              Garpurusottampur, Pratappur, Bahirgram, Purba Medinipur, West Bengal 721152, India<br>
+              <span>GSTIN 19AODPH1519N1ZS</span> · PAN AODPH1519N · unickdigitalsolutions@gmail.com · +91 98454 85437</div>
+            <div class="r"><b>unick.udecs.store</b><br>Tax invoice · <span id="v_no2">UNICK/26-27/001</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="printbar"><button class="btn primary" id="printBtn2" type="button">Print / Save PDF</button></div>
+</div>
+
+<script>
+(function(){
+  var STATES = [["West Bengal","19"],["Andhra Pradesh","37"],["Arunachal Pradesh","12"],["Assam","18"],["Bihar","10"],["Chandigarh","04"],["Chhattisgarh","22"],["Delhi","07"],["Goa","30"],["Gujarat","24"],["Haryana","06"],["Himachal Pradesh","02"],["Jammu and Kashmir","01"],["Jharkhand","20"],["Karnataka","29"],["Kerala","32"],["Madhya Pradesh","23"],["Maharashtra","27"],["Manipur","14"],["Meghalaya","17"],["Mizoram","15"],["Nagaland","13"],["Odisha","21"],["Puducherry","34"],["Punjab","03"],["Rajasthan","08"],["Sikkim","11"],["Tamil Nadu","33"],["Telangana","36"],["Tripura","16"],["Uttar Pradesh","09"],["Uttarakhand","05"],["Other / outside India","96"]];
+  var ONES=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+  var TENS=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+  function two(n){if(n<20)return ONES[n];var t=Math.floor(n/10),o=n%10;return TENS[t]+(o?" "+ONES[o]:"");}
+  function three(n){var h=Math.floor(n/100),r=n%100,out=[];if(h)out.push(ONES[h]+" Hundred");if(r)out.push(two(r));return out.join(" ");}
+  function words(n){n=Math.round(n);if(!n)return "Zero";var p=[],c,l,t;
+    c=Math.floor(n/10000000);n=n%10000000;l=Math.floor(n/100000);n=n%100000;t=Math.floor(n/1000);n=n%1000;
+    if(c)p.push(words(c)+" Crore");if(l)p.push(two(l)+" Lakh");if(t)p.push(two(t)+" Thousand");if(n)p.push(three(n));
+    return p.join(" ");}
+  function rupeesWords(v){var r=Math.floor(v),pa=Math.round((v-r)*100),s="Rupees "+words(r);if(pa)s+=" and "+two(pa)+" Paise";return s+" Only";}
+  function money(v){return "₹ "+v.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function el(id){return document.getElementById(id);}
+
+  var sel=el("f_state");
+  STATES.forEach(function(s){var o=document.createElement("option");o.value=s[1];o.textContent=s[0]+" ("+s[1]+")";sel.appendChild(o);});
+  sel.value="19";
+
+  function fmtDate(v){ if(!v) return "—"; var d=new Date(v+"T00:00:00");
+    return d.toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"}); }
+
+  function render(){
+    var qty=Math.max(1,parseFloat(el("f_qty").value)||1);
+    var rate=parseFloat(el("f_rate").value)||0;
+    var disc=parseFloat(el("f_disc").value)||0;
+    var taxable=Math.max(0,qty*rate-disc);
+    var state=sel.value, stateName=sel.options[sel.selectedIndex].text;
+    var intra = state==="19";
+    var t1=intra?9:18, t2=intra?9:0;
+    var a1=Math.round(taxable*t1)/100, a2=intra?Math.round(taxable*t2)/100:0;
+    var gross=taxable+a1+a2;
+    var total = el("f_round").value==="yes" ? Math.round(gross) : Math.round(gross*100)/100;
+    var roundOff = Math.round((total-gross)*100)/100;
+
+    el("v_client").textContent = el("f_client").value.trim() || "Client name";
+    el("v_addr").textContent = el("f_addr").value.trim() || "Client address";
+    el("v_cgstin").textContent = el("f_cgstin").value.trim() || "Unregistered";
+    el("v_no").textContent = el("f_no").value.trim() || "—";
+    el("v_no2").textContent = el("f_no").value.trim() || "—";
+    el("v_date").textContent = fmtDate(el("f_date").value);
+    el("v_pos").textContent = stateName;
+    el("v_sac").textContent = el("f_sac").value.trim() || "9982";
+    el("v_paid").textContent = el("f_paid").value==="paid" ? "Paid" : "Due";
+
+    var desc = el("f_desc").value.trim() || "Professional service fee";
+    var detail = el("f_detail").value.trim();
+    el("v_rows").innerHTML = '<tr><td class="l">1</td><td class="l desc"><b>'+esc(desc)+'</b><span>'+esc(detail)+'</span></td>'+
+      '<td>'+esc(el("f_sac").value.trim()||"9982")+'</td><td>'+qty+'</td><td>'+money(rate)+'</td><td>'+money(taxable)+'</td>'+
+      '<td>'+money(a1)+'<br><span style="color:#8a94a4;font-size:2.3mm">'+t1+'%</span></td>'+
+      (intra?'<td>'+money(a2)+'<br><span style="color:#8a94a4;font-size:2.3mm">'+t2+'%</span></td>':'')+
+      '<td><b>'+money(taxable+a1+a2)+'</b></td></tr>';
+
+    el("th_t1").textContent = intra?"CGST":"IGST";
+    if(intra){ el("th_t2").style.display=""; } else { el("th_t2").style.display="none"; }
+    el("lbl_t1").textContent = (intra?"CGST @ 9%":"IGST @ 18%");
+    el("lbl_t2").style.display = intra?"":"none";
+    el("v_t2").style.display = intra?"":"none";
+    el("v_taxable").textContent = money(taxable);
+    el("v_t1").textContent = money(a1);
+    el("v_t2").textContent = money(a2);
+    el("v_total").textContent = money(total);
+    el("v_words").textContent = rupeesWords(total);
+    if(Math.abs(roundOff)>=0.005){ el("row_round").style.display=""; el("v_round").textContent=(roundOff>0?"+":"−")+Math.abs(roundOff).toFixed(2); }
+    else { el("row_round").style.display="none"; }
+
+    el("sampleBand").style.display = (el("f_no").value||"").toUpperCase().indexOf("TEST")>=0 ? "" : "none";
+    fitSheet();
+  }
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+  function fitSheet(){
+    var sheet=el("sheet"), wrap=sheet.parentElement;
+    var avail = Math.min(window.innerWidth, 1180) - 28;
+    var scale = Math.min(1, avail/793.7); // 210mm at 96dpi
+    if(scale < 0.999){
+      sheet.style.transform="scale("+scale+")";
+      wrap.style.height=(sheet.offsetHeight*scale)+"px";
+    } else {
+      sheet.style.transform=""; wrap.style.height="";
+    }
+  }
+  window.addEventListener("resize", fitSheet);
+
+  ["f_no","f_date","f_paid","f_client","f_addr","f_cgstin","f_state","f_desc","f_detail","f_sac","f_qty","f_rate","f_disc","f_round"].forEach(function(id){
+    el(id).addEventListener("input", render);
+    el(id).addEventListener("change", render);
+  });
+
+  var today=new Date();
+  var pad=function(n){return (n<10?"0":"")+n;};
+  el("f_date").value = today.getFullYear()+"-"+pad(today.getMonth()+1)+"-"+pad(today.getDate());
+  el("f_date").setAttribute("max","2099-12-31");
+
+  el("sampleBtn").addEventListener("click", function(){
+    el("f_no").value="UNICK/26-27/TEST-01";
+    el("f_client").value="TEST CLIENT (SAMPLE ENTRY)";
+    el("f_addr").value="12, Sample Road, Salt Lake\nKolkata, West Bengal 700091, India";
+    el("f_cgstin").value="";
+    sel.value="19";
+    el("f_desc").value="GST Registration — professional service fee";
+    el("f_detail").value="Application preparation, document check, filing support and follow-up until GSTIN is issued";
+    el("f_sac").value="9982"; el("f_qty").value=1; el("f_rate").value=1299; el("f_disc").value=0;
+    el("f_round").value="yes"; el("f_paid").value="unpaid";
+    render();
+  });
+
+  // optional prefill from the link: ?no=&name=&addr=&gstin=&state=&desc=&detail=&sac=&qty=&rate=&disc=&paid=
+  var P=new URLSearchParams(location.search);
+  [["no","f_no"],["name","f_client"],["addr","f_addr"],["gstin","f_cgstin"],["state","f_state"],
+   ["desc","f_desc"],["detail","f_detail"],["sac","f_sac"],["qty","f_qty"],["rate","f_rate"],
+   ["disc","f_disc"],["paid","f_paid"]].forEach(function(pair){
+    var v=P.get(pair[0]); if(v!==null && el(pair[1])) el(pair[1]).value=v;
+  });
+
+  el("printBtn").addEventListener("click", function(){ window.print(); });
+  el("printBtn2").addEventListener("click", function(){ window.print(); });
+
+  render();
+})();
+</script>
+<script>
+(function(){
+  function q(k,d){var v=new URLSearchParams(location.search).get(k);return v===null?d:v;}
+  function set(id,v){var e=document.getElementById(id);if(!e)return;e.value=v;
+    e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}
+  setTimeout(function(){
+    var no=q('no',''), dt=q('date',''), name=q('name',''), addr=q('addr',''), gstin=q('gstin','');
+    var desc=q('desc',''), detail=q('detail',''), sac=q('sac','9982'), rate=q('rate','0');
+    var paid=q('paid','unpaid'), pos=q('pos','19'), disc=q('disc','0');
+    if(no) set('f_no',no);
+    if(dt) set('f_date',dt);
+    if(name) set('f_client',name);
+    if(addr) set('f_addr',addr);
+    set('f_cgstin',gstin);
+    if(desc) set('f_desc',desc);
+    set('f_detail',detail);
+    set('f_sac',sac);
+    set('f_rate',rate);
+    set('f_qty','1');
+    set('f_disc',disc);
+    set('f_state',pos);
+    set('f_paid',paid);
+    var s=document.getElementById('f_state'); if(s){s.value=pos;s.dispatchEvent(new Event('change',{bubbles:true}));}
+    if(q('print','0')==='1'){setTimeout(function(){window.print()},350);}
+    document.title=no?('Tax Invoice '+no):'Tax Invoice';
+  },250);
+})();
+</script></body>
+</html>
