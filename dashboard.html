@@ -645,6 +645,15 @@ body.loginopen::after{content:"";position:fixed;inset:0;z-index:15001;pointer-ev
  filter:brightness(0) invert(1);opacity:.07}
 body.loginopen .win.login{position:fixed!important;z-index:15002}
 
+/* drawer close button (mobile drawer + any overlay panel) */
+@media(min-width:861px){#menu{position:relative}}
+#menu .sbrand{padding-right:48px}
+#menuClose{position:absolute;top:8px;right:8px;width:40px;height:40px;min-width:40px;min-height:40px;
+ display:none;place-items:center;padding:0;line-height:1;font-size:18px;font-weight:700;
+ color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);border-radius:10px;cursor:pointer;z-index:5}
+#menuClose:hover{background:rgba(255,255,255,.24)}
+@media(max-width:860px){#menuClose{display:grid}}
+
 </style>
 <script>
 /* ================= UNICK Management v2 — Classic Elite shell ================= */
@@ -684,6 +693,11 @@ function buildTopbar(){
    +'<div class="uchip" id="uchip">'+(MODE==='demo'?'Demo':'Live')+'</div>';
   document.body.insertBefore(t,document.body.firstChild);
   q('#navbtn').onclick=()=>document.body.classList.toggle('navopen');
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'||e.key==='Esc'){
+      if(document.body.classList.contains('navopen')){document.body.classList.remove('navopen');}
+    }
+  });
   q('#backbtn').onclick=()=>back();
   q('#gsearch').addEventListener('keydown',e=>{if(e.key==='Enter'){globalSearch(e.target.value)}});
 }
@@ -691,7 +705,8 @@ function buildTopbar(){
 /* ---------- sidebar ---------- */
 function buildSidebar(){
   const el=q('#menu');if(!el)return;
-  let h='<div class="sbrand"><img src="'+LOGO+'"><div><b>UNICK</b><span>Management software</span></div></div>';
+  let h='<button id="menuClose" aria-label="Close menu" title="Close menu">✕</button>'
+   +'<div class="sbrand"><img src="'+LOGO+'"><div><b>UNICK</b><span>Management software</span></div></div>';
   MENU.forEach(function(g){
     const title=g[0],items=g[1];
     if(title==='Window'||title==='Help')return;
@@ -708,6 +723,8 @@ function buildSidebar(){
    +'<a class="sitem" data-k="about" onclick="run(\'about\')"><i>'+icon('about')+'</i><span>About</span></a>';
   h+='<div class="sfoot">v2.0 · Classic Elite<br>'+(MODE==='demo'?'Demo data — nothing saved':'Live — changes save instantly')+'</div>';
   el.innerHTML=h;
+  var mc=document.getElementById('menuClose');
+  if(mc){mc.onclick=function(){document.body.classList.remove('navopen');};}
 }
 
 /* ---------- page stack ---------- */
