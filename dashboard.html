@@ -1390,6 +1390,17 @@ setTimeout(function(){
   try{ if(typeof loadPDF==='function') loadPDF().catch(function(){}) }catch(e){}
 },4000);
 
+/* keep the Home totals right when the client list finishes loading after first paint */
+(function(){
+  var last=null;
+  setInterval(function(){
+    var w=document.getElementById('w-home');
+    if(!w||!w.r) return;
+    var sig=(clReady()?clCount():-1);
+    if(sig!==last){ last=sig; if(sig>=0){ try{ paint(w); }catch(e){} } }
+  },1200);
+})();
+
 /* ---------- boot ---------- */
 function boot(){
   buildTopbar();buildSidebar();
