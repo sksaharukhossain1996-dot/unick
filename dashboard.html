@@ -653,6 +653,9 @@ body.loginopen .win.login{position:fixed!important;z-index:15002}
 #menuClose:hover{background:rgba(255,255,255,.24)}
 @media(max-width:860px){#menuClose{display:grid}#menu .sbrand{padding-right:48px}}
 
+/* KPI sub-line (breakdown under a headline number) */
+.kpi small{display:block;font-size:10.5px;line-height:1.3;color:var(--mut);margin-top:3px;font-weight:600}
+
 </style>
 <script>
 /* ================= UNICK Management v2 — Classic Elite shell ================= */
@@ -679,6 +682,18 @@ const SVG={
 };
 function icon(k,size){const v=SVG[k]||SVG.about;const n=size||16;
   return '<svg viewBox="0 0 24 24" width="'+n+'" height="'+n+'" aria-hidden="true"><path d="'+v[1]+'" fill="'+v[0]+'"/></svg>';}
+
+
+/* client-list rows (the second source inside the Leads tab) */
+function clCount(){
+  try{
+    if(typeof CL!=='undefined' && CL && typeof CL.length==='number') return CL.length;
+  }catch(e){}
+  return 0;
+}
+function clReady(){
+  try{ return typeof clState!=='undefined' && clState==='ready'; }catch(e){ return false; }
+}
 
 /* ---------- top bar ---------- */
 function buildTopbar(){
@@ -853,12 +868,13 @@ window.homeHtml=function(){
   const pend=L.reduce(function(s,l){return s+Math.max((+l.quotedAmount||0)-(+l.receivedAmount||0),0)},0);
   const recv=L.reduce(function(s,l){return s+(+l.receivedAmount||0)},0);
   const todayFu=L.filter(function(l){return l.followUp===today()}).length;
-  const kpi=function(label,val,cls){return '<div class="kpi"><span>'+label+'</span><b'+(cls?' class="'+cls+'"':'')+'>'+val+'</b></div>'};
+  const kpi=function(label,val,cls,sub){return '<div class="kpi"><span>'+label+'</span><b'+(cls?' class="'+cls+'"':'')+'>'+val+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div>'};
   const qb=function(ic,title,sub,fn){return '<button class="qbtn" onclick="'+fn+'"><i>'+icon(ic,22)+'</i><b>'+title+'</b><small>'+sub+'</small></button>'};
   const recent=L.slice().sort(function(a,b){return (b.createdAt||'')>(a.createdAt||'')?1:-1}).slice(0,6);
   return '<div class="kpis">'
-     +kpi('Total leads',L.length)
-     +kpi('New leads',L.filter(function(l){return l.status==='New leads'}).length)
+     +kpi('Total leads',clReady()?(L.length+clCount()):L.length,null,
+          clReady()?(L.length+' website \u00b7 '+clCount().toLocaleString('en-IN')+' client list'):'website enquiries')
+     +kpi('New enquiries',L.filter(function(l){return l.status==='New leads'}).length)
      +kpi('Follow-ups today',todayFu)
      +kpi('Payments pending',inr(pend))
      +kpi('Received',inr(recv))
@@ -1076,7 +1092,7 @@ window.stat=function(){
   el.innerHTML='<span class="st-brand"><img src="'+LOGO+'">'+CO.n+'</span>'
    +'<span>GSTIN '+CO.g+'</span>'
    +'<span>Period 1 · '+FY+'</span>'
-   +'<span>Leads '+L.length+'</span>'
+   +'<span>Leads '+(clReady()?(L.length+clCount()):L.length)+'</span>'
    +'<span>New '+L.filter(function(l){return l.status==='New leads'}).length+'</span>'
    +'<span>Follow-ups today '+fu+'</span>'
    +'<span>Pending '+inr(pend)+'</span>'
