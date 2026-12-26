@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Panel - UNICK Digital Solutions</title>
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="UNICK Digital Solutions - Customer Panel">
+<meta property="og:description" content="Billing, documents and service status for UNICK customers.">
+<meta property="og:image" content="https://unick.udecs.store/og-image.png">
+<meta name="theme-color" content="#0f2240">
+<style>
+:root{--navy:#0f2240;--navy2:#16305a;--navy3:#1d3c6e;--gold:#c9a227;--gold2:#e2bd78;--ink:#16233a;--line:#c9d2e0;--bg:#dfe4ec;--panel:#f4f7fb}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);font:13px/1.35 "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);padding:10px}
+.win{max-width:1440px;margin:0 auto;background:#fff;border:1px solid #93a5bf;border-radius:7px;box-shadow:0 12px 34px rgba(15,34,64,.22);overflow:hidden;display:flex;flex-direction:column;min-height:calc(100vh - 20px)}
+.tbar{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;padding:6px 10px;font-weight:600}
+.tbar .dot{width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}
+.tbar .t{flex:1;font-size:13px}
+.tbar .wbtn{display:flex;gap:6px}
+.tbar .wbtn i{width:22px;height:18px;border:1px solid rgba(255,255,255,.5);border-radius:3px;display:grid;place-items:center;font-style:normal;font-size:10px;cursor:default}
+.menu{display:flex;align-items:center;gap:14px;background:#e8edf5;border-bottom:1px solid var(--line);padding:4px 10px;font-size:12px;color:#2f4059}
+.menu span.m{font-weight:600;cursor:default}
+.menu .tabs{margin-left:auto;display:flex;gap:2px}
+.menu .tabs button{border:1px solid var(--line);background:#f3f6fb;padding:3px 14px;font:inherit;font-weight:600;color:#3a4a63;border-radius:4px;cursor:pointer}
+.menu .tabs button.on{background:#fff;color:var(--navy);box-shadow:0 -2px 0 var(--gold) inset}
+.body{display:flex;flex:1;min-height:0}
+.side{width:186px;flex:0 0 186px;background:linear-gradient(180deg,#16305a,#0f2240);color:#dbe5f5;padding:8px 0;display:flex;flex-direction:column}
+.side .brand{display:flex;align-items:center;gap:8px;padding:6px 12px 12px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:6px}
+.side .brand .b{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1f04;display:grid;place-items:center;font-weight:800}
+.side .brand div{font-size:11px;line-height:1.2}
+.side .brand b{display:block;color:#fff;font-size:12px;letter-spacing:.4px}
+.side .grp{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#8fa6c8;padding:8px 12px 4px}
+.side button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:#dbe5f5;font:inherit;padding:7px 12px;cursor:pointer;border-left:3px solid transparent}
+.side button:hover{background:rgba(255,255,255,.07)}
+.side button.on{background:rgba(255,255,255,.12);border-left-color:var(--gold);color:#fff;font-weight:700}
+.side .foot{margin-top:auto;padding:10px 12px;font-size:10px;color:#93a8c7;border-top:1px solid rgba(255,255,255,.12)}
+.main{flex:1;min-width:0;overflow:auto;background:#fff}
+.view{display:none}
+.view.on{display:block}
+.vbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel);border-bottom:1px solid var(--line);padding:7px 10px}
+.vbar h3{margin:0;font-size:13px;color:var(--navy);letter-spacing:.3px;flex:1}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:700;padding:5px 12px;border-radius:4px;cursor:pointer;font-size:12px}
+.btn:hover{background:var(--navy3)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1f04;border-color:var(--gold)}
+.btn.lite{background:#fff;color:var(--navy);border-color:#a9b8cd}
+.f{display:flex;flex-direction:column;gap:3px}
+.f label{font-size:10px;font-weight:700;color:#4a5a75;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{font:inherit;color:var(--ink);border:1px solid #b7c3d4;border-radius:4px;padding:5px 7px;background:#fff;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(201,162,39,.45);border-color:var(--gold)}
+input[readonly]{background:#eef2f7;color:#33445f;font-weight:600}
+.dwrap{display:flex;gap:4px}
+.dwrap input{flex:1}
+.calbtn{border:1px solid #b7c3d4;background:#fff;border-radius:4px;padding:0 7px;cursor:pointer;color:var(--navy)}
+.bar{display:flex;gap:6px;align-items:center}
+.bar input{flex:1}
+.chk{display:flex;align-items:center;gap:5px;font-weight:600;color:#33445f;white-space:nowrap}
+.gridwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th{background:linear-gradient(180deg,#f2f5fa,#e3e9f2);color:#31415c;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;padding:6px;border-bottom:1px solid var(--line);border-right:1px solid #e0e6ef;text-align:left}
+td{border-bottom:1px solid #e6ebf3;border-right:1px solid #eef2f7;padding:0}
+td.pad{padding:6px 7px;font-size:12.5px}
+td input{border:0;border-radius:0;width:100%;padding:6px;background:transparent}
+tbody tr.sel{background:#e8f0ff}
+tbody tr.sel td input{background:#e8f0ff}
+tbody tr:hover{background:#f4f8ff}
+.num{text-align:right}
+td.num input{text-align:right}
+.idx{width:32px;text-align:center;font-weight:700;color:#5a6b86;background:#f7f9fc}
+.del{width:32px;text-align:center}
+.del button{border:0;background:transparent;color:#b0343c;font-weight:800;cursor:pointer}
+tfoot td{background:#f2f5fa;font-weight:700;border-top:1px solid var(--line);padding:6px}
+tfoot input{border:1px solid #cfd8e6;text-align:right;background:#fff;padding:4px 6px}
+.topbar{display:grid;grid-template-columns:minmax(200px,1.3fr) auto minmax(140px,.65fr) minmax(230px,1.3fr) auto;gap:8px;align-items:end;padding:9px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.panes{display:grid;grid-template-columns:1.15fr 1fr 1.05fr;border-top:1px solid var(--line)}
+.pane{padding:9px 11px;border-right:1px solid var(--line)}
+.pane:last-child{border-right:0}
+.pane h4{margin:0 0 7px;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--gold)}
+.row{display:grid;grid-template-columns:88px 1fr;gap:6px;align-items:center;margin-bottom:5px}
+.row>label{font-size:11px;font-weight:700;color:#4a5a75}
+.ledger{font-weight:700;color:var(--navy)}
+.sumrow{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;margin-bottom:5px;font-weight:600;color:#33445f;font-size:12px}
+.sumrow input{text-align:right;font-weight:700;padding:4px 6px}
+.net{display:grid;grid-template-columns:1fr 128px;gap:8px;align-items:center;margin-top:8px;font-weight:800;color:var(--navy);font-size:14px}
+.net .val{background:linear-gradient(180deg,#fff8e3,#ffe9ab);border:1px solid var(--gold);border-radius:5px;padding:7px 9px;text-align:right;font-size:19px;color:#2a1f04}
+.actions{display:flex;flex-wrap:wrap;gap:7px;padding:9px 10px;background:var(--panel);border-top:1px solid var(--line)}
+.actions .btn{flex:1 1 130px;min-width:118px;text-align:center;padding:7px 8px}
+.actions .btn.cancel{background:#fff;color:#b0343c;border-color:#d9a3a7}
+.actions .btn.cash{background:#1f6b45;border-color:#1f6b45}
+.actions .btn.card{background:#2a4f8a;border-color:#2a4f8a}
+.actions .btn.credit{background:#6b3f8a;border-color:#6b3f8a}
+.actions .btn.checkout{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1f04;border-color:var(--gold)}
+.actions .btn.upi{background:#0f6f7a;border-color:#0f6f7a}
+.status{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--navy);color:#e8eefb;padding:6px 12px;font-size:11.5px;border-top:1px solid #081a33}
+.status b{color:var(--gold2)}
+.hint{color:#7c8798;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:9px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.stat{border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:7px 9px}
+.stat b{display:block;font-size:19px;color:var(--navy);line-height:1.1}
+.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:#5b6b85}
+.tbl{width:100%;border-collapse:collapse;min-width:520px}
+.tbl th{background:#eef2f8;font-size:10.5px}
+.tbl td{padding:6px 8px;font-size:12.5px;border-right:1px solid #eef2f7}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10.5px;font-weight:700;border:1px solid}
+.badge.ok{background:#e6f4ec;color:#1f6b45;border-color:#a9d4bb}
+.badge.pend{background:#fdf3e0;color:#8a5a10;border-color:#e8cd9a}
+.badge.prog{background:#e8f0ff;color:#2a4f8a;border-color:#b6c8e8}
+.sect{padding:9px 10px;border-bottom:1px solid var(--line)}
+.sect h4{margin:0 0 7px;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:#4a5a75}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
+.formgrid .f.wide{grid-column:span 2}
+.drop{border:1px dashed #a9b8cd;border-radius:5px;background:var(--panel);padding:14px;text-align:center;color:#5b6b85;font-size:12px}
+.drop b{display:block;color:var(--navy);margin-bottom:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+@media (max-width:900px){
+ .vbar h3{flex:1 1 100%;font-size:12.5px}
+ body{padding:5px}
+ .win{min-height:calc(100vh - 10px)}
+ .tbar .wbtn{display:none}
+ .menu{overflow-x:auto;gap:10px;white-space:nowrap}
+ .menu .tabs{margin-left:0}
+ .body{flex-direction:column}
+ .side{width:auto;flex:none;display:grid;grid-template-columns:1fr 1fr;padding:0;border-bottom:2px solid var(--gold)}
+ .side button{width:auto;padding:8px 10px;font-size:12px}
+ .side .brand,.side .grp,.side .foot{display:none}
+ .side button{border-left:0;border-bottom:3px solid transparent;white-space:nowrap;padding:9px 12px;font-size:12px}
+ .side button.on{border-left:0;border-bottom-color:var(--gold)}
+ .topbar{grid-template-columns:1fr 1fr}
+ .topbar .span2{grid-column:1/-1}
+ .panes{grid-template-columns:1fr}
+ .pane{border-right:0;border-bottom:1px solid var(--line)}
+ .actions .btn{flex:1 1 45%;font-size:12px}
+ .stats{grid-template-columns:1fr 1fr}
+ .formgrid{grid-template-columns:1fr}
+ .formgrid .f.wide{grid-column:span 1}
+ .two{grid-template-columns:1fr}
+}
+</style>
+<style>
+.gate{position:fixed;inset:0;background:rgba(9,20,36,.86);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.gate .box{background:#fff;border-radius:8px;max-width:420px;padding:22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.gate h2{margin:0 0 8px;color:#0f2240;font-size:18px}
+.gate p{margin:0 0 14px;color:#4a5a75;font-size:13px;line-height:1.6}
+.empty{padding:16px;color:#7c8798;font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#0f2240;color:#fff;padding:9px 16px;border-radius:6px;font-size:12.5px;opacity:0;transition:.2s;z-index:60;border-left:3px solid #c9a227}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tag{font-size:11px;color:#7c8798}
+@media print{.side,.menu,.tbar,.actions,.status,.vbar{display:none}}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="tbar"><span class="dot"></span><span class="t">Point Of Sale (POS) - UNICK Digital Solutions - Customer Panel</span>
+    <span class="wbtn"><i>_</i><i>&#9744;</i><i>&#10005;</i></span></div>
+  <div class="menu">
+    <span class="m">File</span><span class="m">Edit</span><span class="m">View</span><span class="m">Reports</span><span class="m">Tools</span><span class="m">Help</span>
+    <span class="tabs"><button class="on" id="tabEntry" onclick="showView('entry')">Entry</button><button id="tabSearch" onclick="showView('bills')">Search</button></span>
+  </div>
+
+  <div class="body">
+    <aside class="side">
+      <div class="brand"><span class="b">U</span><div><b>UNICK</b>Digital Solutions</div></div>
+      <div class="grp">Billing</div>
+      <button class="on" data-v="entry" onclick="showView('entry')">New Entry F1</button>
+      <button data-v="dashboard" onclick="showView('dashboard')">Dashboard</button>
+      <button data-v="bills" onclick="showView('bills')">Bills</button>
+      <div class="grp">My account</div>
+      <button data-v="documents" onclick="showView('documents')">Documents</button>
+      <button data-v="services" onclick="showView('services')">Service status</button>
+      <button data-v="logosig" onclick="showView('logosig')">Logo &amp; signature</button>
+      <button data-v="profile" onclick="showView('profile')">Profile</button>
+      <div class="foot">UNICK DIGITAL SOLUTIONS<br>GSTIN 19AODPH1519N1ZS<br>WhatsApp +91 98454 85437</div>
+    </aside>
+
+    <main class="main">
+      <div class="view on" id="v-entry">
+        <div class="topbar">
+          <div class="f"><label>Customer</label><input id="custName" list="custList" placeholder="Search customer name or mobile"><datalist id="custList"></datalist></div>
+          <div class="f"><label>Bill Date</label><div class="dwrap"><input id="billDate" class="d" placeholder="DD/MM/YYYY"><button class="calbtn" data-for="billDate">&#128197;</button></div></div>
+          <div class="f"><label>Bill No</label><input id="billNo" readonly></div>
+          <div class="f"><label>BarCode / Item</label><div class="bar"><input id="scan" placeholder="Scan barcode or type item name"><span class="chk"><input type="checkbox" id="retItem">Return Item</span></div></div>
+          <div class="f"><label>&nbsp;</label><button class="btn gold" id="bookBtn">Book</button></div>
+        </div>
+        <div class="gridwrap">
+          <table id="grid"><thead><tr>
+            <th style="width:32px">No.</th><th style="width:104px">BarCode</th><th>ItemName</th><th style="width:56px">Size</th>
+            <th style="width:56px" class="num">Qty</th><th style="width:76px" class="num">Rate</th><th style="width:60px" class="num">Dis %</th>
+            <th style="width:80px" class="num">Discount</th><th style="width:84px" class="num">Net Rate</th><th style="width:92px" class="num">Amount</th><th style="width:32px">Del</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+          <tfoot><tr><td colspan="4" style="text-align:right">Totals</td>
+            <td class="num"><input id="tQty" readonly value="0.00"></td><td class="num"><input id="tRate" readonly value="0.00"></td>
+            <td class="num"><input id="tDisP" readonly value="0"></td><td class="num"><input id="tDis" readonly value="0.00"></td><td></td>
+            <td class="num"><input id="tAmt" readonly value="0.00"></td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <div class="panes">
+          <div class="pane"><h4>Customer</h4>
+            <div class="row"><label>Customer</label><input id="pCust" readonly></div>
+            <div class="row"><label>Mobile No</label><input id="pMobile" readonly></div>
+            <div class="row"><label>Net Ledger</label><span class="ledger" id="pLedger">: 0.00 Dr</span></div>
+            <div class="row"><label>Print Name</label><input id="pPrint" placeholder="Name on bill"></div>
+            <div class="row"><label>Notes</label><textarea id="pNotes" rows="2" placeholder="Optional note"></textarea></div>
+          </div>
+          <div class="pane"><h4>Sales &amp; Invoice</h4>
+            <div class="row"><label>Sales Man 1</label><input id="sm1"></div>
+            <div class="row"><label>Sales Man 2</label><input id="sm2"></div>
+            <div class="row"><label>Order No</label><input id="orderNo"></div>
+            <div class="row"><label>Sales A/c</label><input id="salesAc" value="Sales A/c" list="acList"><datalist id="acList"><option>Sales A/c</option><option>Counter Sales</option><option>Online Sales</option></datalist></div>
+            <div class="row"><label>Invoice Type</label><select id="invType"><option>Retail</option><option>Wholesale</option></select></div>
+            <div class="row"><label>Due Date</label><div class="dwrap"><input id="dueDate" class="d" placeholder="DD/MM/YYYY"><button class="calbtn" data-for="dueDate">&#128197;</button></div></div>
+            <div class="row"><label>Trial Date</label><div class="dwrap"><input id="trialDate" class="d" placeholder="DD/MM/YYYY"><button class="calbtn" data-for="trialDate">&#128197;</button></div></div>
+            <div class="row"><label>Del. Date</label><div class="dwrap"><input id="delDate" class="d" placeholder="DD/MM/YYYY"><button class="calbtn" data-for="delDate">&#128197;</button></div></div>
+          </div>
+          <div class="pane"><h4>Summary</h4>
+            <div class="sumrow"><span>Sales Amount <span class="hint" id="itemCount">(0 items)</span></span><input id="sSales" readonly value="0.00"></div>
+            <div class="sumrow"><span>Return Amount</span><input id="sReturn" readonly value="0.00"></div>
+            <div class="sumrow"><span>Discount %</span><input id="gDisP" value="0.00"></div>
+            <div class="sumrow"><span>Discount Amount</span><input id="gDis" readonly value="0.00"></div>
+            <div class="sumrow"><span>Additional Charges</span><input id="addChg" value="0.00"></div>
+            <div class="sumrow"><span class="chk"><input type="checkbox" id="roundOff" checked>Round Off Amount</span><input id="roundVal" readonly value="0.00"></div>
+            <div class="net"><span>Net Amount</span><span class="val" id="netAmt">0.00</span></div>
+            <div class="sumrow" style="margin-top:8px"><span>Received</span><input id="received" readonly value="0.00"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn cancel" id="bCancel">Cancel</button>
+          <button class="btn cash" data-pay="Cash">Cash - F2</button>
+          <button class="btn card" data-pay="Card">Card - F3</button>
+          <button class="btn credit" data-pay="Credit">Credit - F4</button>
+          <button class="btn checkout" data-pay="Check Out">Check Out - F5</button>
+          <button class="btn upi" data-pay="UPI">UPI - F6</button>
+          <button class="btn" id="bSearch">Search - F11</button>
+        </div>
+      </div>
+
+      <div class="view" id="v-dashboard">
+        <div class="vbar"><h3>Dashboard - my documents and billing</h3>
+          <button class="btn lite" onclick="reload()">Refresh</button>
+          <button class="btn lite" onclick="exportCsv('dash')">Export XLS</button>
+          <button class="btn" onclick="window.print()">Print</button></div>
+        <div class="stats">
+          <div class="stat"><b id="stRecv">0 of 8</b><span>Documents received</span></div>
+          <div class="stat"><b id="stPend">8</b><span>Slots still pending</span></div>
+          <div class="stat"><b id="stBills">0</b><span>Bills saved</span></div>
+          <div class="stat"><b id="stLedger">0.00</b><span>Net ledger (Dr)</span></div>
+        </div>
+        <div class="sect"><h4>What we still need from you</h4>
+          <div class="gridwrap"><table class="tbl"><thead><tr><th>Document</th><th>Required for</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="needBody"></tbody></table></div></div>
+        <div class="sect"><h4>Recent bills</h4>
+          <div class="gridwrap"><table class="tbl"><thead><tr><th>Bill No</th><th>Date</th><th>Customer</th><th>Net</th><th>Mode</th></tr></thead>
+            <tbody id="dashBills"></tbody></table></div></div>
+      </div>
+
+      <div class="view" id="v-bills">
+        <div class="vbar"><h3>Bills</h3>
+          <input id="billFilter" placeholder="Search bill no, customer" style="max-width:220px" oninput="renderBills()">
+          <button class="btn lite" onclick="exportCsv('bills')">Export CSV</button>
+          <button class="btn" onclick="window.print()">Print</button></div>
+        <div class="gridwrap"><table class="tbl"><thead><tr>
+          <th>Bill No</th><th>Date</th><th>Customer</th><th>Mobile</th><th>Items</th><th>Net</th><th>Mode</th><th>Received</th><th>Due</th>
+        </tr></thead><tbody id="billsBody"></tbody></table></div>
+      </div>
+
+      <div class="view" id="v-documents">
+        <div class="vbar"><h3 id="docHead">Documents</h3>
+          <input id="docFilter" placeholder="Search document" style="max-width:190px" oninput="renderDocs()">
+          <button class="btn lite" onclick="exportCsv('docs')">Export CSV</button></div>
+        <div class="gridwrap"><table class="tbl"><thead><tr>
+          <th style="width:32px">#</th><th>Document</th><th>Needed for</th><th>Status</th><th>File</th><th>Uploaded</th><th style="width:170px">Action</th>
+        </tr></thead><tbody id="docsBody"></tbody></table></div>
+      </div>
+
+      <div class="view" id="v-services">
+        <div class="vbar"><h3>Service status</h3>
+          <select id="svcPick" style="max-width:260px"></select>
+          <button class="btn gold" id="svcAdd">Start service</button>
+          <button class="btn lite" onclick="reload()">Refresh</button></div>
+        <div class="gridwrap"><table class="tbl"><thead><tr><th>Service</th><th>Started</th><th>Documents</th><th>Status</th><th style="width:90px">Action</th></tr></thead>
+          <tbody id="svcBody"></tbody></table></div>
+      </div>
+
+      <div class="view" id="v-logosig">
+        <div class="vbar"><h3>Company logo and signature</h3>
+          <button class="btn gold" onclick="pick('logo','account')">Upload logo</button>
+          <button class="btn gold" onclick="pick('signature','account')">Upload signature</button></div>
+        <div class="two">
+          <div class="drop" id="logoBox"><b>Company logo</b>PNG or JPG, transparent background preferred</div>
+          <div class="drop" id="sigBox"><b>Authorised signature</b>PNG on white, black or blue ink</div>
+        </div>
+        <div class="sect"><h4>Where these are used</h4><div class="hint">Your logo and signature are printed on invoices, letterhead documents and application drafts we prepare for you. They are kept separate from the 8 document slots.</div></div>
+      </div>
+
+      <div class="view" id="v-profile">
+        <div class="vbar"><h3>Profile</h3>
+          <button class="btn lite" onclick="fillProfile()">Cancel</button>
+          <button class="btn gold" onclick="saveProfile()">Save</button></div>
+        <div class="sect"><h4>Business details</h4>
+          <div class="formgrid">
+            <div class="f"><label>Business name</label><input id="fBiz"></div>
+            <div class="f"><label>Contact name</label><input id="fName"></div>
+            <div class="f"><label>Mobile</label><input id="fPhone"></div>
+            <div class="f"><label>Email</label><input id="fEmail" readonly></div>
+            <div class="f"><label>GSTIN</label><input id="fGst" placeholder="19XXXXXXXXXXXZX"></div>
+            <div class="f"><label>PAN</label><input id="fPan" placeholder="ABCDE1234F"></div>
+            <div class="f wide"><label>Address</label><input id="fAddr"></div>
+            <div class="f"><label>PIN code</label><input id="fPin"></div>
+            <div class="f"><label>City</label><input id="fCity"></div>
+            <div class="f"><label>State</label><input id="fState"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="status"><span>Last Bill No. : <b id="lastBill">-</b></span><span>Net Amount : <b id="lastNet">0.00</b></span><span id="msg">Loading</span></div>
+</div>
+
+<div class="gate" id="gate"><div class="box">
+  <h2>Sign in needed</h2>
+  <p>This panel shows your documents and bills. Please sign in to continue.</p>
+  <a class="btn gold" href="/panel.html" style="text-decoration:none;display:inline-block">Go to sign in</a>
+</div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="filePick" hidden accept="image/jpeg,image/png,image/webp,application/pdf">
+<datalist id="itemList"></datalist>
+<script src="/services.js"></script>
+<script type="module">
+const API='https://unick-docs.sksaharukhossain1996.workers.dev';
+const FBCFG={apiKey:'AIzaSyANRNCASxjGE-IZSLdCws_6W4VpjemO1aI',authDomain:'udecs-store.firebaseapp.com',projectId:'udecs-store',appId:'1:859203239571:web:e541cc2e68f880efa41766'};
+const A=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js');
+const AU=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js');
+const app=A.getApps().length?A.getApp():A.initializeApp(FBCFG,'unick-pos');
+const auth=AU.getAuth(app);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n;};
+const pad=n=>String(n).padStart(2,'0');
+const dmy=d=>{const x=new Date(d);return isNaN(x)?'':pad(x.getDate())+'/'+pad(x.getMonth()+1)+'/'+x.getFullYear();};
+const today=()=>{const d=new Date();return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear();};
+const SLOTS=[['pan','PAN card','GST registration'],['aadhaar','Aadhaar','GST registration'],['gst','GST certificate','Filing'],['udyam','Udyam / MSME','Registration'],['iec','IEC','Export licence'],['address','Address proof','GST registration'],['photo','Photograph','Registration'],['bank','Bank proof','Filing']];
+const STATE={docs:[],profile:{},bills:[],items:[],nextNo:1,ledger:0,email:''};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400);}
+function setMsg(m){$('#msg').textContent=m;}
+async function api(path,opts){const u=auth.currentUser;if(!u)throw new Error('Sign in needed');const t=await u.getIdToken();const r=await fetch(API+path,Object.assign({},opts,{headers:Object.assign({'content-type':'application/json'},(opts&&opts.headers)||{},{authorization:'Bearer '+t})}));const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Request failed ('+r.status+')'));return j;}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));const el=document.getElementById('v-'+v);if(el)el.classList.add('on');
+ document.querySelectorAll('.side button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ $('#tabEntry').classList.toggle('on',v==='entry');$('#tabSearch').classList.toggle('on',v!=='entry');
+ setMsg(v==='entry'?'Entry screen ready':'Viewing: '+v);}
+window.showView=showView;window.reload=()=>boot(true);window.exportCsv=exportCsv;window.pick=pick;window.saveProfile=saveProfile;window.fillProfile=fillProfile;window.renderBills=renderBills;window.renderDocs=renderDocs;window.viewDoc=viewDoc;window.delDoc=delDoc;
+
+const user=await new Promise(res=>{const un=AU.onAuthStateChanged(auth,u=>{un();res(u);});});
+if(!user){$('#gate').style.display='flex';setMsg('Sign in needed');}
+else{await boot();}
+
+async function boot(soft){
+  try{
+    const j=await api('/panel');
+    STATE.docs=j.docs||[];STATE.profile=j.profile||{};STATE.bills=j.bills||[];STATE.items=j.items||[];
+    STATE.nextNo=j.nextNo||1;STATE.ledger=j.ledger||0;STATE.email=j.email||'';
+    fillProfile();renderAll();setMsg('Loaded');
+    if(soft)toast('Refreshed');
+  }catch(e){setMsg(e.message);toast(e.message);}
+}
+function renderAll(){renderDash();renderDocs();renderBills();renderSvc();renderBrand();buildCatalogue();$('#billNo').value=billNoStr();}
+function have(slot){return STATE.docs.find(d=>d.slot===slot)||null;}
+function renderDash(){
+  const recv=SLOTS.filter(s=>have(s[0])).length;
+  $('#stRecv').textContent=recv+' of '+SLOTS.length;$('#stPend').textContent=SLOTS.length-recv;
+  $('#stBills').textContent=STATE.bills.length;$('#stLedger').textContent=money(STATE.ledger);
+  const p=STATE.profile;const f=[p.name,p.biz,p.phone,p.addr];const done=f.filter(Boolean).length;
+  const need=SLOTS.filter(s=>!have(s[0]));
+  $('#needBody').innerHTML=need.length?need.map(s=>'<tr><td>'+s[1]+'</td><td>'+s[2]+'</td><td><span class="badge pend">Pending</span></td><td><button class="btn gold" data-pick="'+s[0]+'">Upload</button></td></tr>').join(''):'<tr><td colspan="4" class="empty">All the documents we ask for are in.</td></tr>';
+  $('#dashBills').innerHTML=STATE.bills.length?STATE.bills.slice(0,5).map(b=>'<tr><td>'+String(b.no).padStart(4,'0')+'</td><td>'+esc(b.date||dmy(b.at))+'</td><td>'+esc(b.customer||'-')+'</td><td>'+money(b.net)+'</td><td>'+esc(b.mode)+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">No bills yet. Use New Entry to make the first one.</td></tr>';
+  $('#pLedger').textContent=': '+money(STATE.ledger)+' Dr';
+  $('#lastNet').textContent=money(STATE.bills.length?STATE.bills[0].net:0);
+  $('#lastBill').textContent=STATE.bills.length?String(STATE.bills[0].no).padStart(4,'0'):'-';
+  $('#needBody').querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.pick,'account')));
+}
+function renderDocs(){
+  const q=($('#docFilter').value||'').toLowerCase();
+  const recv=SLOTS.filter(s=>have(s[0])).length;$('#docHead').textContent='Documents - '+recv+' of '+SLOTS.length+' received';
+  $('#docsBody').innerHTML=SLOTS.filter(s=>!q||(s[1]+' '+s[2]).toLowerCase().includes(q)).map((s,i)=>{
+    const d=have(s[0]);
+    return '<tr><td class="idx">'+(i+1)+'</td><td>'+s[1]+'</td><td>'+s[2]+'</td>'+
+    '<td><span class="badge '+(d?'ok':'pend')+'">'+(d?'Received':'Pending')+'</span></td>'+
+    '<td>'+(d?esc(d.filename):'-')+'</td><td>'+(d?dmy(d.at):'-')+'</td>'+
+    '<td>'+(d?'<button class="btn lite" data-view="'+d.id+'">View</button> <button class="btn lite" data-pick="'+s[0]+'">Replace</button> <button class="btn lite" data-del="'+d.id+'">Remove</button>':'<button class="btn gold" data-pick="'+s[0]+'">Upload</button>')+'</td></tr>';
+  }).join('');
+  $('#docsBody').querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.pick,'account')));
+  $('#docsBody').querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>viewDoc(b.dataset.view)));
+  $('#docsBody').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>delDoc(b.dataset.del)));
+}
+function renderBills(){
+  const q=($('#billFilter').value||'').toLowerCase();
+  const rows=STATE.bills.filter(b=>!q||(String(b.no)+' '+(b.customer||'')+' '+(b.mobile||'')).toLowerCase().includes(q));
+  $('#billsBody').innerHTML=rows.length?rows.map(b=>'<tr><td>'+String(b.no).padStart(4,'0')+'</td><td>'+esc(b.date||dmy(b.at))+'</td><td>'+esc(b.customer||'-')+'</td><td>'+esc(b.mobile||'-')+'</td><td>'+b.items+'</td><td>'+money(b.net)+'</td><td>'+esc(b.mode)+'</td><td>'+money(b.received)+'</td><td>'+money(b.due)+'</td></tr>').join(''):'<tr><td colspan="9" class="empty">No bills yet.</td></tr>';
+}
+function renderSvc(){
+  const svcs=STATE.profile.services||[];
+  const pick=$('#svcPick');
+  if(!pick.dataset.done){const list=window.UNICK_SERVICES||[];pick.innerHTML='<option value="">Select a service...</option>'+list.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');pick.dataset.done='1';}
+  $('#svcBody').innerHTML=svcs.length?svcs.map(sv=>{
+    const got=STATE.docs.filter(d=>d.service===sv.id).length;const need=(sv.slots||[]).length;
+    return '<tr><td>'+esc(sv.name)+'</td><td>'+dmy(sv.at)+'</td><td>'+got+' of '+need+'</td>'+
+    '<td><span class="badge '+(need&&got>=need?'ok':'prog')+'">'+(need&&got>=need?'Ready to file':'Documents pending')+'</span></td>'+
+    '<td><button class="btn lite" data-docs="1">Open</button></td></tr>';
+  }).join(''):'<tr><td colspan="5" class="empty">No service started yet. Pick one above and press Start service.</td></tr>';
+  $('#svcBody').querySelectorAll('[data-docs]').forEach(b=>b.addEventListener('click',()=>showView('documents')));
+}
+function renderBrand(){
+  [['logo','logoBox','Company logo'],['signature','sigBox','Authorised signature']].forEach(([slot,box,label])=>{
+    const d=have(slot);const el=document.getElementById(box);
+    el.innerHTML='<b>'+label+'</b>'+(d?'<img src="" alt="" id="img-'+slot+'" style="max-width:100%;max-height:90px;margin:6px 0;border:1px solid #dbe2ec;border-radius:4px;padding:4px;background:#fff">'+'<div class="tag">'+esc(d.filename)+' &middot; '+dmy(d.at)+'</div>':'<div class="tag">Not uploaded yet</div>')+'<br><button class="btn '+(d?'lite':'gold')+'" data-pick="'+slot+'">'+(d?'Replace':'Choose file')+'</button>';
+    el.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.pick,'account')));
+    if(d)loadImg(d.id,'img-'+slot);
+  });
+}
+async function loadImg(id,target){try{const u=auth.currentUser;const t=await u.getIdToken();const r=await fetch(API+'/file/'+id,{headers:{authorization:'Bearer '+t}});const b=await r.blob();const el=document.getElementById(target);if(el)el.src=URL.createObjectURL(b);}catch(e){}}
+async function viewDoc(id){try{const u=auth.currentUser;const t=await u.getIdToken();const r=await fetch(API+'/file/'+id,{headers:{authorization:'Bearer '+t}});const b=await r.blob();window.open(URL.createObjectURL(b),'_blank');}catch(e){toast('Could not open the file.');}}
+async function delDoc(id){if(!confirm('Remove this document?'))return;try{await api('/doc/'+id,{method:'DELETE'});toast('Document removed');await boot();}catch(e){toast(e.message);}}
+let PICK={slot:'',service:''};
+function pick(slot,service){PICK={slot,service};const f=$('#filePick');f.value='';f.click();}
+$('#filePick').addEventListener('change',async ev=>{
+  const file=ev.target.files&&ev.target.files[0];if(!file||!PICK.slot)return;
+  const fd=new FormData();fd.append('file',file);fd.append('slot',PICK.slot);fd.append('service',PICK.service||'account');
+  try{setMsg('Uploading '+file.name+' ...');const u=auth.currentUser;const t=await u.getIdToken();
+    const r=await fetch(API+'/upload',{method:'POST',headers:{authorization:'Bearer '+t},body:fd});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Upload failed');
+    toast('Uploaded');await boot();setMsg('Uploaded '+file.name);
+  }catch(e){toast(e.message);setMsg(e.message);}
+});
+function fillProfile(){const p=STATE.profile;$('#fBiz').value=p.biz||'';$('#fName').value=p.name||'';$('#fPhone').value=p.phone||'';$('#fEmail').value=STATE.email||'';$('#fGst').value=p.gst||'';$('#fPan').value=p.pan||'';$('#fAddr').value=p.addr||'';$('#fPin').value=p.pin||'';$('#fCity').value=p.city||'';$('#fState').value=p.state||'';}
+async function saveProfile(){
+  try{const j=await api('/profile',{method:'POST',body:JSON.stringify({biz:$('#fBiz').value,name:$('#fName').value,phone:$('#fPhone').value,gst:$('#fGst').value,pan:$('#fPan').value,addr:$('#fAddr').value,pin:$('#fPin').value,city:$('#fCity').value,state:$('#fState').value})});
+    STATE.profile=j.profile||STATE.profile;renderDash();toast('Profile saved');setMsg('Profile saved');
+  }catch(e){toast(e.message);}
+}
+$('#svcAdd').addEventListener('click',async()=>{
+  const id=$('#svcPick').value;if(!id){toast('Pick a service first');return;}
+  const sv=(window.UNICK_SERVICES||[]).find(x=>x.id===id);if(!sv)return;
+  try{const j=await api('/service',{method:'POST',body:JSON.stringify({name:sv.name,slots:sv.slots||[]})});
+    STATE.profile=j.profile||STATE.profile;renderSvc();renderDash();toast('Service started');setMsg('Service started: '+sv.name);
+  }catch(e){toast(e.message);}
+});
+function exportCsv(which){
+  let rows=[];
+  if(which==='bills')rows=[['Bill No','Date','Customer','Mobile','Items','Net','Mode','Received','Due']].concat(STATE.bills.map(b=>[String(b.no).padStart(4,'0'),b.date||dmy(b.at),b.customer||'',b.mobile||'',b.items,b.net,b.mode,b.received,b.due]));
+  else if(which==='docs')rows=[['Document','Needed for','Status','File','Uploaded']].concat(SLOTS.map(s=>{const d=have(s[0]);return [s[1],s[2],d?'Received':'Pending',d?d.filename:'',d?dmy(d.at):''];}));
+  else rows=[['Document','Status','Required for']].concat(SLOTS.map(s=>[s[1],have(s[0])?'Received':'Pending',s[2]]));
+  const csv=rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='unick-'+which+'-'+Date.now()+'.csv';a.click();
+  setMsg('Exported '+which+' as CSV');
+}
+function billNoStr(){return String(STATE.nextNo||1).padStart(4,'0');}
+function buildCatalogue(){
+  const il=$('#itemList');il.innerHTML=(STATE.items||[]).slice(0,200).map(i=>'<option value="'+esc((i.code?i.code+' ':'')+i.name+' '+(i.size||''))+'"></option>').join('');
+}
+const rowsEl=$('#rows');
+function addRow(data){
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td class="idx"></td>'+
+   '<td><input class="c-code" inputmode="numeric"></td><td><input class="c-name"></td><td><input class="c-size"></td>'+
+   '<td class="num"><input class="c-qty num" inputmode="decimal" value="1"></td>'+
+   '<td class="num"><input class="c-rate num" inputmode="decimal" value="0"></td>'+
+   '<td class="num"><input class="c-disp num" inputmode="decimal" value="0"></td>'+
+   '<td class="num"><input class="c-dis num" readonly value="0.00"></td>'+
+   '<td class="num"><input class="c-net num" readonly value="0.00"></td>'+
+   '<td class="num"><input class="c-amt num" readonly value="0.00"></td>'+
+   '<td class="del"><button type="button" title="Delete row">&#10005;</button></td>';
+  rowsEl.appendChild(tr);
+  if(data){tr.querySelector('.c-code').value=data.code||'';tr.querySelector('.c-name').value=data.name||'';tr.querySelector('.c-size').value=data.size||'';tr.querySelector('.c-rate').value=data.rate?money(data.rate):'0.00';tr.querySelector('.c-qty').value=data.qty||1;}
+  tr.addEventListener('click',()=>sel(tr));
+  tr.querySelector('.del button').addEventListener('click',e=>{e.stopPropagation();tr.remove();if(!rowsEl.children.length)addRow();numberRows();calc();});
+  tr.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('focus',()=>sel(tr));
+    inp.addEventListener('input',()=>{fillRow(tr,inp);calc();});
+    inp.addEventListener('blur',()=>{if(inp.classList.contains('c-rate')||inp.classList.contains('c-qty')||inp.classList.contains('c-disp'))inp.value=money(num(inp.value));calc();});
+  });
+  numberRows();return tr;
+}
+function sel(tr){[...rowsEl.children].forEach(r=>r.classList.remove('sel'));tr.classList.add('sel');}
+function numberRows(){[...rowsEl.children].forEach((r,i)=>r.querySelector('.idx').textContent=i+1);}
+function fillRow(tr,inp){
+  if(!(inp.classList.contains('c-code')||inp.classList.contains('c-name')))return;
+  const v=inp.value.trim().toLowerCase();if(v.length<2)return;
+  const hit=(STATE.items||[]).find(i=>i.code&&String(i.code).toLowerCase()===v)||(STATE.items||[]).find(i=>i.code&&String(i.code).toLowerCase().startsWith(v))||(STATE.items||[]).find(i=>String(i.name).toLowerCase().includes(v));
+  if(!hit)return;
+  tr.querySelector('.c-code').value=hit.code||'';
+  tr.querySelector('.c-name').value=hit.name||'';
+  if(!tr.querySelector('.c-size').value)tr.querySelector('.c-size').value=hit.size||'';
+  if(!num(tr.querySelector('.c-rate').value))tr.querySelector('.c-rate').value=money(hit.rate);
+  if(tr===rowsEl.lastElementChild)addRow();
+}
+function calc(){
+  let tQ=0,tRate=0,tDis=0,tAmt=0,sales=0,ret=0,items=0;
+  [...rowsEl.children].forEach(tr=>{
+    const nm=tr.querySelector('.c-name').value.trim();
+    if(!nm){tr.querySelector('.c-dis').value='0.00';tr.querySelector('.c-net').value='0.00';tr.querySelector('.c-amt').value='0.00';return;}
+    const q=num(tr.querySelector('.c-qty').value),r=num(tr.querySelector('.c-rate').value),dp=num(tr.querySelector('.c-disp').value);
+    const dis=r*q*dp/100,nr=r-r*dp/100,amt=q*nr;
+    tr.querySelector('.c-dis').value=money(dis);tr.querySelector('.c-net').value=money(nr);tr.querySelector('.c-amt').value=money(amt);
+    if(tr.classList.contains('ret'))ret+=amt;else{sales+=amt;if(q>0)items++;}
+    tQ+=q;tRate+=r*q;tDis+=dis;tAmt+=amt;
+  });
+  $('#tQty').value=money(tQ);$('#tRate').value=money(tRate);$('#tDis').value=money(tDis);$('#tAmt').value=money(tAmt);
+  $('#sSales').value=money(sales);$('#sReturn').value=money(ret);$('#itemCount').textContent='('+items+' items)';
+  const disP=num($('#gDisP').value);const gd=(sales-ret)*disP/100;$('#gDis').value=money(gd);
+  const add=num($('#addChg').value);const pre=sales-ret-gd+add;
+  let rnd=0;if($('#roundOff').checked)rnd=Math.round(pre)-pre;
+  $('#roundVal').value=money(rnd);$('#netAmt').textContent=money(pre+rnd);
+  return {sales,ret,disP,gd,add,rnd,net:pre+rnd,items};
+}
+function rowItems(){
+  return [...rowsEl.children].map(tr=>({
+    code:tr.querySelector('.c-code').value.trim(),name:tr.querySelector('.c-name').value.trim(),size:tr.querySelector('.c-size').value.trim(),
+    qty:num(tr.querySelector('.c-qty').value),rate:num(tr.querySelector('.c-rate').value),disP:num(tr.querySelector('.c-disp').value),
+    ret:tr.classList.contains('ret')
+  })).filter(x=>x.name&&x.qty>0);
+}
+function resetEntry(){
+  rowsEl.innerHTML='';addRow();addRow();addRow();
+  ['custName','pCust','pMobile','pPrint','pNotes','sm1','sm2','orderNo'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  $('#gDisP').value='0.00';$('#addChg').value='0.00';$('#received').value='0.00';
+  $('#billDate').value=today();$('#dueDate').value=today();$('#trialDate').value=today();$('#delDate').value=today();
+  $('#billNo').value=billNoStr();calc();
+}
+async function pay(mode){
+  const t=calc();
+  const items=rowItems();
+  if(!items.length){toast('Add at least one item before saving.');setMsg('Add at least one item before saving.');return;}
+  const body={
+    date:$('#billDate').value,customer:$('#custName').value.trim(),mobile:$('#pMobile').value.trim(),
+    items,sales:t.sales,ret:t.ret,disP:t.disP,dis:t.gd,addChg:t.add,roundOff:$('#roundOff').checked,
+    mode,printName:$('#pPrint').value.trim(),notes:$('#pNotes').value.trim(),
+    invoiceType:$('#invType').value,salesman1:$('#sm1').value.trim(),salesman2:$('#sm2').value.trim(),
+    orderNo:$('#orderNo').value.trim(),dueDate:$('#dueDate').value,trialDate:$('#trialDate').value,delDate:$('#delDate').value
+  };
+  setMsg('Saving bill...');
+  try{
+    const j=await api('/bill',{method:'POST',body:JSON.stringify(body)});
+    STATE.nextNo=j.nextNo||STATE.nextNo+1;STATE.ledger=j.ledger||STATE.ledger;
+    STATE.bills.unshift({no:j.bill.no,at:j.bill.at,date:j.bill.date,customer:j.bill.customer,mobile:j.bill.mobile,net:j.bill.net,mode:j.bill.mode,received:j.bill.received,due:j.bill.due,items:j.bill.items.length});
+    try{const it=await api('/items');STATE.items=it.items||STATE.items;}catch(e){}
+    $('#lastBill').textContent=String(j.bill.no).padStart(4,'0');
+    $('#lastNet').textContent=money(j.bill.net);
+    $('#received').value=money(j.bill.received);
+    toast('Bill '+String(j.bill.no).padStart(4,'0')+' saved ('+mode+')');
+    setMsg('Saved bill '+String(j.bill.no).padStart(4,'0')+' - '+mode+' - '+money(j.bill.net));
+    renderDash();renderBills();buildCatalogue();
+    resetEntry();
+  }catch(e){toast(e.message);setMsg(e.message);}
+}
+document.querySelectorAll('[data-pay]').forEach(b=>b.addEventListener('click',()=>pay(b.dataset.pay)));
+$('#bookBtn').addEventListener('click',()=>pay('Booked'));
+$('#bCancel').addEventListener('click',()=>{resetEntry();setMsg('Entry cleared.');});
+$('#bSearch').addEventListener('click',()=>showView('bills'));
+$('#gDisP').addEventListener('input',calc);$('#addChg').addEventListener('input',calc);$('#roundOff').addEventListener('change',calc);
+const cust=$('#custName');
+cust.addEventListener('input',()=>{
+  const v=cust.value.trim().toLowerCase();if(v.length<2)return;
+  const b=STATE.bills.find(x=>String(x.customer||'').toLowerCase().includes(v));
+  if(b){$('#pCust').value=b.customer||'';$('#pMobile').value=b.mobile||'';$('#pPrint').value=b.customer||'';}
+});
+const scan=$('#scan');
+scan.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;e.preventDefault();
+  const v=scan.value.trim();if(!v)return;
+  const hit=(STATE.items||[]).find(i=>String(i.code||'').toLowerCase()===v.toLowerCase())||(STATE.items||[]).find(i=>String(i.name).toLowerCase().includes(v.toLowerCase()));
+  if(!hit){toast('Not in your catalogue yet - type the item details, it is saved with the bill.');setMsg('Item not in catalogue: '+v);return;}
+  let tr=rowsEl.lastElementChild;
+  if(tr.querySelector('.c-name').value.trim())tr=addRow();
+  tr.querySelector('.c-code').value=hit.code||'';tr.querySelector('.c-name').value=hit.name||'';
+  tr.querySelector('.c-size').value=hit.size||'';tr.querySelector('.c-rate').value=money(hit.rate);tr.querySelector('.c-qty').value=1;
+  if($('#retItem').checked)tr.classList.add('ret');
+  addRow();sel(tr);numberRows();calc();scan.value='';setMsg('Added '+hit.name);
+});
+document.querySelectorAll('.calbtn').forEach(b=>b.addEventListener('click',()=>{
+  const inp=document.getElementById(b.dataset.for);
+  const hid=document.createElement('input');hid.type='date';hid.style.position='fixed';hid.style.opacity='0';document.body.appendChild(hid);
+  try{hid.showPicker();}catch(e){hid.click();}
+  hid.addEventListener('change',()=>{if(hid.value){const p=hid.value.split('-');inp.value=p[2]+'/'+p[1]+'/'+p[0];}hid.remove();});
+}));
+document.addEventListener('keydown',e=>{
+  const m={F2:'Cash',F3:'Card',F4:'Credit',F5:'Check Out',F6:'UPI'};
+  if(e.key==='F1'){e.preventDefault();showView('entry');}
+  if(m[e.key]){e.preventDefault();pay(m[e.key]);}
+  if(e.key==='F11'){e.preventDefault();showView('bills');}
+});
+resetEntry();
+</script>
+</body>
+</html>
