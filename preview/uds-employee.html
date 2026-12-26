@@ -574,7 +574,7 @@ async function saveLead(again){
     followUp:$('#eFollow').value||'', note:$('#eNote').value.trim(),
     quotedAmount:Number(String($('#eAmount').value||'0').replace(/[^\d.]/g,''))||0,
     requiredDocs:slots,
-    staffId:S.staff?S.staff.unsId:'', staffName:S.staff?S.staff.name:'',
+    staffId:S.staff?S.staff.unsId:'', staffName:S.staff?S.staff.name:'', staffUid:S.me?S.me.uid:'',
     assignedTo:S.staff?S.staff.unsId:'', assignedName:S.staff?S.staff.name:''
   };
   if(PREVIEW){toast('Preview mode: nothing saved. Lead ready: '+name+' / '+svc);return;}
@@ -641,7 +641,7 @@ $('#importPick').addEventListener('change',async ev=>{
   for(const r of rows){
     try{const leadNo=await nextLeadNo();
       await FB.addDoc(FB.collection(db,'serviceLeads'),{...r,phone:'+91 '+String(r.phone).replace(/\D/g,'').slice(-10),leadNo,
-        createdAt:new Date().toISOString(),staffId:S.staff.unsId||'',staffName:S.staff.name||'',source_page:'uds_employee_import',
+        createdAt:new Date().toISOString(),staffId:S.staff.unsId||'',staffName:S.staff.name||'',staffUid:S.me.uid,source_page:'uds_employee_import',
         receivedAmount:0,paymentStatus:'Not paid',statusHistory:[{stage:r.status,at:new Date().toISOString(),by:S.staff.unsId||''}]});
       ok++;
     }catch(e){fail++;}
