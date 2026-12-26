@@ -32,6 +32,7 @@
     + ".umk-btn[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}"
     + ".umk-btn[aria-expanded=true] span:nth-child(2){opacity:0}"
     + ".umk-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}"
+    + ".umk-btn-abs{position:absolute;top:10px;right:12px}"
     + ".umk-float{position:fixed;top:12px;right:12px;z-index:9997;box-shadow:0 6px 20px rgba(0,0,0,.28)}"
     + ".umk-scrim{position:fixed;inset:0;background:rgba(4,10,20,.55);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:9998}"
     + ".umk-scrim.on{opacity:1;pointer-events:auto}"
@@ -63,14 +64,19 @@
   btn.setAttribute("aria-controls", "umkPanel");
   btn.innerHTML = "<span></span><span></span><span></span>";
 
-  var mount = document.querySelector("header .navr") || document.querySelector("header .nav") ||
-    document.querySelector("header") || document.querySelector(".topbar") ||
-    document.querySelector("nav");
+  var mount = document.querySelector("header .navr") || document.querySelector("header .nav");
   if (mount) {
     mount.appendChild(btn);
   } else {
-    btn.classList.add("umk-float");
-    document.body.appendChild(btn);
+    var box = document.querySelector("header") || document.querySelector(".topbar") || document.querySelector("nav");
+    if (box) {
+      if (getComputedStyle(box).position === "static") box.style.position = "relative";
+      btn.classList.add("umk-btn-abs");
+      box.appendChild(btn);
+    } else {
+      btn.classList.add("umk-float");
+      document.body.appendChild(btn);
+    }
   }
 
   function items(list) {
