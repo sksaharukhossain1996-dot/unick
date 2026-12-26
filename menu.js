@@ -19,10 +19,10 @@
     ["Contact", "/#contact"]
   ];
   var POL = [
-    ["Payment policy", "https://udecs.store/payment-policy.html"],
-    ["Refund & returns", "https://udecs.store/return-refund-policy.html"],
-    ["Privacy policy", "https://udecs.store/privacy-policy.html"],
-    ["Terms & conditions", "https://udecs.store/terms-and-conditions.html"]
+    ["Payment policy", "/payment-policy.html"],
+    ["Refund & returns", "/refund-policy.html"],
+    ["Privacy policy", "/privacy-policy.html"],
+    ["Terms & conditions", "/terms.html"]
   ];
 
   var css = ""
