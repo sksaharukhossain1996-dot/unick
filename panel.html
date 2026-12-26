@@ -393,7 +393,13 @@ async function fbInit(){
 function uref(sub,id){return fb.FS.doc(fb.db,'unickPanelUsers',authUser.uid,sub,id)}
 function ucol(sub){return fb.FS.collection(fb.db,'unickPanelUsers',authUser.uid,sub)}
 async function afterLogin(u){
- var prof=await fb.FS.getDoc(fb.FS.doc(fb.db,'unickPanelUsers',u.uid,'meta','profile'));
+ var prof;
+ try{
+  prof=await fb.FS.getDoc(fb.FS.doc(fb.db,'unickPanelUsers',u.uid,'meta','profile'));
+ }catch(e){
+  // panel data lives on the documents worker; go straight there
+  location.href='/my-documents.html';return;
+ }
  if(prof.exists()){
   D={user:prof.data(),customers:[],invoices:[],expenses:[],items:[],unickDues:[]};
   await loadAll();enterApp();
