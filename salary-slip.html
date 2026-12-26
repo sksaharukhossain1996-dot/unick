@@ -104,7 +104,7 @@ table.t tr.tot td{font-weight:800;color:var(--navy);background:var(--cream);bord
  .top,.panel,.modal{display:none!important}
  .wrap{padding:0;display:block}
  .stage{overflow:visible;padding:0}
- .sheet{margin:0;box-shadow:none;height:296.8mm;min-height:0}
+ .sheet{margin:0;box-shadow:none;height:296.8mm;min-height:0;transform:none!important}
  @page{size:A4;margin:0}
 }
 @media (max-width:900px){
@@ -278,6 +278,7 @@ function render(){
   $('#t_ded').textContent='Rs '+money(t.d);
   $('#t_net').textContent='Rs '+money(t.net);
   mailHtml=buildMail(v,t);
+  try{fitSheet()}catch(e){}
 }
 
 /* ---------- mail ---------- */
@@ -314,6 +315,14 @@ function buildMail(v,t){
 }
 
 /* ---------- messages ---------- */
+function fitSheet(){
+  const st=document.querySelector('.stage'),sh=$('#sheet');
+  if(!st||!sh)return;
+  const w=st.clientWidth-28,s=Math.min(1,w/794);
+  sh.style.transform='scale('+s+')';sh.style.transformOrigin='top left';
+  sh.style.marginBottom=(-(1-s)*sh.offsetHeight)+'px';
+}
+window.addEventListener('resize',()=>{try{fitSheet()}catch(e){}});
 function msg(text,kind){const m=$('#msg');m.className='msg on '+(kind||'ok');m.textContent=text}
 
 /* ---------- firestore employees ---------- */
@@ -370,12 +379,14 @@ async function saveStructure(){
 
 /* ---------- pdf ---------- */
 async function makePdf(){
+  const sh=$('#sheet');const keep=sh.style.transform;sh.style.transform='none';
   const mod=await import('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');
   const html2pdf=mod.default||window.html2pdf;
   const el=$('#sheet');
   const blob=await html2pdf().set({margin:0,filename:'slip.pdf',image:{type:'jpeg',quality:.95},
     html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:el.scrollWidth},
     jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(el).outputPdf('blob');
+  sh.style.transform=keep;try{fitSheet()}catch(e){}
   return blob;
 }
 function fileName(){
