@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Salary slip generator - UNICK DIGITAL SOLUTIONS</title>
+<style>
+:root{--navy:#0f2240;--navy2:#162f52;--gold:#c9a227;--gold2:#e2bd78;--ink:#233043;--muted:#5b6676;--line:#e3e7ee;--cream:#fbf7ee}
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f6;font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink)}
+/* ---------- login ---------- */
+#gate{position:fixed;inset:0;background:rgba(11,26,43,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+#gate.on{display:flex}
+.gcard{background:#fff;border-radius:14px;padding:22px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.gcard img{width:150px;display:block;margin-bottom:12px}
+.gcard h1{font-size:17px;margin:0 0 4px;color:var(--navy)}
+.gcard p{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+.gcard label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px;font-weight:700}
+.gcard input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.gcard button{width:100%;margin-top:14px;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:11px;font-size:14px;font-weight:700;cursor:pointer}
+.gerr{font-size:12px;color:#b42318;margin-top:10px;line-height:1.5}
+/* ---------- shell ---------- */
+.top{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
+.top img{height:26px;display:block}
+.top .t{font-size:13px;font-weight:700;letter-spacing:.02em}
+.top .s{font-size:11px;color:#9fb0c6;margin-left:auto;display:flex;gap:10px;align-items:center}
+.top button{background:#22406b;color:#fff;border:0;border-radius:7px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.wrap{display:flex;gap:16px;padding:16px;align-items:flex-start}
+.panel{width:370px;flex:0 0 370px;background:#fff;border-radius:12px;padding:14px;box-shadow:0 4px 18px rgba(15,34,64,.08);max-height:calc(100vh - 90px);overflow:auto;position:sticky;top:66px}
+.panel h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px;font-weight:800}
+.panel h2:first-child{margin-top:0}
+.f{display:flex;gap:8px;margin-bottom:8px}
+.f label{flex:1;font-size:11px;color:var(--muted);font-weight:600}
+.f label input,.f label select{width:100%;margin-top:3px;padding:7px 8px;border:1px solid var(--line);border-radius:7px;font-size:13px;font-weight:500;color:var(--ink);background:#fff}
+.f label input:focus,.f label select:focus{outline:2px solid #cfd9ea}
+.tot{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-top:1px dashed var(--line);margin-top:6px}
+.tot b{font-size:14px;color:var(--navy)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts button{flex:1 1 46%;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px;font-size:12.5px;font-weight:700;cursor:pointer}
+.acts button.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.acts button.gold{background:var(--gold);color:#231a00}
+.acts button:disabled{opacity:.5;cursor:default}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
+.msg{font-size:12px;margin-top:10px;padding:8px 10px;border-radius:8px;display:none;line-height:1.5}
+.msg.on{display:block}
+.msg.ok{background:#e8f6ee;color:#067647}
+.msg.err{background:#fdecec;color:#b42318}
+/* ---------- sheet ---------- */
+.stage{flex:1;overflow:auto;padding-bottom:30px}
+.sheet{width:210mm;min-height:297mm;background:#fff;margin:0 auto;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 24px rgba(15,34,64,.12)}
+.wm{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:112mm;opacity:.045;pointer-events:none}
+.strip{background:#fff;color:var(--navy);padding:9mm 13mm 6mm;display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;position:relative;z-index:1}
+.strip img{width:58mm;display:block}
+.strip .r{text-align:right}
+.strip .r .t{font-family:Georgia,serif;font-size:7.4mm;letter-spacing:.06em}
+.strip .r .s{font-size:2.6mm;line-height:1.7;color:var(--muted);margin-top:1.5mm}
+.goldline{height:.5mm;background:linear-gradient(90deg,#b8893b,#e2bd78 45%,#b8893b);position:relative;z-index:1}
+.sbody{flex:1;padding:8mm 13mm 0;position:relative;z-index:1}
+.sbody h1{font-size:5.4mm;margin:0 0 1mm;color:var(--navy);letter-spacing:.02em}
+.sbody .sub{font-size:2.6mm;color:var(--muted);margin-bottom:6mm}
+.grid2{display:flex;gap:6mm;margin-bottom:6mm}
+.box{flex:1;border:.3mm solid var(--line);border-radius:2mm;padding:4mm 4.5mm}
+.box .k{font-size:2.1mm;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:2.5mm}
+.box .row{display:flex;justify-content:space-between;font-size:2.5mm;padding:.9mm 0;color:var(--muted)}
+.box .row b{color:var(--navy);font-weight:700;text-align:right;margin-left:6mm}
+table.t{width:100%;border-collapse:collapse;font-size:2.5mm}
+table.t th{background:#f4f6fa;color:var(--navy);text-align:left;padding:2.4mm 3mm;font-size:2.1mm;letter-spacing:.14em;text-transform:uppercase;border-bottom:.3mm solid var(--line)}
+table.t td{padding:2.4mm 3mm;border-bottom:.25mm solid var(--line)}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
+table.t tr.tot td{font-weight:800;color:var(--navy);background:var(--cream);border-bottom:0}
+.net{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-left:1.1mm solid var(--gold2);padding:3.5mm 4mm;margin:5mm 0 4mm}
+.net .l .k{font-size:2.1mm;letter-spacing:.2em;text-transform:uppercase;color:#8a6a2c;font-weight:800}
+.net .l .v{font-size:2.5mm;color:var(--muted);margin-top:1mm}
+.net .r{font-size:6.4mm;font-weight:800;color:var(--navy)}
+.note{font-size:2.35mm;color:var(--muted);line-height:1.7;margin:0 0 4mm}
+.signrow{display:flex;justify-content:space-between;align-items:flex-end;margin-top:2mm;gap:10mm}
+.gen{font-size:2.2mm;color:#8b95a5;line-height:1.7;max-width:100mm}
+.sign{text-align:center;width:62mm;position:relative}
+.sign .for{font-size:2.4mm;color:var(--navy)}
+.sigwrap{position:relative;height:26mm;margin-top:1mm}
+.sigwrap img{position:absolute;right:2mm;bottom:-5mm;width:27mm}
+.sign .line{border-top:.3mm solid var(--navy);margin:3mm 0 1.4mm}
+.sign .who{font-size:2.7mm;font-weight:800;color:var(--navy)}
+.sign .role{font-size:2.3mm;color:var(--muted);margin-top:.6mm}
+.foot{margin-top:auto;background:#0b1a2b;color:#c3cddb;padding:3mm 13mm 3.4mm;display:flex;justify-content:space-between;gap:8mm;align-items:flex-end;position:relative;z-index:1}
+.foot .l{font-size:2.35mm;line-height:1.6}
+.foot .l b{color:#fff;font-size:2.6mm;letter-spacing:.05em}
+.foot .l span{color:var(--gold2)}
+.foot .r{text-align:right;font-size:2.2mm;line-height:1.7;color:#9fb0c6}
+.foot .r b{color:var(--gold2)}
+/* ---------- mail modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(11,26,43,.7);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:12px;width:100%;max-width:680px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.mhead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.mhead b{font-size:14px;color:var(--navy)}
+.mhead .x{margin-left:auto;background:#f1f4f9;border:0;border-radius:7px;padding:6px 10px;cursor:pointer;font-weight:700}
+.mbody{overflow:auto;background:#eef1f6;padding:14px}
+.mfoot{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mfoot .to{font-size:12px;color:var(--muted)}
+.mfoot .to b{color:var(--navy)}
+.mfoot button{margin-left:auto;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer}
+.mfoot button:disabled{opacity:.5}
+@media print{
+ body{background:#fff}
+ .top,.panel,.modal{display:none!important}
+ .wrap{padding:0;display:block}
+ .stage{overflow:visible;padding:0}
+ .sheet{margin:0;box-shadow:none;height:296.8mm;min-height:0}
+ @page{size:A4;margin:0}
+}
+@media (max-width:900px){
+ .wrap{flex-direction:column;padding:10px}
+ .panel{width:100%;flex:1 1 auto;position:static;max-height:none}
+ .stage{width:100%;overflow:auto}
+ .sheet{transform-origin:top left}
+}
+</style></head><body>
+
+<div class="top">
+  <img src="lockup-light.png" alt="UNICK DIGITAL SOLUTIONS">
+  <div class="t">Salary slip generator</div>
+  <div class="s"><span id="whoami">Not signed in</span><button id="signout">Sign out</button></div>
+</div>
+
+<div class="wrap">
+  <div class="panel">
+    <h2>Employee</h2>
+    <div class="f"><label>Employee (Firestore staff list)<select id="empPick"><option value="">-- select employee --</option></select></label></div>
+    <div class="f"><label>Name<input id="f_name" placeholder="Employee name"></label><label>Employee ID<input id="f_empId" placeholder="UNS-0000"></label></div>
+    <div class="f"><label>Designation<input id="f_desig" placeholder="Sales Executive"></label><label>Department<input id="f_dept" placeholder="Sales"></label></div>
+    <div class="f"><label>Date of joining<input id="f_doj" type="date"></label><label>PAN<input id="f_pan" placeholder="ABCDE1234F"></label></div>
+    <div class="f"><label>UAN / PF no.<input id="f_uan" placeholder="101234567890"></label><label>Staff email<input id="f_email" placeholder="name@gmail.com"></label></div>
+
+    <h2>Pay period</h2>
+    <div class="f"><label>Pay month<input id="f_month" type="month"></label><label>Pay date<input id="f_paydate" type="date"></label></div>
+    <div class="f"><label>Paid days<input id="f_paid" type="number" min="0" step="0.5"></label><label>Total days<input id="f_total" type="number" min="1" step="1"></label></div>
+    <div class="f"><label>Bank A/C no.<input id="f_ac" placeholder="Account number"></label><label>IFSC<input id="f_ifsc" placeholder="UTIB0000000"></label></div>
+    <div class="f"><label>Account holder<input id="f_holder" placeholder="Name on account"></label><label>Mode<input id="f_mode" value="Bank transfer"></label></div>
+
+    <h2>Earnings</h2>
+    <div class="f"><label>Basic salary<input id="f_basic" type="number" step="0.01" value="0"></label><label>HRA<input id="f_hra" type="number" step="0.01" value="0"></label></div>
+    <div class="f"><label>Conveyance<input id="f_conv" type="number" step="0.01" value="0"></label><label>Medical<input id="f_med" type="number" step="0.01" value="0"></label></div>
+    <div class="f"><label>Special allowance<input id="f_spec" type="number" step="0.01" value="0"></label><label>Incentive / commission<input id="f_inc" type="number" step="0.01" value="0"></label></div>
+
+    <h2>Deductions</h2>
+    <div class="f"><label>Provident fund<input id="f_pf" type="number" step="0.01" value="0"></label><label>Professional tax<input id="f_pt" type="number" step="0.01" value="0"></label></div>
+    <div class="f"><label>TDS<input id="f_tds" type="number" step="0.01" value="0"></label><label>ESI<input id="f_esi" type="number" step="0.01" value="0"></label></div>
+    <div class="f"><label>Other deductions<input id="f_oth" type="number" step="0.01" value="0"></label></div>
+
+    <div class="tot"><span>Gross earnings</span><b id="t_gross">Rs 0.00</b></div>
+    <div class="tot"><span>Total deductions</span><b id="t_ded">Rs 0.00</b></div>
+    <div class="tot"><span>Net pay</span><b id="t_net">Rs 0.00</b></div>
+
+    <div class="acts">
+      <button id="btnPrint">Print / Save PDF</button>
+      <button id="btnPdf" class="alt">Download PDF</button>
+      <button id="btnMail" class="gold">Email this slip</button>
+      <button id="btnSave" class="alt">Save structure</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="hint">Employee list Firestore (unickStaff) se aati hai. List na mile to manual entry se bhi slip ban sakti hai - sab fields editable hain. Amounts 2 decimal me hain.</div>
+  </div>
+
+  <div class="stage">
+    <div class="sheet" id="sheet"></div>
+  </div>
+</div>
+
+<div class="modal" id="mailModal">
+  <div class="mbox">
+    <div class="mhead"><b>Email preview</b><span style="font-size:12px;color:#5b6676">mail design wahi jo approved hai</span><button class="x" id="mClose">Close</button></div>
+    <div class="mbody"><div id="mailPrev"></div></div>
+    <div class="mfoot">
+      <div class="to">Recipient: <b>sksaharukhossain1996@gmail.com</b> (Boss test address - real employee ko abhi nahi jayega)</div>
+      <button id="mSend">Send test mail</button>
+    </div>
+  </div>
+</div>
+
+<div id="gate"><div class="gcard">
+  <img src="lockup-navy.png" alt="UNICK DIGITAL SOLUTIONS">
+  <h1>Salary slip generator</h1>
+  <p>Owner login only. Wahi login jo management dashboard me use hota hai.</p>
+  <label>User ID / email</label><input id="gUser" autocomplete="username" placeholder="owner email">
+  <label>Password</label><input id="gPass" type="password" autocomplete="current-password">
+  <div class="gerr" id="gErr"></div>
+  <button id="gBtn">Sign in</button>
+</div></div>
+
+<script type="module">
+const CONF={apiKey:'AIzaSyANRNCASxjGE-IZSLdCws_6W4VpjemO1aI',authDomain:'udecs-store.firebaseapp.com',projectId:'udecs-store',appId:'1:859203239571:web:e541cc2e68f880efa41766'};
+const OWNERS=['unickdigitalsolutions@gmail.com','sksaharukhossain1996@gmail.com','ecommerceunickdigital@gmail.com'];
+const WORKER='https://unick-docs.sksaharukhossain1996.workers.dev';
+const TEST_TO='sksaharukhossain1996@gmail.com';
+const $=(s)=>document.querySelector(s);
+let auth=null,db=null,FS=null,AUM=null,STAFF=[],curStaffId='',mailHtml='',pdfBusy=false;
+
+/* ---------- money + words ---------- */
+const r2=(n)=>Math.round((Number(n)||0)*100)/100;
+const money=(n)=>r2(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ONES=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+const TENS=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function two(n){n=Math.floor(n);if(n<20)return ONES[n];const t=Math.floor(n/10),o=n%10;return TENS[t]+(o?' '+ONES[o]:'')}
+function three(n){n=Math.floor(n);const h=Math.floor(n/100),r=n%100;let s='';if(h)s+=ONES[h]+' Hundred';if(r)s+=(s?' ':'')+two(r);return s}
+function words(num){
+  num=Math.floor(Math.abs(Number(num)||0));
+  if(!num)return 'Zero';
+  const cr=Math.floor(num/10000000);num%=10000000;
+  const lk=Math.floor(num/100000);num%=100000;
+  const th=Math.floor(num/1000);num%=1000;
+  let s='';
+  if(cr)s+=three(cr)+' Crore ';
+  if(lk)s+=two(lk)+' Lakh ';
+  if(th)s+=two(th)+' Thousand ';
+  if(num)s+=three(num);
+  return s.replace(/\s+/g,' ').trim();
+}
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function monthLabel(v){ if(!v)return ''; const [y,m]=v.split('-'); return MONTHS[Number(m)-1]+' '+y; }
+function dLabel(v){ if(!v)return ''; const d=new Date(v+'T00:00:00'); if(isNaN(d))return v; return String(d.getDate()).padStart(2,'0')+' '+MONTHS[d.getMonth()].slice(0,3)+' '+d.getFullYear(); }
+function daysIn(y,m){ return new Date(y,m,0).getDate(); }
+
+/* ---------- state from form ---------- */
+const F={name:'f_name',empId:'f_empId',desig:'f_desig',dept:'f_dept',doj:'f_doj',pan:'f_pan',uan:'f_uan',email:'f_email',
+ month:'f_month',paydate:'f_paydate',paid:'f_paid',total:'f_total',ac:'f_ac',ifsc:'f_ifsc',holder:'f_holder',mode:'f_mode',
+ basic:'f_basic',hra:'f_hra',conv:'f_conv',med:'f_med',spec:'f_spec',inc:'f_inc',pf:'f_pf',pt:'f_pt',tds:'f_tds',esi:'f_esi',oth:'f_oth'};
+function vals(){const o={};for(const k in F){const el=$('#'+F[k]);o[k]=el?el.value:''}return o}
+const EARN=[['basic','Basic salary'],['hra','House rent allowance'],['conv','Conveyance allowance'],['med','Medical allowance'],['spec','Special allowance'],['inc','Incentive / bonus (15% commission)']];
+const DED=[['pf','Provident fund (12%)'],['pt','Professional tax'],['tds','TDS (income tax)'],['esi','ESI'],['oth','Other deductions']];
+function totals(v){const g=r2(EARN.reduce((s,[k])=>s+r2(v[k]),0));const d=r2(DED.reduce((s,[k])=>s+r2(v[k]),0));return {g,d,net:r2(g-d)}}
+
+/* ---------- render ---------- */
+function render(){
+  const v=vals(),t=totals(v);
+  const rows=Math.max(EARN.length,DED.length);
+  let trs='';
+  for(let i=0;i<rows;i++){
+    const e=EARN[i],d=DED[i];
+    trs+='<tr><td>'+(e?e[1]:'')+'</td><td class="n">'+(e?money(v[e[0]]):'')+'</td><td>'+(d?d[1]:'')+'</td><td class="n">'+(d?money(v[d[0]]):'')+'</td></tr>';
+  }
+  $('#sheet').innerHTML=
+  '<img class="wm" src="mark-512.png" alt="">'+
+  '<div class="strip"><img src="lockup-navy.png" alt="UNICK DIGITAL SOLUTIONS">'+
+    '<div class="r"><div class="t">SALARY SLIP</div><div class="s">Pay period: '+(monthLabel(v.month)||'-')+'<br>Issued by UNICK DIGITAL SOLUTIONS</div></div></div>'+
+  '<div class="goldline"></div>'+
+  '<div class="sbody">'+
+    '<h1>Salary slip - '+(monthLabel(v.month)||'-')+'</h1>'+
+    '<div class="sub">Issued by UNICK DIGITAL SOLUTIONS &middot; Salary paid on 5th of every month</div>'+
+    '<div class="grid2">'+
+      '<div class="box"><div class="k">Employee</div>'+
+        '<div class="row"><span>Name</span><b>'+(v.name||'-')+'</b></div>'+
+        '<div class="row"><span>Employee ID</span><b>'+(v.empId||'-')+'</b></div>'+
+        '<div class="row"><span>Designation</span><b>'+(v.desig||'-')+'</b></div>'+
+        '<div class="row"><span>Department</span><b>'+(v.dept||'-')+'</b></div>'+
+        '<div class="row"><span>Date of joining</span><b>'+(dLabel(v.doj)||'-')+'</b></div>'+
+        '<div class="row"><span>PAN</span><b>'+(v.pan||'-')+'</b></div>'+
+        '<div class="row"><span>UAN / PF no.</span><b>'+(v.uan||'-')+'</b></div></div>'+
+      '<div class="box"><div class="k">Payment</div>'+
+        '<div class="row"><span>Pay date</span><b>'+(dLabel(v.paydate)||'-')+'</b></div>'+
+        '<div class="row"><span>Paid days</span><b>'+(v.paid||'0')+' / '+(v.total||'0')+'</b></div>'+
+        '<div class="row"><span>Mode</span><b>'+(v.mode||'Bank transfer')+'</b></div>'+
+        '<div class="row"><span>Bank A/C no.</span><b>'+(v.ac?'XXXXXX'+String(v.ac).slice(-4):'-')+'</b></div>'+
+        '<div class="row"><span>Paid by</span><b>UNICK DIGITAL SOLUTIONS</b></div></div>'+
+    '</div>'+
+    '<table class="t"><tr><th>Earnings</th><th style="text-align:right">Amount</th><th>Deductions</th><th style="text-align:right">Amount</th></tr>'+
+      trs+
+      '<tr class="tot"><td>Gross earnings</td><td class="n">'+money(t.g)+'</td><td>Total deductions</td><td class="n">'+money(t.d)+'</td></tr>'+
+    '</table>'+
+    '<div class="net"><div class="l"><div class="k">Net pay</div><div class="v">'+words(t.net)+' Only</div></div><div class="r">&#8377; '+money(t.net)+'</div></div>'+
+    '<p class="note">Credited to the employee bank account on record. Salary is processed on the 5th of every month at 10:00 AM. Deductions follow the statutory rates in force for the pay period. For any correction in this slip, write to unickdigitalsolutions@gmail.com within 7 days of the pay date.</p>'+
+    '<div class="signrow">'+
+      '<div class="gen">This is a computer-generated salary slip issued by UNICK DIGITAL SOLUTIONS under GSTIN 19AODPH1519N1ZS.<br>Salary is paid from the UNICK DIGITAL E-COMMERCE SOLUTIONS account (Axis Bank, Cashfree virtual account 94262550UNICK).</div>'+
+      '<div class="sign"><div class="for">For <b>UNICK DIGITAL SOLUTIONS</b></div><div class="sigwrap"><img src="stamp-round.png" alt=""></div><div class="line"></div><div class="who">Authorised Signatory</div><div class="role">UNICK DIGITAL SOLUTIONS &middot; HR Team</div></div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="foot"><div class="l"><b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b><br>Garpurusottampur, Pratappur, Bahirgram, Purba Medinipur, West Bengal 721152, India<br><span>Call +91 8065588424</span> &middot; <span>WhatsApp +91 9845485437</span> &middot; Gmail unickdigitalsolutions@gmail.com<br><span>GSTIN 19AODPH1519N1ZS</span> &middot; PAN AODPH1519N</div>'+
+    '<div class="r"><b>unick.udecs.store</b><br>Salary slip &middot; '+(monthLabel(v.month).split(' ')[0]||'')+' '+(v.month?v.month.slice(0,4):'')+' &middot; '+(v.empId||'-')+'</div></div>';
+  $('#t_gross').textContent='Rs '+money(t.g);
+  $('#t_ded').textContent='Rs '+money(t.d);
+  $('#t_net').textContent='Rs '+money(t.net);
+  mailHtml=buildMail(v,t);
+}
+
+/* ---------- mail ---------- */
+function buildMail(v,t){
+  const row=(k,val)=>'<tr><td style="padding:9px 0;border-bottom:1px solid #e3e7ee;font-size:13px;color:#5b6676;width:48%">'+k+'</td><td style="padding:9px 0;border-bottom:1px solid #e3e7ee;font-size:13px;font-weight:700;color:#0f2240;text-align:right">'+val+'</td></tr>';
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f6"><tr><td align="center">'+
+  '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden">'+
+  '<tr><td style="background:#ffffff;padding:20px 22px 12px;border-bottom:1px solid #eceff4"><table role="presentation" width="100%"><tr>'+
+  '<td align="left"><img src="https://unick.udecs.store/lockup-navy.png" alt="UNICK DIGITAL SOLUTIONS" width="150" style="display:block;width:150px;height:auto;border:0"></td>'+
+  '<td align="right" style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#0f2240;font-weight:bold;line-height:1.7">Salary<br>slip</td>'+
+  '</tr></table></td></tr>'+
+  '<tr><td style="height:3px;background:#c9a227;font-size:0;line-height:0">&nbsp;</td></tr>'+
+  '<tr><td style="padding:24px 22px 8px">'+
+  '<h1 style="margin:0 0 6px;font-size:20px;color:#0f2240">Your salary for '+monthLabel(v.month)+' is credited</h1>'+
+  '<div style="font-size:12px;color:#5b6676;margin-bottom:18px">UNICK DIGITAL SOLUTIONS &middot; salary is processed on the 5th of every month</div>'+
+  '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:16px">'+
+  row('Employee',(v.name||'-')+(v.empId?' ('+v.empId+')':''))+row('Designation',v.desig||'-')+row('Pay period',monthLabel(v.month))+row('Pay date',dLabel(v.paydate))+
+  row('Gross earnings','Rs '+money(t.g))+row('Total deductions','Rs '+money(t.d))+'</table>'+
+  '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf7ee;border-left:4px solid #e2bd78;margin:4px 0 16px"><tr><td style="padding:12px 14px">'+
+  '<div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8a6a2c;font-weight:bold">Net pay</div>'+
+  '<div style="font-size:26px;font-weight:bold;color:#0f2240;margin-top:4px">Rs '+money(t.net)+'</div>'+
+  '<div style="font-size:12px;color:#5b6676;margin-top:2px">'+words(t.net)+' Only</div>'+
+  '</td></tr></table>'+
+  '<p style="font-size:13px;color:#233043;line-height:1.7;margin:0 0 12px">The amount is credited to the bank account we have on record. The full salary slip for this month is attached as a PDF.</p>'+
+  '<p style="font-size:12px;color:#5b6676;line-height:1.7;margin:0 0 14px">If any figure looks wrong, reply to this mail within 7 days of the pay date and HR will check it.</p>'+
+  '<p style="font-size:13px;color:#233043;line-height:1.7;margin:0 0 4px">Regards,<br><b>HR Team</b><br>UNICK DIGITAL SOLUTIONS</p>'+
+  '</td></tr>'+
+  '<tr><td style="background:#0a1828;padding:16px 22px;font-size:11px;line-height:1.9;color:#c3cddb">'+
+  '<b style="color:#ffffff;font-size:12px;letter-spacing:1px">UNICK DIGITAL E-COMMERCE SOLUTIONS</b><br>'+
+  'Garpurusottampur, Pratappur, Bahirgram, Purba Medinipur, West Bengal 721152<br>'+
+  '<span style="color:#e2bd78">Call +91 8065588424</span> &middot; <span style="color:#e2bd78">WhatsApp +91 9845485437</span> &middot; unickdigitalsolutions@gmail.com<br>'+
+  'GSTIN 19AODPH1519N1ZS &middot; unick.udecs.store</td></tr>'+
+  '</table></td></tr></table>';
+}
+
+/* ---------- messages ---------- */
+function msg(text,kind){const m=$('#msg');m.className='msg on '+(kind||'ok');m.textContent=text}
+
+/* ---------- firestore employees ---------- */
+async function loadStaff(){
+  const sel=$('#empPick');
+  try{
+    const snap=await FS.getDocs(FS.query(FS.collection(db,'unickStaff')));
+    STAFF=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!r.status||/^approved$/i.test(String(r.status)));
+    STAFF.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
+    sel.innerHTML='<option value="">-- select employee --</option>'+STAFF.map(r=>'<option value="'+r.id+'">'+((r.name||'(no name)')+(r.unsId?' - '+r.unsId:''))+'</option>').join('')+'<option value="__manual">Manual entry (list me nahi)</option>';
+    msg('Employee list load ho gayi: '+STAFF.length+' staff.','ok');
+  }catch(e){
+    sel.innerHTML='<option value="__manual">Manual entry (list load nahi hui)</option>';
+    msg('Employee list nahi mili ('+(e.code||e.message)+'). Manual entry se slip ban sakti hai - sab fields bhar do.','err');
+  }
+}
+function fillFromStaff(r){
+  curStaffId=r.id||'';
+  const set=(k,v)=>{const el=$('#'+F[k]);if(el&&v!=null&&v!=='')el.value=v};
+  set('name',r.name);set('empId',r.unsId);set('desig',r.designation||r.role);set('dept',r.department||r.role);
+  set('pan',r.pan);set('uan',r.uan);set('email',r.email);set('ac',r.bankAccount);set('ifsc',r.ifsc);set('holder',r.accountHolder||r.name);
+  if(r.joinedAt){const d=String(r.joinedAt).slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(d))$('#f_doj').value=d}
+  loadStructure(curStaffId);
+}
+/* ---------- structure save/load ---------- */
+const LSK='unick-salary-structure';
+function lsAll(){try{return JSON.parse(localStorage.getItem(LSK)||'{}')}catch(e){return {}}}
+function structureKeys(){return ['desig','dept','doj','pan','uan','ac','ifsc','holder','mode','basic','hra','conv','med','spec','inc','pf','pt','tds','esi','oth']}
+async function loadStructure(id){
+  if(!id)return;
+  let rec=null;
+  try{const d=await FS.getDoc(FS.doc(db,'unickSalaryProfiles',id));if(d.exists())rec=d.data()}catch(e){}
+  if(!rec)rec=lsAll()[id]||null;
+  if(!rec)return;
+  structureKeys().forEach(k=>{const el=$('#'+F[k]);if(el&&rec[k]!=null&&rec[k]!=='')el.value=rec[k]});
+  render();
+}
+async function saveStructure(){
+  const v=vals(),id=curStaffId||('manual-'+(v.empId||v.name||'entry'));
+  const rec={};structureKeys().forEach(k=>rec[k]=v[k]);
+  rec.name=v.name;rec.empId=v.empId;rec.updatedAt=new Date().toISOString();
+  try{
+    await FS.setDoc(FS.doc(db,'unickSalaryProfiles',id),rec,{merge:true});
+    msg('Structure cloud me save ho gaya ('+id+').','ok');
+  }catch(e){
+    const all=lsAll();all[id]=rec;localStorage.setItem(LSK,JSON.stringify(all));
+    msg('Cloud save nahi hua ('+(e.code||e.message)+'). Is device par save kar diya - agli baar isi browser me khulega.','err');
+  }
+}
+
+/* ---------- pdf ---------- */
+async function makePdf(){
+  const mod=await import('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');
+  const html2pdf=mod.default||window.html2pdf;
+  const el=$('#sheet');
+  const blob=await html2pdf().set({margin:0,filename:'slip.pdf',image:{type:'jpeg',quality:.95},
+    html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:el.scrollWidth},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(el).outputPdf('blob');
+  return blob;
+}
+function fileName(){
+  const v=vals();
+  return ('Salary-slip-'+((v.empId||v.name||'employee').replace(/[^A-Za-z0-9._-]+/g,'-'))+'-'+(v.month||'')).replace(/-+$/,'')+'.pdf';
+}
+async function downloadPdf(){
+  if(pdfBusy)return;pdfBusy=true;$('#btnPdf').disabled=true;$('#btnPdf').textContent='Making PDF...';
+  try{
+    const blob=await makePdf();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fileName();document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    msg('PDF download ho gaya: '+fileName(),'ok');
+  }catch(e){
+    msg('PDF nahi ban saka ('+(e.message||e)+'). "Print / Save PDF" use karo - usme "Save as PDF" chuno.','err');
+  }
+  pdfBusy=false;$('#btnPdf').disabled=false;$('#btnPdf').textContent='Download PDF';
+}
+const b64=(blob)=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(blob)});
+
+/* ---------- mail send ---------- */
+async function sendMail(){
+  const btn=$('#mSend');btn.disabled=true;btn.textContent='Sending...';
+  const v=vals(),t=totals(v);
+  let pdf='';
+  try{const blob=await makePdf();pdf=await b64(blob)}catch(e){}
+  try{
+    const tok=await auth.currentUser.getIdToken();
+    const r=await fetch(WORKER+'/salary/send',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},
+      body:JSON.stringify({to:TEST_TO,subject:'Salary slip - '+monthLabel(v.month)+' - UNICK DIGITAL SOLUTIONS',
+        html:mailHtml,pdf:pdf,filename:fileName(),employee:(v.name||'')+' '+(v.empId||''),net:t.net})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+    msg('Test mail bhej diya '+TEST_TO+' par'+(pdf?' (PDF attach)':' (PDF attach nahi hua)')+'.','ok');
+    $('#mailModal').classList.remove('on');
+  }catch(e){
+    msg('Mail nahi gaya: '+(e.message||e),'err');
+  }
+  btn.disabled=false;btn.textContent='Send test mail';
+}
+
+/* ---------- wire up ---------- */
+function defaults(){
+  const now=new Date();
+  const m=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  $('#f_month').value=m;
+  const nd=new Date(now.getFullYear(),now.getMonth()+1,5);
+  $('#f_paydate').value=nd.getFullYear()+'-'+String(nd.getMonth()+1).padStart(2,'0')+'-05';
+  const dim=daysIn(now.getFullYear(),now.getMonth()+1);
+  $('#f_total').value=dim;$('#f_paid').value=dim;
+}
+function wire(){
+  Object.values(F).forEach(id=>{const el=$('#'+id);if(el){el.addEventListener('input',render);el.addEventListener('change',render)}});
+  $('#empPick').addEventListener('change',(e)=>{
+    const id=e.target.value;
+    if(id==='__manual'||!id){curStaffId='';return}
+    const r=STAFF.find(x=>x.id===id);if(r)fillFromStaff(r);
+  });
+  $('#btnPrint').onclick=()=>window.print();
+  $('#btnPdf').onclick=downloadPdf;
+  $('#btnSave').onclick=saveStructure;
+  $('#btnMail').onclick=()=>{$('#mailPrev').innerHTML=mailHtml;$('#mailModal').classList.add('on')};
+  $('#mClose').onclick=()=>$('#mailModal').classList.remove('on');
+  $('#mSend').onclick=sendMail;
+  $('#signout').onclick=async()=>{if(auth)await AUM.signOut(auth)};
+  $('#gBtn').onclick=doLogin;
+  $('#gPass').addEventListener('keydown',(e)=>{if(e.key==='Enter')doLogin()});
+}
+async function doLogin(){
+  const id=$('#gUser').value.trim(),pw=$('#gPass').value;
+  const em=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(id)?id.toLowerCase():id.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')+'@unick-dash.internal';
+  $('#gErr').textContent='Signing in...';
+  try{
+    await AUM.signInWithEmailAndPassword(auth,em,pw);
+    if(!OWNERS.includes(String(auth.currentUser.email||'').toLowerCase())){
+      await AUM.signOut(auth);
+      $('#gErr').textContent='Ye account owner list me nahi hai. Owner login use karo.';
+      return;
+    }
+    $('#gErr').textContent='';
+  }catch(e){
+    $('#gErr').textContent=e.code==='auth/invalid-credential'?'User ID ya password galat hai.':(e.message||'Login nahi hua.');
+  }
+}
+(async function boot(){
+  defaults();render();wire();
+  const a=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js');
+  const au=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js');
+  const f=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js');
+  AUM=au;FS=f;
+  const app=a.initializeApp(CONF,'unick-dash');
+  auth=au.getAuth(app);db=f.getFirestore(app);
+  au.onAuthStateChanged(auth,async(u)=>{
+    if(!u){$('#gate').classList.add('on');$('#whoami').textContent='Not signed in';return}
+    if(!OWNERS.includes(String(u.email||'').toLowerCase())){
+      await au.signOut(auth);
+      $('#gErr').textContent='Ye account owner list me nahi hai.';
+      return;
+    }
+    $('#gate').classList.remove('on');
+    $('#whoami').textContent=u.email;
+    await loadStaff();
+  });
+})();
+</script>
+</body></html>
