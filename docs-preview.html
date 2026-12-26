@@ -110,7 +110,7 @@ const API='https://unick-docs.sksaharukhossain1996.workers.dev';
 const FBCFG={apiKey:'AIzaSyANRNCASxjGE-IZSLdCws_6W4VpjemO1aI',authDomain:'udecs-store.firebaseapp.com',projectId:'udecs-store',appId:'1:859203239571:web:e541cc2e68f880efa41766'};
 const A=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js');
 const AU=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js');
-const app=A.initializeApp(FBCFG,'unick-docs-preview');
+const app=A.getApps().length?A.getApp():A.initializeApp(FBCFG,'unick-panel');
 const auth=AU.getAuth(app);
 
 const SLOTS=[
