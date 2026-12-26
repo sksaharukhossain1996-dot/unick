@@ -1,0 +1,15 @@
+{
+  "name": "UDS Employee - UNICK Digital Solutions",
+  "short_name": "UDS Employee",
+  "description": "Lead entry, attendance and commission for approved UNICK staff.",
+  "start_url": "/preview/uds-employee.html?preview=1",
+  "scope": "/preview/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#d4d0c8",
+  "theme_color": "#0a246a",
+  "icons": [
+    {"src": "/mark-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/mark-square.png", "sizes": "212x212", "type": "image/png"}
+  ]
+}
