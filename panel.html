@@ -400,7 +400,7 @@ async function afterLogin(u){
   prof=await fb.FS.getDoc(fb.FS.doc(fb.db,'unickPanelUsers',u.uid,'meta','profile'));
  }catch(e){
   // panel data lives on the documents worker; go straight there
-  location.href='/panel-pos.html?v=2';return;
+  location.href='/panel-pos.html?v=3';return;
  }
  if(prof.exists()){
   D={user:prof.data(),customers:[],invoices:[],expenses:[],items:[],unickDues:[]};
