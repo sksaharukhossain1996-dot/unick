@@ -125,8 +125,8 @@ body{padding:28px 0}
     <div class="field"><label>GMAIL / EMAIL ADDRESS</label>
       <input id="emInput" type="email" autocomplete="email" placeholder="you@gmail.com" inputmode="email">
     </div>
-    <button class="btn" id="sendEmailOtpBtn" style="display:none">Get 6-digit code by email &rarr;</button>
-    <div class="login-note" id="otpNote">Email code sign-in is being switched to the UNICK mail and will be back shortly. Use Google or email and password for now.</div>
+    <button class="btn" id="sendEmailOtpBtn">Get 6-digit code by email &rarr;</button>
+    <div class="login-note" id="otpNote">Most customers use this. The code comes from UNICK DIGITAL SOLUTIONS and works for any email, Gmail included.</div>
 
     <div class="orline"><span>or</span></div>
     <button class="btn ghost" id="googleBtn">Continue with Google</button>
@@ -537,7 +537,7 @@ function applyCustLogo(){
  var h=$('headCustLogo');if(u.logoData){h.src=u.logoData;h.style.display=''}else{h.style.display='none'}
  var p=$('pfLogoPrev');if(u.logoData){p.src=u.logoData;p.style.display=''}}
 /* login: Gmail OTP, Google, email + password (phone OTP removed) */
-var OTP_API='https://udecs-api.sksaharukhossain1996.workers.dev';
+var OTP_API='https://unick-docs.sksaharukhossain1996.workers.dev';
 var otpEmail='';
 function lerr(id,msg){var e=$(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='';e.textContent=msg}
 function mapErr(e){
@@ -563,7 +563,7 @@ $('sendEmailOtpBtn').onclick=async function(){
  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){lerr('loginErr','Enter a valid email address, for example you@gmail.com.');return}
  var btn=this;btn.disabled=true;btn.textContent='Sending code...';
  try{
-  var r=await fetch(OTP_API+'/unick/otp/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em})});
+  var r=await fetch(OTP_API+'/otp/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em})});
   var j=await r.json().catch(function(){return{}});
   if(!r.ok){lerr('loginErr',j.error||'We could not email the code just now. Try again in a moment.');btn.disabled=false;btn.textContent='Get 6-digit code by email →';return}
   otpEmail=em;$('otpEmailShow').textContent=em;lerr('otpErr','');showStep('loginStep2');
@@ -579,11 +579,12 @@ $('verifyEmailOtpBtn').onclick=async function(){
  if(code.length!==6){lerr('otpErr','Enter the 6-digit code from the email.');return}
  var btn=this;btn.disabled=true;btn.textContent='Checking...';
  try{
-  var r=await fetch(OTP_API+'/unick/otp/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:otpEmail,code:code})});
+  var r=await fetch(OTP_API+'/otp/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:otpEmail,code:code})});
   var j=await r.json().catch(function(){return{}});
   if(!r.ok){lerr('otpErr',j.error||'That code did not work. Ask for a new one.');btn.disabled=false;btn.textContent='Verify & login';return}
   await fbInit();
-  await fb.AU.signInWithCustomToken(fb.auth,j.token);
+  if(!j.password){lerr('otpErr',j.error||'That code did not work. Ask for a new one.');btn.disabled=false;btn.textContent='Verify & login';return}
+  await fb.AU.signInWithEmailAndPassword(fb.auth,otpEmail,j.password);
  }catch(e){lerr('otpErr','Could not sign you in. Try again.');btn.disabled=false;btn.textContent='Verify & login';return}
  btn.disabled=false;btn.textContent='Verify & login';
 };
