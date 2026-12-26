@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNICK DIGITAL SOLUTIONS - Payment Received (mail sample)</title>
+<style>
+:root{--navy:#0f2240;--navy2:#162f52;--gold:#c9a227;--gold2:#e2bd78;--ink:#233043;--muted:#5b6676;--line:#e3e7ee;--cream:#fbf7ee}
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f6;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);padding:18px}
+.mail{max-width:640px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(15,34,64,.12)}
+.hdr{background:linear-gradient(135deg,#162f52 0%,#0f2240 60%,#0a1828 100%);padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hdr img{width:150px;display:block}
+.hdr .tag{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);text-align:right;line-height:1.7;font-weight:700}
+.gold{height:4px;background:linear-gradient(90deg,#b8893b,#e2bd78 45%,#b8893b)}
+.body{padding:24px 22px 8px}
+h1{margin:0 0 4px;font-size:20px;color:var(--navy);letter-spacing:.02em}
+.sub{font-size:12px;color:var(--muted);margin-bottom:18px}
+.badge{display:inline-block;background:#eaf3e8;color:#1f6b32;border:1px solid #bfe0c6;border-radius:20px;padding:4px 11px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+table.kv{width:100%;border-collapse:collapse;margin-bottom:16px}
+table.kv td{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+table.kv td:first-child{color:var(--muted);width:44%}
+table.kv td:last-child{text-align:right;font-weight:700;color:var(--navy)}
+.paid{background:var(--cream);border-left:4px solid var(--gold2);padding:12px 14px;margin:4px 0 16px}
+.paid .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a6a2c;font-weight:800}
+.paid .v{font-size:24px;font-weight:800;color:var(--navy);margin-top:4px}
+.paid .s{font-size:12px;color:#5b6676;margin-top:2px}
+.note{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.foot{background:#0a1828;color:#c3cddb;padding:16px 22px;font-size:11px;line-height:1.9}
+.foot b{color:#fff;font-size:12px;letter-spacing:.06em}
+.foot span{color:var(--gold2)}
+.meta{font-size:10.5px;color:#8a94a4;text-align:center;padding:10px 22px 16px;line-height:1.7}
+</style></head><body>
+<div class="mail">
+  <div class="hdr">
+    <img src="../lockup-light.png" alt="UNICK DIGITAL SOLUTIONS">
+    <div class="tag">Owner alert<br>Internal</div>
+  </div>
+  <div class="gold"></div>
+  <div class="body">
+    <div class="badge" id="mBadge">Payment received</div>
+    <h1>Payment received - <span id="mName">Rahul Sharma</span></h1>
+    <div class="sub" id="mLine">GST registration &middot; Lead UL-1049</div>
+    <div class="paid">
+      <div class="k">Amount received</div>
+      <div class="v" id="mNow">&#8377;809</div>
+      <div class="s" id="mMode">Bank transfer - auto verified</div>
+    </div>
+    <table class="kv">
+      <tr><td>Customer</td><td id="kName">Rahul Sharma</td></tr>
+      <tr><td>Service</td><td id="kSvc">GST registration</td></tr>
+      <tr><td>Lead no</td><td id="kNo">UL-1049</td></tr>
+      <tr><td>Total service amount</td><td id="kTotal">&#8377;899</td></tr>
+      <tr><td>Plan</td><td id="kPlan">Full payment - 10% discount</td></tr>
+      <tr><td>Discount given</td><td id="kDisc">-&#8377;90</td></tr>
+      <tr><td>Amount received now</td><td id="kNow">&#8377;809</td></tr>
+      <tr><td>Balance pending</td><td id="kBal">&#8377;0</td></tr>
+      <tr><td>Next payment date</td><td id="kDue">-</td></tr>
+      <tr><td>Payment mode</td><td id="kMode">Bank transfer</td></tr>
+      <tr><td>Reference / UTR</td><td id="kRef">-</td></tr>
+    </table>
+    <div class="note" id="mNote">Bank transfer auto verified. No auto charge - this is a record only. The customer copy is a separate mail; this one is the owner alert.</div>
+  </div>
+  <div class="foot">
+    <b>UNICK DIGITAL SOLUTIONS</b><br>
+    Garpurusottampur, Pratappur, Bahirgram, Purba Medinipur, West Bengal 721152<br>
+    <span>Call +91 8065588424</span> &middot; <span>WhatsApp +91 9845485437</span> &middot; Gmail unickdigitalsolutions@gmail.com<br>
+    GSTIN 19AODPH1519N1ZS &middot; unick.udecs.store
+  </div>
+  <div class="meta">Sent to sksaharukhossain1996@gmail.com &middot; From name UNICK DIGITAL SOLUTIONS &middot; reply-to unickdigitalsolutions@gmail.com &middot; sender route: same as the live UNICK mail route</div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+const m=n=>'\u20b9'+Number(n||0).toLocaleString('en-IN');
+const total=Number(q.get('total')||899), now=Number(q.get('now')||0), bal=Number(q.get('bal')||0);
+const plan=q.get('plan')||'full', mode=q.get('mode')||'bank';
+const name=q.get('name')||'Rahul Sharma', svc=q.get('service')||'GST registration';
+const disc=plan==='full'?Math.round(total*10)/100:0;
+const modeName={bank:'Bank transfer',qr:'QR payment',udecs:'UDECS Pay (PayU / Cashfree link)'}[mode];
+document.getElementById('mName').textContent=name;
+document.getElementById('mLine').textContent=svc+' \u00b7 Lead '+(q.get('lead')||'UL-1049');
+document.getElementById('mNow').textContent=m(now||(plan==='full'?total-disc:Math.round(total*30)/100));
+document.getElementById('mMode').textContent=modeName+(mode==='qr'?' - manually verified by owner':(mode==='udecs'?' - auto verified':' - auto verified'));
+document.getElementById('kName').textContent=name;
+document.getElementById('kSvc').textContent=svc;
+document.getElementById('kNo').textContent=q.get('lead')||'UL-1049';
+document.getElementById('kTotal').textContent=m(total);
+document.getElementById('kPlan').textContent=plan==='full'?'Full payment - 10% discount':'30% down payment - 70% later';
+document.getElementById('kDisc').textContent=disc?'-'+m(disc):'\u2014';
+document.getElementById('kDisc').parentElement.style.display=disc?'':'none';
+document.getElementById('kNow').textContent=m(now||(plan==='full'?total-disc:Math.round(total*30)/100));
+document.getElementById('kBal').textContent=m(bal);
+document.getElementById('kDue').textContent=q.get('due')||'-';
+document.getElementById('kMode').textContent=modeName;
+document.getElementById('kRef').textContent=q.get('ref')||'-';
+document.getElementById('mNote').textContent=mode==='qr'
+  ?'QR payment was verified manually (after owner approval). No auto charge - this is a record only. The customer copy is a separate mail.'
+  :(mode==='udecs'?'Payment was auto verified through the UDECS Pay link. No auto charge - this is a record only. The customer copy is a separate mail.':'Bank transfer was auto verified. No auto charge - this is a record only. The customer copy is a separate mail.');
+</script>
+</body></html>

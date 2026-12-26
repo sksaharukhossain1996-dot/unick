@@ -137,6 +137,22 @@ tfoot td.r{text-align:right}
  .vbar h3{flex:1 1 100%;font-size:12.5px}
  .status{font-size:10.5px;gap:8px}
 }
+
+/* ---------- payment step ---------- */
+.paywrap{display:grid;grid-template-columns:1fr;gap:8px;padding:8px}
+@media(min-width:760px){.paywrap{grid-template-columns:1fr 1fr}}
+.paymodes{display:grid;grid-template-columns:1fr;gap:7px}
+@media(min-width:560px){.paymodes{grid-template-columns:1fr 1fr 1fr}}
+.pm{display:block;border:1.5px solid var(--cline);background:#fff;border-radius:6px;padding:8px 9px;cursor:pointer;font-size:11px;line-height:1.5;color:#33415c}
+.pm.on{border-color:#0f2240;background:#f4f7fc;box-shadow:0 0 0 1px #0f2240 inset}
+.pm input{margin:0 6px 0 0;vertical-align:-2px}
+.pm b{display:block;font-size:12px;color:#0f2240;margin-bottom:2px}
+.pm span{color:#5b6a85}
+.amtbig{font-size:20px;font-weight:800;color:#0f2240}
+#v-pay .kv{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px dashed #e6e2d6}
+#v-pay .kv span{color:#5b6a85;font-size:12px}
+#v-pay .kv b{color:#0f2240;font-size:13px}
+#v-pay .kv b.amtbig{font-size:20px}
 </style>
 </head>
 <body>
@@ -254,6 +270,57 @@ tfoot td.r{text-align:right}
           <button class="btn red" onclick="clearForm()">Cancel - Esc</button>
           <button class="btn lite" onclick="printSheet('print')">Print</button>
           <button class="btn gold" onclick="showView('leads')">Search leads</button>
+        </div>
+      </div>
+
+
+      <!-- PAYMENT STEP -->
+      <div class="view" id="v-pay">
+        <div class="vbar"><h3>Payment step</h3><span class="hint" id="payLeadLine">Lead: -</span></div>
+        <div class="paywrap">
+          <div class="card">
+            <h4>1. Plan</h4>
+            <div class="f"><label>Payment plan</label>
+              <select id="pPlan" onchange="payCalc()">
+                <option value="full">Full payment - 10% discount</option>
+                <option value="down30">30% down payment - 70% later</option>
+              </select>
+            </div>
+            <div class="f" id="pNextWrap" style="display:none"><label>Next payment</label>
+              <select id="pNext" onchange="payCalc()">
+                <option value="30">After 30 days</option>
+                <option value="60">After 60 days</option>
+                <option value="90">After 90 days</option>
+                <option value="custom">Custom date</option>
+              </select>
+            </div>
+            <div class="f" id="pCustomWrap" style="display:none"><label>Custom next payment date</label><input id="pCustom" type="date" onchange="payCalc()"></div>
+            <div class="f"><label>Reference / UTR (optional)</label><input id="pRef" placeholder="UTR, UPI ref ya receipt no" onchange="payCalc()"></div>
+          </div>
+          <div class="card">
+            <h4>2. Amount</h4>
+            <div class="kv"><span>Lead amount</span><b id="pTotal">&#8377;0</b></div>
+            <div class="kv" id="pDiscRow"><span>Discount 10%</span><b id="pDisc">-&#8377;0</b></div>
+            <div class="kv"><span>Payable now</span><b class="amtbig" id="pNow">&#8377;0</b></div>
+            <div class="kv" id="pBalRow" style="display:none"><span>Balance later</span><b id="pBal">&#8377;0</b></div>
+            <div class="kv" id="pDueRow" style="display:none"><span>Next payment date</span><b id="pDue">-</b></div>
+          </div>
+        </div>
+        <div class="card" style="margin:0 8px 8px">
+          <h4>3. Payment mode</h4>
+          <div class="paymodes">
+            <label class="pm on" id="pmBank"><input type="radio" name="pmode" value="bank" checked onchange="payMode()"><b>Bank transfer</b><span>UNICK DIGITAL SOLUTIONS<br>A/c 94262550UNICK<br>IFSC UTIB0CCH274 (Axis)</span></label>
+            <label class="pm" id="pmQr"><input type="radio" name="pmode" value="qr" onchange="payMode()"><b>QR payment</b><span>Scan &amp; pay<br>manual verification</span></label>
+            <label class="pm" id="pmUpi"><input type="radio" name="pmode" value="udecs" onchange="payMode()"><b>UDECS Pay</b><span>PayU / Cashfree link<br>auto verified</span></label>
+          </div>
+          <div class="hint" id="pmNote" style="margin-top:7px">Bank transfer aur UDECS Pay auto verify hote hain. QR payment manual - paisa aane ke baad owner approve karega, tab hi "Payment received" mail jayegi.</div>
+        </div>
+        <div class="warn" id="payWarn" style="margin:0 8px 8px"></div>
+        <div class="actions">
+          <button class="btn green" onclick="savePayment()">Save payment</button>
+          <button class="btn gold" onclick="openMailPreview()">Payment Received mail sample</button>
+          <button class="btn" onclick="showView('entry')">Back to entry</button>
+          <button class="btn lite" onclick="showView('leads')">Search leads</button>
         </div>
       </div>
 
@@ -597,7 +664,9 @@ async function saveLead(again){
     staffId:S.staff?S.staff.unsId:'', staffName:S.staff?S.staff.name:'', staffUid:S.me?S.me.uid:'',
     assignedTo:S.staff?S.staff.unsId:'', assignedName:S.staff?S.staff.name:''
   };
-  if(PREVIEW){toast('Preview mode: nothing saved. Lead ready: '+name+' / '+svc);return;}
+  if(PREVIEW){toast('Preview mode: nothing saved - payment step dikha rahe hain');
+    $('#sumNo').textContent='UL-1049';$('#sumSvc').textContent=svc;$('#sumAmt').textContent='\u20b9'+(body.quotedAmount||0);
+    openPay({leadNo:'UL-1049',name,requestedService:svc,quotedAmount:body.quotedAmount,phone,email});return;}
   try{
     if(S.editId){
       await FB.updateDoc(FB.doc(db,'serviceLeads',S.editId),{...body,updatedAt:new Date().toISOString(),updatedBy:S.staff.unsId||''});
@@ -614,6 +683,83 @@ async function saveLead(again){
   }catch(e){toast('Not saved: '+e.message);setMsg('Not saved: '+e.message);}
 }
 window.saveLead=saveLead;
+
+
+/* ---------- payment step ---------- */
+let PAY={lead:null};
+const payMoney=n=>'\u20b9 '+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function openPay(lead){
+  PAY.lead=lead||{leadNo:($('#sumNo').textContent||'UL-1049'),name:($('#eName').value||'Rahul Sharma'),
+    requestedService:($('#eService').value||'GST registration'),
+    quotedAmount:Number(String($('#eAmount').value||'0').replace(/[^\d.]/g,''))||899,
+    phone:($('#ePhone').value||'9830011111'),email:($('#eEmail').value||'rahul@gmail.com')};
+  $('#payLeadLine').textContent='Lead: '+(PAY.lead.leadNo||'-')+' \u00b7 '+(PAY.lead.name||'')+' \u00b7 '+(PAY.lead.requestedService||'');
+  $('#pPlan').value='full';$('#pNext').value='30';$('#pCustom').value='';$('#pRef').value='';
+  const b=document.querySelector('input[name=pmode][value=bank]');if(b)b.checked=true;
+  payCalc();showView('pay');
+}
+function payCalc(){
+  const total=Number(PAY.lead&&PAY.lead.quotedAmount||0);
+  const plan=$('#pPlan').value;
+  const disc=plan==='full'?Math.round(total*10)/100:0;
+  const now=plan==='full'?Math.round((total-disc)*100)/100:Math.round(total*30)/100;
+  const bal=plan==='full'?0:Math.round((total-now)*100)/100;
+  $('#pTotal').textContent=payMoney(total);
+  $('#pDiscRow').style.display=plan==='full'?'':'none';
+  $('#pDisc').textContent='- '+payMoney(disc);
+  $('#pNow').textContent=payMoney(now);
+  $('#pBalRow').style.display=plan==='full'?'none':'';
+  $('#pBal').textContent=payMoney(bal);
+  $('#pDueRow').style.display=plan==='full'?'none':'';
+  $('#pNextWrap').style.display=plan==='full'?'none':'';
+  const cust=$('#pNext').value==='custom';
+  $('#pCustomWrap').style.display=(plan==='down30'&&cust)?'':'none';
+  let due='-';
+  if(plan==='down30'){
+    if(cust&&$('#pCustom').value)due=$('#pCustom').value;
+    else if(!cust){const d=new Date(Date.now()+Number($('#pNext').value)*864e5);due=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  }
+  $('#pDue').textContent=due;
+  payMode();
+  window.PAYSTATE={leadNo:PAY.lead.leadNo,name:PAY.lead.name,service:PAY.lead.requestedService,
+    total,plan,discount:disc,payableNow:now,balance:bal,nextDue:due,
+    mode:(document.querySelector('input[name=pmode]:checked')||{}).value||'bank',ref:$('#pRef').value.trim()};
+}
+function payMode(){
+  ['bank','qr','udecs'].forEach(m=>{
+    const box={bank:'#pmBank',qr:'#pmQr',udecs:'#pmUpi'}[m];
+    const r=document.querySelector('input[name=pmode][value='+m+']');
+    $(box).classList.toggle('on',!!(r&&r.checked));
+  });
+  const m=(document.querySelector('input[name=pmode]:checked')||{}).value||'bank';
+  $('#pmNote').textContent = m==='qr'
+    ? 'QR payment manual verification: paisa aane ke baad owner dashboard se approve karega, tab hi "Payment received" mail jayegi. Koi auto charge nahi.'
+    : (m==='udecs'
+      ? 'UDECS Pay (PayU / Cashfree link) auto verify hota hai - payment confirm hote hi owner ko mail chali jayegi. Link sirf customer ko bhejna hai.'
+      : 'Bank transfer: UTR daal do, match hote hi owner ko mail chali jayegi. Koi auto charge nahi - ye sirf record hai.');
+}
+async function savePayment(){
+  const st=window.PAYSTATE||{};const lead=PAY.lead||{};
+  if(!lead.leadNo){toast('Pehle lead save karo');return;}
+  const body={paymentPlan:st.plan==='full'?'Full payment':'30% down payment',
+    quotedAmount:st.total,discountAmount:st.discount,payableNow:st.payableNow,balanceAmount:st.balance,
+    nextPaymentDate:st.nextDue==='-'?'':st.nextDue,paymentMode:st.mode,paymentRef:st.ref,
+    receivedAmount:st.payableNow,paymentStatus:st.mode==='qr'?'Awaiting verification':'Received'};
+  if(PREVIEW){toast('PREVIEW: payment record ready - nothing saved');$('#payWarn').style.display='block';
+    $('#payWarn').textContent='PREVIEW MODE - kuch save nahi hua. Live app me ye record lead ke saath save hota hai aur '+ (st.mode==='qr'?'owner approve karne ke baad ':'') +'owner ko "Payment Received" mail jati hai.';return;}
+  try{
+    await FB.updateDoc(FB.doc(db,'serviceLeads',lead.id),{...body,updatedAt:new Date().toISOString(),updatedBy:S.staff?S.staff.unsId:''});
+    toast('Payment saved');setMsg('Payment saved: '+lead.leadNo);
+    await reloadLeads();showView('leads');
+  }catch(e){toast('Not saved: '+e.message);}
+}
+function openMailPreview(){
+  const st=window.PAYSTATE||{};
+  const q=new URLSearchParams({plan:st.plan||'full',mode:st.mode||'bank',name:st.name||'',service:st.service||'',
+    total:String(st.total||0),now:String(st.payableNow||0),bal:String(st.balance||0),due:st.nextDue==='-'?'':(st.nextDue||''),ref:st.ref||''});
+  window.open('/preview/mail-payment-received.html?'+q.toString(),'_blank');
+}
+window.openPay=openPay;window.payCalc=payCalc;window.payMode=payMode;window.savePayment=savePayment;window.openMailPreview=openMailPreview;
 
 /* ---------- export / print / import ---------- */
 function exportCsv(){
@@ -728,7 +874,18 @@ function renderCom(){
 function renderAll(){renderLeads();renderAtt();renderCom();}
 
 /* ---------- boot ---------- */
-if(PREVIEW){seed();}
+if(PREVIEW){seed();
+  const _q=new URLSearchParams(location.search);
+  if(_q.get('view')==='pay'){
+    openPay(S.leads[2]);
+    if(_q.get('plan'))$('#pPlan').value=_q.get('plan');
+    if(_q.get('next'))$('#pNext').value=_q.get('next');
+    if(_q.get('custom'))$('#pCustom').value=_q.get('custom');
+    const _m=document.querySelector('input[name=pmode][value='+(_q.get('mode')||'bank')+']');if(_m)_m.checked=true;
+    if(_q.get('ref'))$('#pRef').value=_q.get('ref');
+    payCalc();
+  }
+}
 else{
   $('#gate').classList.add('on');
   initFirebase();
