@@ -701,9 +701,10 @@ $('verifyEmailOtpBtn').onclick=async function(){
 $('resendOtp').onclick=async function(){
  lerr('otpErr','');
  try{
-  var r=await fetch(OTP_API+'/unick/otp/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:otpEmail})});
+  var r=await fetch(OTP_API+'/otp/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:otpEmail})});
   var j=await r.json().catch(function(){return{}});
   if(!r.ok)lerr('otpErr',j.error||'Could not send a new code yet. Try again in a minute.');
+  else { lerr('otpErr',''); var nb=document.getElementById('resendOtp'); if(nb){nb.textContent='New code sent';nb.disabled=true;setTimeout(function(){nb.textContent='Resend code';nb.disabled=false},30000);} }
  }catch(e){lerr('otpErr','Network problem. Try again.')}
 };
 $('backToEmail').onclick=function(){lerr('otpErr','');showStep('loginStep1')};
