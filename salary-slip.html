@@ -319,8 +319,12 @@ function msg(text,kind){const m=$('#msg');m.className='msg on '+(kind||'ok');m.t
 /* ---------- firestore employees ---------- */
 async function loadStaff(){
   const sel=$('#empPick');
+  let snap=null,lastErr=null;
+  for(const q of [FS.query(FS.collection(db,'unickStaff'),FS.where('status','==','Approved')),FS.query(FS.collection(db,'unickStaff'),FS.where('status','==','approved')),FS.query(FS.collection(db,'unickStaff'))]){
+    try{snap=await FS.getDocs(q);lastErr=null;break}catch(e){lastErr=e}
+  }
   try{
-    const snap=await FS.getDocs(FS.query(FS.collection(db,'unickStaff')));
+    if(!snap) throw (lastErr||new Error('no access'));
     STAFF=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!r.status||/^approved$/i.test(String(r.status)));
     STAFF.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
     sel.innerHTML='<option value="">-- select employee --</option>'+STAFF.map(r=>'<option value="'+r.id+'">'+((r.name||'(no name)')+(r.unsId?' - '+r.unsId:''))+'</option>').join('')+'<option value="__manual">Manual entry (list me nahi)</option>';
