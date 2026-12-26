@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard - Employee Registration tab (preview)</title>
+<style>
+:root{--navy:#0f2240;--gold:#c9a227;--gold2:#e2bd78;--ink:#233043;--muted:#5b6676;--line:#dfe5ee;--bg:#e7ebf2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Tahoma,Verdana,system-ui,Arial,sans-serif;color:var(--ink);font-size:13px}
+.pvbar{background:#111827;color:#fff;font-size:12px;padding:7px 14px;text-align:center;font-family:system-ui,Arial,sans-serif}
+.pvbar b{color:var(--gold2)}
+.win{max-width:1120px;margin:18px auto;background:#fff;border:1px solid #9aa8bd;border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(15,34,64,.18)}
+.tb{background:linear-gradient(#1c3a63,#0f2240);color:#fff;padding:6px 10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.tb img{height:18px}
+.tb .x{margin-left:auto;display:flex;gap:6px}
+.tb .x i{width:16px;height:14px;border:1px solid #6d86a8;border-radius:2px;display:block}
+.menu{background:#f4f6fa;border-bottom:1px solid var(--line);padding:5px 10px;display:flex;gap:14px;font-size:12px;color:#33415a}
+.menu b{color:var(--navy)}
+.body{display:grid;grid-template-columns:190px minmax(0,1fr)}
+.side{border-right:1px solid var(--line);background:#f8fafd;padding:10px 8px}
+.side .grp{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8b95a5;font-weight:700;margin:8px 6px 4px}
+.side a{display:block;padding:6px 8px;border-radius:6px;color:#33415a;text-decoration:none;font-size:12.5px}
+.side a.on{background:var(--navy);color:#fff;font-weight:700}
+.main{padding:12px}
+.pl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b95a5;margin-bottom:8px}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.toolbar input{padding:6px 9px;border:1px solid var(--line);border-radius:6px;font-size:12.5px;width:220px}
+.toolbar .b{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.toolbar .b.alt{background:#fff;color:var(--navy);border:1px solid #b9c6da}
+.stats{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.stat{flex:1 1 150px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fbfcfe}
+.stat .k{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8b95a5;font-weight:700}
+.stat .v{font-size:19px;font-weight:800;color:var(--navy);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#eef2f8;color:var(--navy);text-align:left;padding:7px 8px;border:1px solid var(--line);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+td{padding:7px 8px;border:1px solid var(--line);vertical-align:top}
+tr.sel td{background:#fff8e1}
+.badge{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800}
+.ok{background:#e8f6ee;color:#067647}
+.wait{background:#fff4e5;color:#8a4b00}
+.no{background:#fdecec;color:#b42318}
+.doc{display:inline-block;border:1px solid #cfdaea;border-radius:5px;padding:1px 5px;font-size:10px;color:#33415a;margin:1px 2px 0 0;background:#f7faff}
+.det{border:1px solid var(--line);border-radius:8px;margin-top:12px;background:#fbfcfe}
+.det .h{padding:8px 11px;border-bottom:1px solid var(--line);font-weight:800;color:var(--navy);font-size:12.5px;display:flex;align-items:center;gap:8px}
+.det .c{padding:11px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.kv{font-size:12px}
+.kv b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8b95a5;font-weight:800;margin-bottom:2px}
+.note{font-size:11.5px;color:#8b95a5;margin-top:10px;line-height:1.6}
+footer{background:#0b1a2b;color:#c3cddb;margin-top:18px;padding:14px;font-size:11px;line-height:1.8;font-family:system-ui,Arial,sans-serif}
+footer .in{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer b{color:#fff}footer span{color:var(--gold2)}
+@media (max-width:860px){.body{grid-template-columns:1fr}.side{display:none}}
+</style></head><body>
+<div class="pvbar">PREVIEW - dashboard ka naya "Employee Registration" tab. Data dummy hai. <b>Boss approval</b> ke liye.</div>
+
+<div class="win">
+  <div class="tb"><img src="../lockup-navy.png" alt="UNICK"> UNICK - Management Dashboard<span class="x"><i></i><i></i><i></i></span></div>
+  <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Reports</span><span>Tools</span><span>Help</span></div>
+  <div class="body">
+    <div class="side">
+      <div class="grp">Sales</div>
+      <a href="#">Leads</a><a href="#">Customers</a><a href="#">Payments</a>
+      <div class="grp">Team</div>
+      <a href="#">Staff</a><a href="#">Attendance</a><a href="#">Commission</a>
+      <a href="#" class="on">Employee Registration</a>
+      <div class="grp">System</div>
+      <a href="#">Salary slips</a><a href="#">Settings</a>
+    </div>
+    <div class="main">
+      <div class="pl">UNICK DIGITAL SOLUTIONS &middot; Employee Registration &middot; FY 2026-27</div>
+      <div class="toolbar">
+        <input placeholder="Search name / phone / email">
+        <button class="b">Refresh</button><button class="b alt">Export CSV</button><button class="b alt">Export PDF</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k">Total registrations</div><div class="v">3</div></div>
+        <div class="stat"><div class="k">Payment received</div><div class="v">&#8377; 5,998</div></div>
+        <div class="stat"><div class="k">PIN set</div><div class="v">1</div></div>
+        <div class="stat"><div class="k">Pending payment</div><div class="v">1</div></div>
+      </div>
+      <table>
+        <tr><th>#</th><th>Name</th><th>Phone</th><th>Email</th><th>Documents</th><th>Payment</th><th>PIN</th><th>Registered</th></tr>
+        <tr class="sel"><td>1</td><td><b>Rahul Sharma</b><br><span style="color:#8b95a5">UNS-014</span></td><td>98300 11111</td><td>rahul@example.com</td>
+          <td><span class="doc">Aadhaar</span><span class="doc">PAN</span><span class="doc">Voter</span><span class="doc">CV</span></td>
+          <td><span class="badge ok">Paid &#8377;2,999</span></td><td><span class="badge ok">Set</span></td><td>26/12/2026</td></tr>
+        <tr><td>2</td><td><b>Priya Verma</b><br><span style="color:#8b95a5">UNS-015</span></td><td>98300 22222</td><td>priya@example.com</td>
+          <td><span class="doc">Aadhaar</span><span class="doc">PAN</span><span class="doc">CV</span></td>
+          <td><span class="badge ok">Paid &#8377;2,999</span></td><td><span class="badge wait">Not set</span></td><td>26/12/2026</td></tr>
+        <tr><td>3</td><td><b>Amit Patel</b></td><td>98300 33333</td><td>amit@example.com</td>
+          <td><span class="doc">Aadhaar</span></td>
+          <td><span class="badge no">Pending</span></td><td><span class="badge no">-</span></td><td>27/12/2026</td></tr>
+      </table>
+
+      <div class="det">
+        <div class="h">Rahul Sharma &middot; UNS-014 <span class="badge ok" style="margin-left:auto">Payment verified</span></div>
+        <div class="c">
+          <div class="kv"><b>Contact</b>98300 11111<br>rahul@example.com</div>
+          <div class="kv"><b>Documents (owner only)</b><span class="doc">Aadhaar</span><span class="doc">PAN</span><span class="doc">Voter ID</span><span class="doc">CV</span><br><span style="color:#8b95a5;font-size:11px">click = private view, link share nahi hota</span></div>
+          <div class="kv"><b>Bank</b>Axis Bank<br>A/C XXXX4471 &middot; UTIB0000194</div>
+          <div class="kv"><b>Payment</b>&#8377; 2,999 &middot; UDECS Pay<br>Order PAID-XXXX &middot; 26/12/2026</div>
+          <div class="kv"><b>PIN</b>Set on device &middot; permanent<br><span style="color:#8b95a5;font-size:11px">reset sirf owner kar sakta hai</span></div>
+          <div class="kv"><b>Actions</b><button class="b" style="margin-top:3px">Reset PIN</button> <button class="b alt" style="margin-top:3px">Resend mail</button></div>
+        </div>
+      </div>
+      <div class="note">Documents sirf owner dekh sakta hai - Firestore rules owner-only, files private (URL guess nahi ho sakta). Payment status sirf server-side verify se "Paid" hota hai, client ke claim se nahi.</div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="in">
+  <div><b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b><br>Garpurusottampur, Pratappur, Bahirgram, Purba Medinipur, West Bengal 721152<br><span>Call +91 8065588424</span> &middot; <span>WhatsApp +91 9845485437</span></div>
+  <div style="text-align:right">GSTIN 19AODPH1519N1ZS<br><b>unick.udecs.store</b></div>
+</div></footer>
+</body></html>

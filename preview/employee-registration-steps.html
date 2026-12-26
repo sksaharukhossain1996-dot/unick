@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Payment ke baad - mail, password, PIN (preview)</title>
+<style>
+:root{--navy:#0f2240;--gold:#c9a227;--gold2:#e2bd78;--ink:#233043;--muted:#5b6676;--line:#e3e7ee;--bg:#eef1f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);line-height:1.55}
+.pvbar{background:#111827;color:#fff;font-size:12px;padding:7px 14px;text-align:center}
+.pvbar b{color:var(--gold2)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.hin{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.hin img{height:32px}
+.hin .t{font-size:13px;font-weight:700;color:var(--navy)}
+.hin .s{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.goldline{height:3px;background:linear-gradient(90deg,#b8893b,#e2bd78 45%,#b8893b)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:18px;margin:0 0 4px;color:var(--navy)}
+.lead{font-size:13px;color:var(--muted);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start}
+.block{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(15,34,64,.08);overflow:hidden}
+.block .hd{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:800;color:var(--navy);display:flex;gap:8px;align-items:center}
+.block .hd .n{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.block .bd{padding:14px 16px}
+.mail{background:#eef1f6;padding:12px;border-radius:10px}
+.mailcard{background:#fff;border-radius:10px;overflow:hidden;font-size:12.5px}
+.mailcard .top{padding:14px;border-bottom:1px solid #eceff4;display:flex;justify-content:space-between;align-items:center}
+.mailcard .top img{height:30px}
+.mailcard .top .r{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--navy);font-weight:800;text-align:right;line-height:1.6}
+.mailcard .gold{height:3px;background:var(--gold)}
+.mailcard .body{padding:14px}
+.mailcard h3{margin:0 0 6px;font-size:15px;color:var(--navy)}
+.mailcard .sub{font-size:11px;color:var(--muted);margin-bottom:12px}
+.mailcard .btnline{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:700;text-decoration:none}
+.btn.gold{background:var(--gold);color:#241a00}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.mailcard .foot{background:#0a1828;color:#c3cddb;padding:12px 14px;font-size:10.5px;line-height:1.8}
+.mailcard .foot b{color:#fff}
+.mailcard .foot span{color:var(--gold2)}
+.phone{width:100%;max-width:330px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 16px 20px;box-shadow:0 8px 24px rgba(15,34,64,.10)}
+.phone .ph-top{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.phone .ph-top img{height:24px}
+.phone .ph-top .pill{margin-left:auto;background:#eef3fb;color:var(--navy);font-size:10px;font-weight:800;border-radius:999px;padding:4px 8px}
+.phone h4{margin:0 0 4px;font-size:14px;color:var(--navy)}
+.phone p{font-size:11.5px;color:var(--muted);margin:0 0 12px}
+.phone label{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:10px 0 4px}
+.phone input{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px}
+.pinbox{display:flex;gap:8px;justify-content:center;margin:14px 0 8px}
+.pinbox i{width:44px;height:52px;border:1.5px solid var(--line);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--navy);font-style:normal}
+.phone .go{width:100%;margin-top:14px;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:11px;font-size:13px;font-weight:800}
+.note{font-size:11px;color:#8b95a5;margin-top:10px;line-height:1.6}
+.done{background:#e8f6ee;color:#067647;font-size:11.5px;border-radius:9px;padding:9px 11px;margin-top:10px}
+footer{background:#0b1a2b;color:#c3cddb;margin-top:26px;padding:16px;font-size:11px;line-height:1.8}
+footer .in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer b{color:#fff}footer span{color:var(--gold2)}
+@media (max-width:600px){.hin img{height:26px}.hin .s{display:none}}
+</style></head><body>
+<div class="pvbar">PREVIEW - payment ke baad ka flow. Abhi kuch live nahi. <b>Boss approval</b> ke liye.</div>
+<header><div class="hin"><img src="../lockup-navy.png" alt="UNICK DIGITAL SOLUTIONS"><div class="t">Employee registration - payment ke baad</div><div class="s">unick.udecs.store</div></div></header>
+<div class="goldline"></div>
+
+<div class="wrap">
+  <h1>Payment confirm hone ke baad, employee ko ye teen cheezein milti hain</h1>
+  <div class="lead">Order: (1) mail, (2) password set, (3) app login + 4-digit PIN. Payment server-side verify hone ke baad hi ye step chalta hai.</div>
+
+  <div class="grid">
+    <div class="block">
+      <div class="hd"><div class="n">1</div>Mail (English, approved wording)</div>
+      <div class="bd">
+        <div class="mail"><div class="mailcard">
+          <div class="top"><img src="../lockup-navy.png" alt="UNICK"><div class="r">Employee<br>registration</div></div>
+          <div class="gold"></div>
+          <div class="body">
+            <h3>Your employee registration is confirmed</h3>
+            <div class="sub">UNICK DIGITAL SOLUTIONS &middot; Employee ID UNS-XXXX</div>
+            <p style="font-size:12.5px;margin:0 0 10px">Hello,</p>
+            <p style="font-size:12.5px;margin:0 0 10px">Your registration with UNICK DIGITAL SOLUTIONS is complete. Your Employee ID is <b>UNS-XXXX</b>.</p>
+            <p style="font-size:12.5px;margin:0 0 6px"><b>UDS Employee app</b><br><span style="color:#0f2240">unick.udecs.store/uds-employee.html</span></p>
+            <p style="font-size:12.5px;margin:0 0 10px"><b>Windows software (.exe)</b><br><span style="color:#0f2240">download link</span></p>
+            <p style="font-size:12px;color:#5b6676;margin:0 0 12px">The Rs 2,999 is the one-time registration and Employee Auditor access fee. This fee is not refundable and does not guarantee employment.</p>
+            <div class="btnline"><a class="btn" href="#">Set your password</a><a class="btn alt" href="#">Open the app</a></div>
+            <p style="font-size:11px;color:#8b95a5;margin:10px 0 0">Regards,<br><b style="color:#233043">HR Team, UNICK DIGITAL SOLUTIONS</b></p>
+          </div>
+          <div class="foot"><b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b><br>Garpurusottampur, Pratappur, Bahirgram, Purba Medinipur, West Bengal 721152<br><span>Call +91 8065588424</span> &middot; <span>WhatsApp +91 9845485437</span> &middot; unickdigitalsolutions@gmail.com<br>GSTIN 19AODPH1519N1ZS &middot; unick.udecs.store</div>
+        </div></div>
+        <div class="note">Mail Resend se jayega (UNICK brand). Password link Firebase ka hai - hum password kabhi store nahi karte.</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="hd"><div class="n">2</div>Password set (link se)</div>
+      <div class="bd">
+        <div class="phone">
+          <div class="ph-top"><img src="../lockup-navy.png" alt="UNICK"><span class="pill">Secure</span></div>
+          <h4>Choose your password</h4>
+          <p>Ye password UDS Employee app aur dashboard ke liye use hoga.</p>
+          <label>New password</label><input type="password" value="........">
+          <label>Repeat password</label><input type="password" value="........">
+          <button class="go">Save password</button>
+          <div class="done">Password set ho gaya. Ab app me login karo.</div>
+          <div class="note">Kam se kam 8 characters. Employee khud set karta hai - koi password humare paas nahi.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="hd"><div class="n">3</div>App login + 4-digit PIN</div>
+      <div class="bd">
+        <div class="phone">
+          <div class="ph-top"><img src="../lockup-navy.png" alt="UNICK"><span class="pill">UDS Employee</span></div>
+          <h4>Set your 4-digit PIN</h4>
+          <p>Ye PIN device par save hota hai. Ek baar set hone ke baad permanent - expiry nahi (UDECS Pay jaisa).</p>
+          <div class="pinbox"><i>&bull;</i><i>&bull;</i><i>&bull;</i><i>&bull;</i></div>
+          <button class="go">Save PIN</button>
+          <div class="note">PIN bhool gaye to owner se reset karwana hoga (owner dashboard se).</div>
+        </div>
+        <div class="note">Login ke baad app me: leads, attendance, commission, salary slips.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="in">
+  <div><b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b><br>Garpurusottampur, Pratappur, Bahirgram, Purba Medinipur, West Bengal 721152<br><span>Call +91 8065588424</span> &middot; <span>WhatsApp +91 9845485437</span></div>
+  <div style="text-align:right">GSTIN 19AODPH1519N1ZS<br><b>unick.udecs.store</b></div>
+</div></footer>
+</body></html>
