@@ -388,13 +388,13 @@ function seed(){
 }
 
 /* ---------- firebase ---------- */
-let FB=null,auth=null,db=null;
+let FB=null,auth=null,db=null,AUM=null;
 async function initFirebase(){
   const A=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js');
   const AU=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js');
   const FS=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js');
   const app=A.getApps().length?A.getApp():A.initializeApp(API_APP,'uds-employee');
-  auth=AU.getAuth(app);db=FS.getFirestore(app);FB=FS;
+  AUM=AU;auth=AU.getAuth(app);db=FS.getFirestore(app);FB=FS;
   AU.onAuthStateChanged(auth,async u=>{
     S.me=u;
     if(!u){$('#gate').classList.add('on');$('#aOut').style.display='none';$('#who').textContent='Not signed in';setMsg('Sign in needed');return;}
@@ -714,10 +714,10 @@ else{
   initFirebase();
   $('#aLogin').onclick=async()=>{
     $('#aErr').textContent='';
-    try{await auth.signInWithEmailAndPassword($('#aEmail').value.trim(),$('#aPass').value);}
+    try{await AUM.signInWithEmailAndPassword(auth,$('#aEmail').value.trim(),$('#aPass').value);}
     catch(e){$('#aErr').textContent=e.code==='auth/invalid-credential'?'Wrong email or password.':e.message;}
   };
-  $('#aOut').onclick=()=>auth.signOut();
+  $('#aOut').onclick=()=>AUM.signOut(auth);
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='F2'){e.preventDefault();if($('#v-entry').classList.contains('on'))saveLead(false);}
