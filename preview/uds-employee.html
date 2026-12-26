@@ -431,7 +431,7 @@ async function reloadLeads(){
   try{
     if(!S.leadSub){
       /* live listener: owner ke dashboard me status/note badle to yahan turant dikhega, aur yahan save kiya lead dashboard me */
-      S.leadSub=FB.onSnapshot(FB.query(FB.collection(db,'serviceLeads'),FB.where('staffId','==',S.staff.unsId||''),FB.limit(400)),snap=>{
+      S.leadSub=FB.onSnapshot(FB.query(FB.collection(db,'serviceLeads'),FB.where('staffUid','==',S.me.uid),FB.limit(400)),snap=>{
         S.leads=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
         renderLeads();setMsg('Leads synced: '+S.leads.length);
       },err=>{setMsg('Sync error: '+err.message);});
