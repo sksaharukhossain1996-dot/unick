@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12244d">
+<meta property="og:title" content="UNICK Business Dashboard">
+<meta property="og:description" content="UNICK Digital Solutions - GST, company registration and compliance services.">
+<title>UNICK Business Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#12244d;--navy2:#0b1836;--gold:#b8893b;--gold2:#d9ad5e;--bg:#fbf9f5;--surf:#fff;--ink:#101828;--mut:#5b6577;--line:#e6e1d6;--green:#25d366;--red:#dc2626;--ok:#15803d}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+h1,h2,h3,.pj{font-family:'Plus Jakarta Sans',Inter,sans-serif}
+body{background:#e9e4da;color:var(--ink)}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.12);position:relative}
+.view{display:none;flex:1;flex-direction:column}
+.view.on{display:flex}
+#view-login{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 55%,var(--bg) 55.1%);padding:0 20px 30px}
+.login-logo{text-align:center;padding:44px 0 22px}
+.login-logo img{height:64px;background:#fff;border-radius:14px;padding:8px 14px}
+.login-card{background:var(--surf);border-radius:20px;padding:28px 22px;box-shadow:0 14px 34px rgba(11,24,54,.18)}
+.login-card h1{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.login-card .sub{color:var(--mut);font-size:14px;margin:6px 0 20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:.04em}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;outline:none;background:#fff}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.phone-wrap{display:flex;gap:8px}
+.phone-wrap .cc{padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#f6f2ea;font-weight:600;color:var(--navy)}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--gold);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.btn:hover{background:#a0762f}
+.btn.ghost{background:#f0ebdf;color:var(--navy)}
+.btn.navy{background:var(--navy)}
+.otp-row{display:flex;gap:8px;justify-content:center;margin:6px 0 16px}
+.otp-row input{width:46px;height:52px;text-align:center;font-size:22px;font-weight:700;border:1.5px solid var(--line);border-radius:12px;outline:none}
+.orline{display:flex;align-items:center;gap:10px;margin:14px 0;color:#8a8f98;font:600 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}.orline:before,.orline:after{content:"";flex:1;height:1px;background:#e6e2d8}.login-err{margin-top:12px;background:#fdecec;border:1px solid #f3c2c2;color:#8a1f1f;border-radius:8px;padding:10px 12px;font:600 12.5px/1.5 Arial,sans-serif}.btn.ghost{background:#fff;color:#0b1a2b;border:1px solid #d8d2c4;margin-top:8px}.login-note{text-align:center;font-size:12px;color:var(--mut);margin-top:14px}
+.back-link{display:inline-block;margin-top:12px;font-size:13px;color:var(--gold);font-weight:600;cursor:pointer;background:none;border:0}
+.app-head{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+.app-head img{height:30px;background:#fff;border-radius:8px;padding:3px 8px}
+.app-head .t{font-family:'Plus Jakarta Sans';font-weight:800;font-size:15px}
+.app-head .t small{display:block;font-family:Inter;font-weight:500;font-size:10px;color:#c8d3ea;letter-spacing:.1em}
+.page{flex:1;overflow-y:auto;padding:16px 16px 96px}
+.greet{font-family:'Plus Jakarta Sans';font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.greet small{display:block;font-family:Inter;font-size:12px;font-weight:500;color:var(--mut);margin-top:2px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat .sl{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.stat .sv{font-family:'Plus Jakarta Sans';font-size:20px;font-weight:800;color:var(--navy);margin-top:4px}
+.stat.sales .sv{color:var(--ok)} .stat.pend .sv{color:#b45309} .stat.exp .sv{color:var(--red)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 6px}
+.qbtn{background:var(--navy);color:#fff;border:0;border-radius:14px;padding:14px 6px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.qbtn .qi{font-size:20px}
+.qbtn.gold{background:var(--gold)}
+.sec-t{font-family:'Plus Jakarta Sans';font-size:16px;font-weight:700;color:var(--navy);margin:18px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.sec-t a{font-size:12px;color:var(--gold);font-weight:700;text-decoration:none;cursor:pointer}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.invrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.invrow:last-child{border-bottom:0}
+.invrow .iic{width:40px;height:40px;border-radius:10px;background:#eef2fb;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.invrow .inm{font-weight:700;font-size:14px}
+.invrow .isb{font-size:12px;color:var(--mut);margin-top:2px}
+.invrow .iam{margin-left:auto;text-align:right}
+.invrow .iam .a{font-weight:700;font-size:14px;color:var(--navy)}
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;margin-top:3px}
+.pill.paid{background:#e7f6ec;color:var(--ok)}
+.pill.pend{background:#fdf3e3;color:#b45309}
+.tabbar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{flex:1;border:0;background:none;padding:10px 2px 8px;font:inherit;font-size:10.5px;font-weight:600;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar button .ti{font-size:20px}
+.tabbar button.on{color:var(--gold)}
+.stack-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+.stack-head .bk{background:rgba(255,255,255,.12);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+.stack-head .t{font-family:'Plus Jakarta Sans';font-weight:700;font-size:16px}
+.menu-it{display:flex;align-items:center;gap:14px;padding:15px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.menu-it:last-child{border:0}
+.menu-it .mi{font-size:20px;width:28px;text-align:center}
+.menu-it .mt{font-weight:600;font-size:15px}
+.menu-it .ms{font-size:12px;color:var(--mut)}
+.menu-it .arr{margin-left:auto;color:var(--mut)}
+.item-row{display:flex;gap:8px;margin-bottom:8px;align-items:end}
+.item-row .field{margin-bottom:0}
+.tot-box{background:#f6f2ea;border-radius:12px;padding:14px;margin:10px 0}
+.tot-box .tr{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.tot-box .tr.big{font-family:'Plus Jakarta Sans';font-weight:800;font-size:17px;color:var(--navy);border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}
+.empty{text-align:center;padding:36px 20px;color:var(--mut)}
+.empty .eic{font-size:40px;margin-bottom:10px}
+.empty .et{font-weight:600;color:var(--ink);margin-bottom:4px}
+.demo-tag{position:fixed;top:8px;right:calc(50% - 232px);z-index:50;background:#d97706;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.06em}
+@media (max-width:520px){.demo-tag{right:8px}}
+/* desktop / laptop layout (>=1024px) */
+@media (min-width:1024px){
+body{padding:28px 0}
+#app{max-width:1180px;height:calc(100vh - 56px);min-height:560px;border-radius:20px;overflow:hidden}
+#view-app.on{display:grid;grid-template-columns:222px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"side head" "side page";height:100%}
+#view-app .app-head{grid-area:head;position:static}
+#view-app .page{grid-area:page;overflow-y:auto;padding:22px 28px 48px}
+#view-app .tabbar{grid-area:side;position:static;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:18px 12px;gap:4px;justify-content:flex-start;padding-bottom:18px}
+#view-app .tabbar button{flex:0;flex-direction:row;justify-content:flex-start;gap:12px;font-size:13.5px;padding:12px 14px;border-radius:10px;width:100%;align-items:center}
+#view-app .tabbar button .ti{font-size:18px}
+#view-app .tabbar button.on{background:#f3ecdf;color:var(--gold)}
+.stat-grid{grid-template-columns:repeat(4,1fr)}
+.view:not(#view-app):not(#view-login) .page{max-width:880px;width:100%;margin:0 auto}
+.view:not(#view-app):not(#view-login) .stack-head{position:static}
+.demo-tag{right:18px;top:12px}
+#invPrint{max-width:700px}
+}
+/* printable invoice */
+#invPrint{display:none}
+@media print{
+ body>*{display:none!important}
+ #invPrint{display:block!important;max-width:700px;margin:0 auto;background:#fff;color:#000;padding:20px}
+}
+
+/* profile photo */
+.pav{width:34px;height:34px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#162f52,#0f2240);display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:8px;border:1.5px solid #d8c9a3;position:relative}
+.pav img{width:100%;height:100%;object-fit:cover;display:none}
+.pav span{font-size:12.5px;font-weight:800;color:#e2bd78;letter-spacing:.04em}
+.pav.has img{display:block}
+.pav.has span{display:none}
+.userblock{display:none}
+@media(min-width:1000px){
+ #view-app .tabbar .userblock{display:flex;align-items:center;gap:10px;padding:6px 10px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+ #view-app .tabbar .userblock .ub-t{font-size:13px;font-weight:800;color:var(--navy);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #view-app .tabbar .userblock .ub-s{font-size:11px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+.photocard{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.photocard .pbig{width:92px;height:92px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#162f52,#0f2240);display:flex;align-items:center;justify-content:center;border:2px solid #e6dcc4;flex:0 0 auto}
+.photocard .pbig img{width:100%;height:100%;object-fit:cover;display:none}
+.photocard .pbig span{font-size:30px;font-weight:800;color:#e2bd78}
+.photocard .pbig.has img{display:block}
+.photocard .pbig.has span{display:none}
+.photocard .pbtns{display:flex;flex-direction:column;gap:8px;min-width:180px}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d9d2c2;background:#fff;color:#233043;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.pbtn.gold{background:#0f2240;color:#fff;border-color:#0f2240}
+.pbtn.danger{color:#a3271f;border-color:#eccdc9}
+.pbtn input{display:none}
+.ph-hint{font-size:11.5px;color:#5b6676;margin-top:6px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div id="app">
+
+<div class="view on" id="view-login">
+  <div class="login-logo"><img src="/lockup-navy.png" alt="UNICK DIGITAL SOLUTIONS"></div>
+  <div class="login-card" id="loginStep1">
+    <h1>Customer login</h1>
+    <div class="sub">UNICK Digital Solutions</div>
+
+    <div class="field"><label>GMAIL / EMAIL ADDRESS</label>
+      <input id="emInput" type="email" autocomplete="email" placeholder="you@gmail.com" inputmode="email">
+    </div>
+    <button class="btn" id="sendEmailOtpBtn">Get 6-digit code by email &rarr;</button>
+    <div class="login-note" id="otpNote">Most customers use this. The code comes from UNICK DIGITAL SOLUTIONS and works for any email, Gmail included.</div>
+
+    <div class="orline"><span>or</span></div>
+    <button class="btn ghost" id="googleBtn">Continue with Google</button>
+    <button class="btn ghost" id="pwToggleBtn">Use email and password</button>
+    <div class="login-note">Secure &amp; trusted - UNICK Digital Solutions</div>
+    <div id="loginErr" class="login-err" style="display:none"></div>
+  </div>
+
+  <div class="login-card" id="loginStep2" style="display:none">
+    <h1>Enter the code</h1>
+    <div class="sub">Sent to <span id="otpEmailShow"></span></div>
+    <div class="otp-row"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
+    <button class="btn" id="verifyEmailOtpBtn">Verify &amp; login</button>
+    <button class="back-link" id="resendOtp">Did not get it? Send a new code</button>
+    <button class="back-link" id="backToEmail">&larr; Change email</button>
+    <div id="otpErr" class="login-err" style="display:none"></div>
+  </div>
+
+  <div class="login-card" id="loginStep2b" style="display:none">
+    <h1 id="pwTitle">Email and password</h1>
+    <div class="sub" id="pwSub">Sign in to your business dashboard</div>
+    <div class="field"><label>EMAIL</label><input id="pwEmail" type="email" autocomplete="email" placeholder="you@gmail.com"></div>
+    <div class="field"><label>PASSWORD</label><input id="pwPass" type="password" autocomplete="current-password" placeholder="Your password"></div>
+    <button class="btn" id="pwGoBtn">Sign in &rarr;</button>
+    <button class="back-link" id="pwCreateBtn">New here? Create a password account</button>
+    <button class="back-link" id="pwForgotBtn">Forgot password? Email me a reset link</button>
+    <button class="back-link" id="backToLogin1">&larr; Other ways to sign in</button>
+    <div id="pwErr" class="login-err" style="display:none"></div>
+  </div>
+
+  <div class="login-card" id="loginStep3" style="display:none">
+    <h1>Your business</h1>
+    <div class="sub">First time setup - takes 30 seconds</div>
+    <div class="field"><label>YOUR NAME</label><input id="regName" type="text" placeholder="e.g. Rahul Sharma"></div>
+    <div class="field"><label>MOBILE NUMBER (10 digits)</label><input id="regMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="e.g. 9845485437"></div>
+    <div class="field"><label>BUSINESS NAME</label><input id="regBiz" type="text" placeholder="e.g. Sharma Traders"></div>
+    <div class="field"><label>BUSINESS GSTIN (OPTIONAL)</label><input id="regGst" type="text" placeholder="19XXXXX0000X1Z5"></div>
+    <button class="btn" id="finishRegBtn">Open my dashboard &rarr;</button>
+    <div id="regMsg" class="login-note"></div>
+  </div>
+</div>
+
+<div class="view" id="view-app">
+  <div class="app-head"><img src="../mark-square.png" alt="UNICK"><div class="t"><span id="headBiz">My Business</span><small>UNICK BUSINESS DASHBOARD</small></div><img id="headCustLogo" style="display:none;height:30px;border-radius:8px;margin-left:auto;background:#fff;padding:2px" alt="Business logo"><div class="pav" id="headAv" title="Profile photo" style="margin-left:auto"><img id="headAvImg" alt=""><span id="headAvIni">RS</span></div></div>
+
+  <div class="page" id="tab-home">
+    <div class="greet">Hi, <span id="greetName">Guest</span><small id="greetSub">Your business at a glance</small></div>
+    <div class="stat-grid">
+      <div class="stat sales"><div class="sl">Sales (this month)</div><div class="sv" id="stSales">₹0</div></div>
+      <div class="stat exp"><div class="sl">Expenses</div><div class="sv" id="stExp">₹0</div></div>
+      <div class="stat pend"><div class="sl">Payment pending</div><div class="sv" id="stPend">₹0</div></div>
+      <div class="stat"><div class="sl">Profit (simple)</div><div class="sv" id="stProfit">₹0</div></div>
+    </div>
+    <div class="quick">
+      <button class="qbtn gold" id="qNewInv"><span class="qi">🧾</span>New Invoice</button>
+      <button class="qbtn" id="qAddCust"><span class="qi">👤</span>Add Customer</button>
+      <button class="qbtn" id="qAddExp"><span class="qi">💸</span>Add Expense</button>
+    </div>
+    <div class="card" id="ukCard" style="display:none;border-left:4px solid #d97706;cursor:pointer">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-size:11px;font-weight:700;color:#b45309;letter-spacing:.06em">UNICK PENDING AMOUNT</div>
+        <div class="pj" style="font-family:'Plus Jakarta Sans';font-size:20px;font-weight:800;color:var(--navy);margin-top:4px" id="ukCardAmt"></div></div>
+        <span style="color:var(--mut);font-size:20px">›</span>
+      </div>
+    </div>
+    <div class="sec-t">Recent invoices <a id="seeAllInv">See all &rarr;</a></div>
+    <div class="card" id="homeInv"></div>
+  </div>
+
+  <div class="page" id="tab-invoices" style="display:none">
+    <div class="sec-t" style="margin-top:2px">Invoices <a id="newInvLink">+ New invoice</a></div>
+    <div class="card" id="invList"></div>
+  </div>
+
+  <div class="page" id="tab-customers" style="display:none">
+    <div class="sec-t" style="margin-top:2px">Customers <a id="newCustLink">+ Add customer</a></div>
+    <div class="card" id="custList"></div>
+  </div>
+
+  <div class="page" id="tab-more" style="display:none">
+    <div class="sec-t" style="margin-top:2px">More</div>
+    <div class="card">
+      <div class="menu-it" data-go="exp"><span class="mi">💸</span><div><div class="mt">Expenses &amp; Investment</div><div class="ms">Track kharcha and money put into business</div></div><span class="arr">›</span></div>
+      <div class="menu-it" data-go="items"><span class="mi">📦</span><div><div class="mt">Items / Stock-lite</div><div class="ms">Your products with rate &amp; quantity</div></div><span class="arr">›</span></div>
+      <div class="menu-it" data-go="reports"><span class="mi">📊</span><div><div class="mt">Reports</div><div class="ms">Sales, expense, GST summary - PDF/CSV/XLS</div></div><span class="arr">›</span></div>
+      <div class="menu-it" data-go="unick"><span class="mi">⏳</span><div><div class="mt">UNICK Pending Amount</div><div class="ms">Balance due on your UNICK services</div></div><span class="arr">›</span></div>
+      <div class="menu-it" data-go="services"><span class="mi">🛠️</span><div><div class="mt">UNICK Services</div><div class="ms">Buy or manage UNICK services</div></div><span class="arr">›</span></div>
+      <div class="menu-it" data-go="profile"><span class="mi">⚙️</span><div><div class="mt">Business Profile</div><div class="ms">Name, GSTIN, invoice details</div></div><span class="arr">›</span></div>
+      <div class="menu-it" id="logoutBtn"><span class="mi">🚪</span><div><div class="mt">Logout</div></div><span class="arr">›</span></div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="userblock"><div class="pav" id="sideAv"><img id="sideAvImg" alt=""><span id="sideAvIni">RS</span></div><div style="min-width:0"><div class="ub-t" id="sideName">My Business</div><div class="ub-s" id="sideSub">Customer</div></div></div>
+    <button class="on" data-tab="home"><span class="ti">🏠</span>Home</button>
+    <button data-tab="invoices"><span class="ti">🧾</span>Invoices</button>
+    <button data-tab="customers"><span class="ti">👥</span>Customers</button>
+    <button data-tab="more"><span class="ti">☰</span>More</button>
+  </div>
+</div>
+
+<!-- NEW INVOICE -->
+<div class="view" id="view-newinv">
+  <div class="stack-head"><button class="bk" data-back>&larr;</button><div class="t">New Invoice</div></div>
+  <div class="page">
+    <div class="card">
+      <div class="field"><label>CUSTOMER</label><select id="niCust"></select></div>
+      <div class="field"><label>DATE</label><input id="niDate" type="date"></div>
+      <label style="font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.04em">ITEMS</label>
+      <div id="niItems" style="margin-top:8px"></div>
+      <button class="btn ghost" id="niAddItem" style="padding:9px;margin:6px 0 10px">+ Add item</button>
+      <div class="tot-box">
+        <div class="tr"><span>Subtotal</span><b id="niSub">₹0</b></div>
+        <div class="tr"><span>CGST</span><b id="niCgst">₹0</b></div>
+        <div class="tr"><span>SGST</span><b id="niSgst">₹0</b></div>
+        <div class="tr big"><span>Total</span><b id="niTotal">₹0</b></div>
+      </div>
+      <div class="field"><label>PAYMENT STATUS</label><select id="niStatus"><option value="paid">Paid</option><option value="pending">Pending</option></select></div>
+      <button class="btn" id="niSave">Save invoice</button>
+    </div>
+  </div>
+</div>
+
+<!-- INVOICE VIEW -->
+<div class="view" id="view-inv">
+  <div class="stack-head"><button class="bk" data-back>&larr;</button><div class="t" id="ivNo">Invoice</div></div>
+  <div class="page">
+    <div class="card" id="ivBody"></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button class="btn navy" id="ivPdf" style="flex:1">PDF / Print</button>
+      <a class="btn" id="ivWa" style="flex:1" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <button class="btn ghost" id="ivToggle"></button>
+  </div>
+</div>
+
+<!-- ADD CUSTOMER -->
+<div class="view" id="view-cust">
+  <div class="stack-head"><button class="bk" data-back>&larr;</button><div class="t">Add Customer</div></div>
+  <div class="page"><div class="card">
+    <div class="field"><label>NAME / BUSINESS</label><input id="cuName" placeholder="e.g. Gupta Electronics"></div>
+    <div class="field"><label>MOBILE</label><input id="cuMobile" type="tel" maxlength="10" placeholder="10-digit mobile"></div>
+    <div class="field"><label>GSTIN (OPTIONAL)</label><input id="cuGst" placeholder="Customer GSTIN"></div>
+    <div class="field"><label>ADDRESS (OPTIONAL)</label><textarea id="cuAddr" rows="2" placeholder="Shop address"></textarea></div>
+    <button class="btn" id="cuSave">Save customer</button>
+  </div></div>
+</div>
+
+<!-- EXPENSES -->
+<div class="view" id="view-exp">
+  <div class="stack-head"><button class="bk" data-back>&larr;</button><div class="t">Expenses &amp; Investment</div></div>
+  <div class="page">
+    <div class="card">
+      <div class="field"><label>TYPE</label><select id="exType"><option>Stock purchase</option><option>Rent</option><option>Salary</option><option>Marketing</option><option>Equipment / investment</option><option>Other</option></select></div>
+      <div class="field"><label>AMOUNT (₹)</label><input id="exAmt" type="number" min="1" placeholder="0"></div>
+      <div class="field"><label>NOTE</label><input id="exNote" placeholder="e.g. Diwali stock"></div>
+      <button class="btn" id="exSave">Add expense</button>
+    </div>
+    <div class="sec-t">This month</div>
+    <div class="card" id="expList"></div>
+  </div>
+</div>
+
+<!-- ITEMS -->
+<div class="view" id="view-items">
+  <div class="stack-head"><button class="bk" data-back>&larr;</button><div class="t">Items / Stock-lite</div></div>
+  <div class="page">
+    <div class="card">
+      <div class="field"><label>ITEM NAME</label><input id="itName" placeholder="e.g. LED Bulb 9W"></div>
+      <div style="display:flex;gap:8px">
+        <div class="field" style="flex:1"><label>RATE (₹)</label><input id="itRate" type="number" min="0" placeholder="0"></div>
+        <div class="field" style="flex:1"><label>QTY</label><input id="itQty" type="number" min="0" placeholder="0"></div>
+        <div class="field" style="flex:1"><label>GST %</label><select id="itGst"><option>0</option><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div>
+      </div>
+      <button class="btn" id="itSave">Add item</button>
+    </div>
+    <div class="card" id="itemList"></div>
+  </div>
+</div>
+
+<!-- REPORTS -->
+<div class="view" id="view-reports">
+  <div class="stack-head"><button class="bk" data-back>&larr;</button><div class="t">Reports</div></div>
+  <div class="page">
+    <div class="stat-grid" style="margin-top:2px">
+      <div class="stat sales"><div class="sl">Total sales</div><div class="sv" id="rpSales">₹0</div></div>
+      <div class="stat exp"><div class="sl">Total expenses</div><div class="sv" id="rpExp">₹0</div></div>
+      <div class="stat"><div class="sl">GST collected</div><div class="sv" id="rpGst">₹0</div></div>
+      <div class="stat"><div class="sl">Profit (simple)</div><div class="sv" id="rpProfit">₹0</div></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:10px">Export</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn navy" id="rpPdf" style="flex:1;padding:10px">PDF</button>
+        <button class="btn navy" id="rpCsv" style="flex:1;padding:10px">CSV</button>
+        <button class="btn navy" id="rpXls" style="flex:1;padding:10px">XLS</button>
+      </div>
+      <div style="font-size:12px;color:var(--mut);margin-top:10px">Download a month-wise sales, expense and GST summary.</div>
+    </div>
+  </div>
+</div>
+
+<!-- UNICK SERVICES (secondary) -->
+<div class="view" id="view-services">
+  <div class="stack-head"><button class="bk" data-back>&larr;</button><div class="t">UNICK Services</div></div>
+  <div class="page">
+    <div class="card" style="font-size:13px;color:var(--mut)">UNICK services for your business. Message us on WhatsApp for any service.</div>
+    <div id="svcListMini"></div>
+    <div class="card" style="display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#12335f,var(--navy));color:#fff;border:0">
+      <div style="font-size:26px">💬</div>
+      <div><div style="font-weight:700">Need Help?</div><div style="font-size:12px;color:#c8d3ea;margin:2px 0 8px">Support on WhatsApp, or send an SMS</div><a href="https://wa.me/919845485437" target="_blank" rel="noopener" style="display:inline-block;background:var(--green);color:#fff;padding:7px 15px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none">Chat now</a><a href="sms:+919845485437" style="display:inline-block;margin-left:8px;color:#fff;text-decoration:underline;font-size:12.5px">SMS +91 98454 85437</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- UNICK PENDING -->
+<div class="view" id="view-unick">
+  <div class="stack-head"><button class="bk" data-back>&larr;</button><div class="t">UNICK Pending Amount</div></div>
+  <div class="page">
+    <div class="stat-grid" style="margin-top:2px">
+      <div class="stat pend" style="grid-column:1/-1"><div class="sl">Total pending to UNICK Digital Solutions</div><div class="sv" id="ukTotal">₹0</div></div>
+    </div>
+    <div class="card" id="ukList"></div>
+    <div class="card" style="font-size:12px;color:var(--mut)">Your pending payments to UNICK Digital Solutions (balance after the 30% advance). This list updates automatically after each payment.</div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="view" id="view-profile">
+  <div class="stack-head"><button class="bk" data-back>&larr;</button><div class="t">Business Profile</div></div>
+  <div class="page"><div class="card">
+    <div class="field"><label>YOUR NAME</label><input id="pfName"></div>
+    <div class="field"><label>BUSINESS NAME</label><input id="pfBiz"></div>
+    <div class="field"><label>BUSINESS GSTIN</label><input id="pfGst" placeholder="Invoice pe yeh GSTIN aayega"></div>
+    <div class="field"><label>ADDRESS</label><textarea id="pfAddr" rows="2"></textarea></div>
+    <div class="field"><label>YOUR PHOTO</label>
+      <div class="photocard">
+        <div class="pbig" id="pfPhoto"><img id="pfPhotoImg" alt=""><span id="pfPhotoIni">RS</span></div>
+        <div class="pbtns">
+          <label class="pbtn gold">Take photo<input id="pfPhotoCam" type="file" accept="image/*" capture="user"></label>
+          <label class="pbtn">Choose from gallery<input id="pfPhotoGal" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <button class="pbtn danger" id="pfPhotoRm" type="button">Remove photo</button>
+        </div>
+      </div>
+      <div class="ph-hint">Square crop, up to 5 MB. Photo aapke top bar aur sidebar me dikhega. Photo na ho to naam ke initials dikhte hain.</div>
+    </div>
+    <div class="field"><label>YOUR BUSINESS LOGO (SHOWN ON INVOICES &amp; DASHBOARD)</label><input id="pfLogo" type="file" accept="image/*"><img id="pfLogoPrev" style="display:none;height:56px;border-radius:8px;margin-top:8px" alt="Logo preview"></div>
+    <div class="field"><label>INVOICE TERMS (FOOTER)</label><textarea id="pfTerms" rows="2">Payment due within 7 days. Goods once sold will not be taken back.</textarea></div>
+    <button class="btn" id="pfSave">Save profile</button>
+  </div></div>
+</div>
+
+</div>
+
+
+<datalist id="niItemList"></datalist>
+<div id="invPrint"></div>
+
+<script>var D=null, fb=null, authUser=null, confirmRes=null;
+function $(id){return document.getElementById(id)}
+function show(id){document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});$(id).classList.add('on')}
+function rs(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function today(){return new Date().toISOString().slice(0,10)}
+function toast(msg){alert(msg)}
+var FBCFG={apiKey:'AIzaSyANRNCASxjGE-IZSLdCws_6W4VpjemO1aI',authDomain:'udecs-store.firebaseapp.com',projectId:'udecs-store',appId:'1:859203239571:web:e541cc2e68f880efa41766'};
+async function fbInit(){
+ if(fb)return fb;
+ var A=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js');
+ var AU=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js');
+ var FS=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js');
+ var app=A.initializeApp(FBCFG,'unick-panel');
+ fb={A:A,AU:AU,FS:FS,auth:AU.getAuth(app),db:FS.getFirestore(app)};
+ fb.AU.onAuthStateChanged(fb.auth,function(u){authUser=u;if(u){afterLogin(u)}else{show('view-login')}});
+ return fb;
+}
+function uref(sub,id){return fb.FS.doc(fb.db,'unickPanelUsers',authUser.uid,sub,id)}
+function ucol(sub){return fb.FS.collection(fb.db,'unickPanelUsers',authUser.uid,sub)}
+async function afterLogin(u){
+ var prof;
+ try{
+  prof=await fb.FS.getDoc(fb.FS.doc(fb.db,'unickPanelUsers',u.uid,'meta','profile'));
+ }catch(e){
+  // panel data lives on the documents worker; go straight there
+  location.href='/panel-pos.html?v=8';return;
+ }
+ if(prof.exists()){
+  D={user:prof.data(),customers:[],invoices:[],expenses:[],items:[],unickDues:[]};
+  await loadAll();enterApp();
+ }else{
+  $('loginStep1').style.display='none';$('loginStep2').style.display='none';$('loginStep3').style.display='block';
+ }
+}
+async function loadAll(){
+ async function all(sub){try{var s=await fb.FS.getDocs(fb.FS.query(ucol(sub),fb.FS.orderBy('createdAt','asc')));var out=[];s.forEach(function(d){var o=d.data();o._id=d.id;out.push(o)});return out}catch(e){return []}}
+ D.customers=await all('customers');D.invoices=await all('invoices');D.expenses=await all('expenses');D.items=await all('items');D.unickDues=await all('unickDues');
+}
+async function fbAdd(sub,obj){obj.createdAt=Date.now();var r=await fb.FS.addDoc(ucol(sub),obj);obj._id=r.id;return obj}
+/* calculations */
+function invCalc(inv){var sub=0,gst=0;inv.items.forEach(function(it){var a=it.qty*it.rate;sub+=a;gst+=a*it.gst/100});return{sub:sub,gst:gst,total:sub+gst}}
+function totals(){var s=0,p=0,e=0,g=0;D.invoices.forEach(function(i){var c=invCalc(i);s+=c.total;g+=c.gst;if(i.status==='pending')p+=c.total});D.expenses.forEach(function(x){e+=+x.amt});return{sales:s,pend:p,exp:e,gst:g,profit:s-e}}
+/* renderers */
+function renderHome(){
+ var u=D.user;$('greetName').textContent=(u.name||'').split(' ')[0];$('headBiz').textContent=u.biz||'My Business';
+ var t=totals();$('stSales').textContent=rs(t.sales);$('stExp').textContent=rs(t.exp);$('stPend').textContent=rs(t.pend);$('stProfit').textContent=rs(t.profit);
+ var h=D.invoices.slice(-3).reverse().map(invRow).join('');
+ $('homeInv').innerHTML=h||'<div class="empty"><div class="eic">🧾</div><div class="et">No invoices yet</div><div style="font-size:13px">Tap New Invoice to create your first invoice</div></div>';
+}
+function invRow(inv){var c=invCalc(inv);
+ return '<div class="invrow" data-inv="'+inv._id+'"><div class="iic">🧾</div><div><div class="inm">'+inv.cust+'</div><div class="isb">'+inv.no+' · '+inv.date+'</div></div><div class="iam"><div class="a">'+rs(c.total)+'</div><span class="pill '+(inv.status==='paid'?'paid':'pend')+'">'+(inv.status==='paid'?'PAID':'PENDING')+'</span></div></div>';}
+function renderInv(){$('invList').innerHTML=D.invoices.slice().reverse().map(invRow).join('')||'<div class="empty"><div class="eic">🧾</div><div class="et">No invoices yet</div></div>';}
+function renderCust(){$('custList').innerHTML=D.customers.map(function(c){return '<div class="invrow"><div class="iic">👤</div><div><div class="inm">'+c.name+'</div><div class="isb">'+(c.mobile||'')+(c.gst?' · '+c.gst:'')+'</div></div></div>'}).join('')||'<div class="empty"><div class="eic">👥</div><div class="et">No customers yet</div></div>';}
+function renderExp(){$('expList').innerHTML=D.expenses.slice().reverse().map(function(x){return '<div class="invrow"><div class="iic">💸</div><div><div class="inm">'+x.type+'</div><div class="isb">'+(x.note||'')+' · '+x.date+'</div></div><div class="iam"><div class="a" style="color:var(--red)">-'+rs(x.amt)+'</div></div></div>'}).join('')||'<div class="empty"><div class="eic">💸</div><div class="et">No expenses</div></div>';}
+function renderItems(){$('itemList').innerHTML=D.items.map(function(it){return '<div class="invrow"><div class="iic">📦</div><div><div class="inm">'+it.name+'</div><div class="isb">Rate '+rs(it.rate)+' · GST '+it.gst+'% · Stock '+it.qty+'</div></div></div>'}).join('')||'<div class="empty"><div class="eic">📦</div><div class="et">No items</div></div>';}
+function renderReports(){var t=totals();$('rpSales').textContent=rs(t.sales);$('rpExp').textContent=rs(t.exp);$('rpGst').textContent=rs(t.gst);$('rpProfit').textContent=rs(t.profit);}
+function renderUnick(){var tot=0;var h=D.unickDues.map(function(u){var p=u.total-u.paid;tot+=p;
+ return '<div class="invrow"><div class="iic">⏳</div><div><div class="inm">'+u.service+'</div><div class="isb">Total '+rs(u.total)+' · Advance paid '+rs(u.paid)+'</div></div><div class="iam"><div class="a" style="color:#b45309">'+rs(p)+'</div><span class="pill pend">PENDING</span></div></div>'}).join('');
+ $('ukList').innerHTML=h||'<div class="empty"><div class="eic">✅</div><div class="et">No pending amount</div><div style="font-size:13px">All UNICK payments are cleared</div></div>';
+ $('ukTotal').textContent=rs(tot);
+ var c=$('ukCard');if(tot>0){c.style.display='';$('ukCardAmt').textContent=rs(tot)}else{c.style.display='none'}}
+function renderServices(){var L=window.SVCLIST||[];$('svcListMini').innerHTML='<div class="card">'+L.map(function(s){return '<div class="menu-it" data-svc="'+s[0]+'"><span class="mi">🛠️</span><div><div class="mt">'+s[0]+'</div><div class="ms">'+(s[1]?'₹'+s[1].toLocaleString('en-IN')+' + GST':'Quote on request')+'</div></div><span class="arr">›</span></div>'}).join('')+'</div>';}
+function renderAll(){renderHome();renderInv();renderCust();renderExp();renderItems();renderReports();renderUnick();}
+/* tabs & menus */
+document.querySelectorAll('.tabbar button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabbar button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');['home','invoices','customers','more'].forEach(function(t){$('tab-'+t).style.display=t===b.getAttribute('data-tab')?'':'none'});};});
+document.querySelectorAll('[data-go]').forEach(function(m){m.onclick=function(){show('view-'+m.getAttribute('data-go'));};});
+document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){show('view-app')};});
+document.addEventListener('click',function(e){
+ var r=e.target.closest('[data-inv]');if(r){openInv(r.getAttribute('data-inv'));return;}
+ var s=e.target.closest('[data-svc]');if(s){window.open('https://wa.me/919845485437?text='+encodeURIComponent('Hi, I want to know more about: '+s.getAttribute('data-svc')),'_blank');}
+});
+$('seeAllInv').onclick=function(){document.querySelector('[data-tab=invoices]').click()};
+$('ukCard').onclick=function(){show('view-unick')};
+/* new invoice */
+function niRow(it){var d=document.createElement('div');d.className='item-row';
+ d.innerHTML='<div class="field" style="flex:2"><label>ITEM</label><input class="n-name" list="niItemList" placeholder="Item" value="'+(it?it.name:'')+'"></div><div class="field" style="flex:1"><label>QTY</label><input class="n-qty" type="number" min="1" value="'+(it?it.qty:1)+'"></div><div class="field" style="flex:1"><label>RATE</label><input class="n-rate" type="number" min="0" value="'+(it?it.rate:'')+'"></div><div class="field" style="width:64px"><label>GST%</label><select class="n-gst"><option>0</option><option>5</option><option>12</option><option'+(it&&it.gst===18?' selected':'')+'>18</option><option>28</option></select></div>';
+ var nm=d.querySelector('.n-name');
+ nm.addEventListener('change',function(){var f=D.items.find(function(x){return x.name===nm.value});if(f){d.querySelector('.n-rate').value=f.rate;d.querySelector('.n-gst').value=String(f.gst);niTotals()}});
+ d.querySelectorAll('input,select').forEach(function(i){i.addEventListener('input',niTotals);i.addEventListener('change',niTotals)});
+ $('niItems').appendChild(d);}
+function niTotals(){var sub=0,gst=0;document.querySelectorAll('#niItems .item-row').forEach(function(r){var q=+r.querySelector('.n-qty').value||0,rt=+r.querySelector('.n-rate').value||0,g=+r.querySelector('.n-gst').value||0;var a=q*rt;sub+=a;gst+=a*g/100});
+ $('niSub').textContent=rs(sub);$('niCgst').textContent=rs(gst/2);$('niSgst').textContent=rs(gst/2);$('niTotal').textContent=rs(sub+gst);}
+function openNewInv(){$('niCust').innerHTML=D.customers.map(function(c){return '<option>'+c.name+'</option>'}).join('')||'<option value="">(add a customer first)</option>';$('niItemList').innerHTML=D.items.map(function(it){return '<option value="'+it.name+'">'}).join('');
+ $('niDate').value=today();$('niItems').innerHTML='';niRow(null);niTotals();show('view-newinv');}
+$('qNewInv').onclick=openNewInv;$('newInvLink').onclick=openNewInv;
+$('niAddItem').onclick=function(){niRow(null)};
+$('niSave').onclick=async function(){
+ if(!authUser){toast('Please login again');return}
+ var items=[];document.querySelectorAll('#niItems .item-row').forEach(function(r){var n=r.querySelector('.n-name').value.trim();if(!n)return;items.push({name:n,hsn:'',qty:+r.querySelector('.n-qty').value||1,rate:+r.querySelector('.n-rate').value||0,gst:+r.querySelector('.n-gst').value||0})});
+ if(!items.length){toast('Add at least one item');return}
+ if(!$('niCust').value){toast('Add a customer first');return}
+ var btn=this;btn.disabled=true;btn.textContent='Saving...';
+ try{
+  var profRef=fb.FS.doc(fb.db,'unickPanelUsers',authUser.uid,'meta','profile');
+  var next=await fb.FS.runTransaction(fb.db,async function(tx){var s=await tx.get(profRef);var n=(s.exists()&&s.data().invNext)||1;tx.set(profRef,{invNext:n+1},{merge:true});return n});
+  var no='INV-'+String(next).padStart(4,'0');
+  var inv={no:no,date:$('niDate').value||today(),cust:$('niCust').value,items:items,status:$('niStatus').value};
+  await fbAdd('invoices',inv);D.invoices.push(inv);renderAll();openInv(inv._id);
+ }catch(e){toast('Could not save: '+e.message)}
+ btn.disabled=false;btn.textContent='Save invoice';};
+/* invoice view */
+var curInv=null;
+function openInv(id){curInv=D.invoices.find(function(i){return i._id===id});if(!curInv)return;
+ var c=invCalc(curInv);var u=D.user;
+ $('ivNo').textContent=curInv.no;
+ var rows=curInv.items.map(function(it,i){return '<tr><td>'+(i+1)+'</td><td>'+it.name+(it.hsn?' <small>(HSN '+it.hsn+')</small>':'')+'</td><td style="text-align:right">'+it.qty+'</td><td style="text-align:right">'+rs(it.rate)+'</td><td style="text-align:right">'+it.gst+'%</td><td style="text-align:right">'+rs(it.qty*it.rate)+'</td></tr>'}).join('');
+ var html=(u.logoData?'<div style="text-align:center;margin-bottom:6px"><img src="'+u.logoData+'" style="height:52px;border-radius:8px"></div>':'')+'<div style="text-align:center;margin-bottom:10px"><div class="pj" style="font-weight:800;font-size:17px;color:var(--navy)">'+(u.biz||'My Business')+'</div><div style="font-size:11px;color:var(--mut)">'+(u.addr||'')+(u.gst?' · GSTIN '+u.gst:'')+'</div></div>'
+ +'<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px"><span><b>'+curInv.no+'</b></span><span>'+curInv.date+'</span></div>'
+ +'<div style="font-size:13px;margin-bottom:10px">Bill to: <b>'+curInv.cust+'</b></div>'
+ +'<table style="width:100%;font-size:12.5px;border-collapse:collapse"><tr style="background:#f6f2ea"><th style="padding:6px;text-align:left">#</th><th style="text-align:left">Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Rate</th><th style="text-align:right">GST</th><th style="text-align:right;padding-right:0">Amt</th></tr>'+rows+'</table>'
+ +'<div class="tot-box"><div class="tr"><span>Subtotal</span><b>'+rs(c.sub)+'</b></div><div class="tr"><span>CGST</span><b>'+rs(c.gst/2)+'</b></div><div class="tr"><span>SGST</span><b>'+rs(c.gst/2)+'</b></div><div class="tr big"><span>Total</span><b>'+rs(c.total)+'</b></div></div>'
+ +'<div style="font-size:11px;color:var(--mut)">'+(u.terms||'Payment due within 7 days.')+'</div>'
+ +'<div style="margin-top:8px"><span class="pill '+(curInv.status==='paid'?'paid':'pend')+'">'+(curInv.status==='paid'?'PAID':'PENDING')+'</span></div>';
+ $('ivBody').innerHTML=html;
+ $('ivWa').href='https://wa.me/?text='+encodeURIComponent(curInv.no+' - '+(u.biz||'')+'\nBill to: '+curInv.cust+'\nTotal: '+rs(c.total)+' ('+curInv.status+')');
+ $('ivToggle').textContent=curInv.status==='paid'?'Mark as pending':'Mark as paid';
+ $('invPrint').innerHTML='<h2 style="margin:0">'+(u.biz||'My Business')+'</h2>'+html;
+ show('view-inv');}
+$('ivPdf').onclick=function(){window.print()};
+$('ivToggle').onclick=async function(){curInv.status=curInv.status==='paid'?'pending':'paid';
+ try{await fb.FS.setDoc(uref('invoices',curInv._id),{status:curInv.status},{merge:true})}catch(e){}
+ renderAll();openInv(curInv._id)};
+/* customers / expenses / items */
+$('qAddCust').onclick=function(){show('view-cust')};$('newCustLink').onclick=function(){show('view-cust')};
+$('cuSave').onclick=async function(){var n=$('cuName').value.trim();if(!n){toast('Enter customer name');return}
+ var c={name:n,mobile:$('cuMobile').value.trim(),gst:$('cuGst').value.trim(),addr:$('cuAddr').value.trim()};
+ try{await fbAdd('customers',c);D.customers.push(c)}catch(e){toast('Could not save: '+e.message);return}
+ $('cuName').value='';$('cuMobile').value='';$('cuGst').value='';$('cuAddr').value='';
+ renderAll();show('view-app');document.querySelector('[data-tab=customers]').click();};
+$('qAddExp').onclick=function(){show('view-exp')};
+$('exSave').onclick=async function(){var a=+$('exAmt').value;if(!a){toast('Enter amount');return}
+ var x={type:$('exType').value,amt:a,note:$('exNote').value.trim(),date:today()};
+ try{await fbAdd('expenses',x);D.expenses.push(x)}catch(e){toast('Could not save: '+e.message);return}
+ $('exAmt').value='';$('exNote').value='';renderAll();};
+$('itSave').onclick=async function(){var n=$('itName').value.trim();if(!n){toast('Enter item name');return}
+ var it={name:n,rate:+$('itRate').value||0,qty:+$('itQty').value||0,gst:+$('itGst').value||0};
+ try{await fbAdd('items',it);D.items.push(it)}catch(e){toast('Could not save: '+e.message);return}
+ $('itName').value='';$('itRate').value='';$('itQty').value='';renderAll();};
+/* exports */
+function csvRows(){var rows=[['Invoice','Date','Customer','Subtotal','GST','Total','Status']];D.invoices.forEach(function(i){var c=invCalc(i);rows.push([i.no,i.date,i.cust,Math.round(c.sub),Math.round(c.gst),Math.round(c.total),i.status])});return rows}
+function dl(name,content,type){var b=new Blob([content],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}
+$('rpCsv').onclick=function(){dl('unick-report.csv',csvRows().map(function(r){return r.join(',')}).join('\n'),'text/csv')};
+$('rpXls').onclick=function(){var h='<table border=1>'+csvRows().map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table>';dl('unick-report.xls',h,'application/vnd.ms-excel')};
+$('rpPdf').onclick=function(){var t=totals();$('invPrint').innerHTML='<h2>'+(D.user.biz||'My Business')+' - Report</h2><p>Sales: '+rs(t.sales)+' | Expenses: '+rs(t.exp)+' | GST collected: '+rs(t.gst)+' | Profit: '+rs(t.profit)+'</p>';window.print()};
+/* profile */
+$('pfSave').onclick=async function(){var u=D.user;u.name=$('pfName').value.trim()||u.name;u.biz=$('pfBiz').value.trim();u.gst=$('pfGst').value.trim();u.addr=$('pfAddr').value.trim();u.terms=$('pfTerms').value.trim();if(pendingLogo){u.logoData=pendingLogo;pendingLogo=null;applyCustLogo();}if(pendingPhoto){u.photoData=pendingPhoto;pendingPhoto=null;photoRemoved=false}else if(photoRemoved){delete u.photoData;photoRemoved=false}applyAvatar();
+ try{await fb.FS.setDoc(fb.FS.doc(fb.db,'unickPanelUsers',authUser.uid,'meta','profile'),u,{merge:true})}catch(e){toast('Could not save: '+e.message)}
+ renderAll();this.textContent='Saved ✓';var b=this;setTimeout(function(){b.textContent='Save profile'},1500)};
+function fillProfile(){var u=D.user;$('pfName').value=u.name||'';$('pfBiz').value=u.biz||'';$('pfGst').value=u.gst||'';$('pfAddr').value=u.addr||'';$('pfTerms').value=u.terms||'Payment due within 7 days. Goods once sold will not be taken back.'}
+/* profile photo (square crop, compressed, stored in profile doc as photoData) */
+var pendingPhoto=null, photoRemoved=false;
+function initials(name){
+ var parts=(name||'').trim().split(/\s+/).filter(Boolean);
+ if(!parts.length)return 'U';
+ var a=parts[0].charAt(0), b=parts.length>1?parts[parts.length-1].charAt(0):'';
+ return (a+b).toUpperCase();
+}
+function compressSquare(file,cb){
+ var img=new Image();
+ img.onload=function(){
+  var side=Math.min(img.width,img.height);
+  var sx=Math.round((img.width-side)/2), sy=Math.round((img.height-side)/2);
+  var out=320;
+  var c=document.createElement('canvas');c.width=out;c.height=out;
+  var ctx=c.getContext('2d');
+  ctx.drawImage(img,sx,sy,side,side,0,0,out,out);
+  cb(c.toDataURL('image/jpeg',0.82));
+  URL.revokeObjectURL(img.src);
+ };
+ img.onerror=function(){toast('That file could not be read as an image');};
+ img.src=URL.createObjectURL(file);
+}
+function setPhotoPreview(data){
+ var u=D.user||{};
+ var p=$('pfPhoto'), pi=$('pfPhotoImg'), ini=$('pfPhotoIni');
+ if(data){pi.src=data;p.classList.add('has')}else{pi.removeAttribute('src');p.classList.remove('has')}
+ ini.textContent=initials(u.name);
+}
+function applyAvatar(){
+ var u=D.user||{};
+ var photo=u.photoData||null;
+ ['headAv','sideAv'].forEach(function(id){
+  var w=$(id);if(!w)return;
+  var im=$(id+'Img'), sp=$(id+'Ini');
+  if(photo){im.src=photo;w.classList.add('has')}else{im.removeAttribute('src');w.classList.remove('has')}
+  if(sp)sp.textContent=initials(u.name);
+ });
+ var sn=$('sideName'); if(sn) sn.textContent=u.biz||u.name||'My Business';
+ var ss=$('sideSub'); if(ss) ss.textContent=u.name||'Customer';
+ setPhotoPreview(photo);
+}
+function pickPhoto(file){
+ if(!file)return;
+ if(file.size>5*1024*1024){toast('Photo 5 MB se choti honi chahiye');return}
+ if(!/^image\/(png|jpe?g|webp)$/i.test(file.type||'')){toast('JPG, PNG ya WEBP photo chuno');return}
+ compressSquare(file,function(d){
+  pendingPhoto=d; photoRemoved=false;
+  var u=D.user||{}; u.photoData=d;
+  applyAvatar();
+  toast('Photo set - Save profile dabao');
+ });
+}
+['pfPhotoCam','pfPhotoGal'].forEach(function(id){
+ var el=$(id); if(!el)return;
+ el.addEventListener('change',function(){var f=this.files&&this.files[0];this.value='';pickPhoto(f)});
+});
+var pfPhotoRm=$('pfPhotoRm');
+if(pfPhotoRm)pfPhotoRm.addEventListener('click',function(){
+ var u=D.user||{};
+ pendingPhoto=null; photoRemoved=true; delete u.photoData;
+ applyAvatar();
+ toast('Photo hata di - Save profile dabao');
+});
+/* customer logo (compressed, stored in profile doc) */
+var pendingLogo=null;
+function compressLogo(file,cb){
+ var img=new Image();
+ img.onload=function(){
+  var max=320,sc=Math.min(1,max/Math.max(img.width,img.height));
+  var c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  cb(c.toDataURL('image/jpeg',0.82));
+  URL.revokeObjectURL(img.src);};
+ img.src=URL.createObjectURL(file);}
+var pfLogoInp=$('pfLogo');
+if(pfLogoInp){pfLogoInp.addEventListener('change',function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ if(f.size>5*1024*1024){toast('Image too large - use under 5MB');return}
+ compressLogo(f,function(d){pendingLogo=d;$('pfLogoPrev').src=d;$('pfLogoPrev').style.display='';});});}
+function applyCustLogo(){
+ var u=D.user;
+ var h=$('headCustLogo');if(u.logoData){h.src=u.logoData;h.style.display=''}else{h.style.display='none'}
+ var p=$('pfLogoPrev');if(u.logoData){p.src=u.logoData;p.style.display=''}}
+/* login: Gmail OTP, Google, email + password (phone OTP removed) */
+var OTP_API='https://unick-docs.sksaharukhossain1996.workers.dev';
+var otpEmail='';
+function lerr(id,msg){var e=$(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='';e.textContent=msg}
+function mapErr(e){
+ var c=(e&&e.code)||'',m=(e&&e.message)||'';
+ if(c==='auth/invalid-email')return 'That email address does not look right.';
+ if(c==='auth/user-not-found')return 'No account found for this email. Use Gmail OTP or create a password account.';
+ if(c==='auth/wrong-password'||c==='auth/invalid-credential')return 'Wrong email or password. Try again or use Gmail OTP.';
+ if(c==='auth/too-many-requests')return 'Too many attempts. Wait a few minutes and try again.';
+ if(c==='auth/network-request-failed')return 'Network problem. Check your internet and try again.';
+ if(c==='auth/popup-blocked')return 'Your browser blocked the Google window. Allow pop-ups and try again.';
+ if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return 'Google sign-in was closed before it finished.';
+ if(c==='auth/operation-not-allowed')return 'This sign-in method is not switched on yet. Please use Gmail OTP.';
+ if(c==='auth/email-already-in-use')return 'This email already has an account. Sign in with the password you set, or use Gmail OTP.';
+ if(c==='auth/weak-password')return 'Use a password with at least 6 characters.';
+ if(c==='auth/missing-email')return 'Enter your email address first.';
+ if(m)return m;
+ return 'Something went wrong. Try again.';
+}
+function showStep(id){['loginStep1','loginStep2','loginStep2b','loginStep3'].forEach(function(k){var el=$(k);if(el)el.style.display=(k===id?'':'none')})}
+$('sendEmailOtpBtn').onclick=async function(){
+ lerr('loginErr','');
+ var em=($('emInput').value||'').trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){lerr('loginErr','Enter a valid email address, for example you@gmail.com.');return}
+ var btn=this;btn.disabled=true;btn.textContent='Sending code...';
+ try{
+  var r=await fetch(OTP_API+'/otp/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em})});
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok){lerr('loginErr',j.error||'We could not email the code just now. Try again in a moment.');btn.disabled=false;btn.textContent='Get 6-digit code by email →';return}
+  otpEmail=em;$('otpEmailShow').textContent=em;lerr('otpErr','');showStep('loginStep2');
+  document.querySelectorAll('#loginStep2 .otp-row input').forEach(function(i){i.value=''});
+  document.querySelector('#loginStep2 .otp-row input').focus();
+ }catch(e){lerr('loginErr','Network problem. Check your internet and try again.')}
+ btn.disabled=false;btn.textContent='Get 6-digit code by email →';
+};
+document.querySelectorAll('#loginStep2 .otp-row input').forEach(function(inp,i,all){inp.addEventListener('input',function(){if(this.value&&all[i+1])all[i+1].focus()});inp.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!this.value&&all[i-1])all[i-1].focus()})});
+$('verifyEmailOtpBtn').onclick=async function(){
+ lerr('otpErr','');
+ var code='';document.querySelectorAll('#loginStep2 .otp-row input').forEach(function(i){code+=i.value});
+ if(code.length!==6){lerr('otpErr','Enter the 6-digit code from the email.');return}
+ var btn=this;btn.disabled=true;btn.textContent='Checking...';
+ try{
+  var r=await fetch(OTP_API+'/otp/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:otpEmail,code:code})});
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok){lerr('otpErr',j.error||'That code did not work. Ask for a new one.');btn.disabled=false;btn.textContent='Verify & login';return}
+  await fbInit();
+  if(!j.password){lerr('otpErr',j.error||'That code did not work. Ask for a new one.');btn.disabled=false;btn.textContent='Verify & login';return}
+  await fb.AU.signInWithEmailAndPassword(fb.auth,otpEmail,j.password);
+ }catch(e){lerr('otpErr','Could not sign you in. Try again.');btn.disabled=false;btn.textContent='Verify & login';return}
+ btn.disabled=false;btn.textContent='Verify & login';
+};
+$('resendOtp').onclick=async function(){
+ lerr('otpErr','');
+ try{
+  var r=await fetch(OTP_API+'/unick/otp/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:otpEmail})});
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok)lerr('otpErr',j.error||'Could not send a new code yet. Try again in a minute.');
+ }catch(e){lerr('otpErr','Network problem. Try again.')}
+};
+$('backToEmail').onclick=function(){lerr('otpErr','');showStep('loginStep1')};
+$('googleBtn').onclick=async function(){
+ lerr('loginErr','');
+ var btn=this;btn.disabled=true;btn.textContent='Opening Google...';
+ try{
+  await fbInit();
+  var P=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js');
+  await fb.AU.signInWithPopup(fb.auth,new P.GoogleAuthProvider());
+ }catch(e){lerr('loginErr',mapErr(e))}
+ btn.disabled=false;btn.textContent='Continue with Google';
+};
+var pwMode='in';
+$('pwToggleBtn').onclick=function(){pwMode='in';$('pwTitle').textContent='Email and password';$('pwSub').textContent='Sign in to your business dashboard';$('pwGoBtn').textContent='Sign in →';lerr('pwErr','');showStep('loginStep2b')};
+$('pwCreateBtn').onclick=function(){pwMode='up';$('pwTitle').textContent='Create a password account';$('pwSub').textContent='Use your email and a password you choose';$('pwGoBtn').textContent='Create account →';lerr('pwErr','')};
+$('backToLogin1').onclick=function(){lerr('pwErr','');showStep('loginStep1')};
+$('pwGoBtn').onclick=async function(){
+ lerr('pwErr','');
+ var em=($('pwEmail').value||'').trim().toLowerCase(),pw=$('pwPass').value||'';
+ if(!em){lerr('pwErr','Enter your email address.');return}
+ if(!pw){lerr('pwErr','Enter your password.');return}
+ var btn=this;btn.disabled=true;var label=btn.textContent;btn.textContent='Please wait...';
+ try{
+  await fbInit();
+  if(pwMode==='up')await fb.AU.createUserWithEmailAndPassword(fb.auth,em,pw);
+  else await fb.AU.signInWithEmailAndPassword(fb.auth,em,pw);
+ }catch(e){lerr('pwErr',mapErr(e))}
+ btn.disabled=false;btn.textContent=label;
+};
+$('pwForgotBtn').onclick=async function(){
+ lerr('pwErr','');
+ var em=($('pwEmail').value||'').trim().toLowerCase();
+ if(!em){lerr('pwErr','Enter your email above, then tap reset.');return}
+ try{await fbInit();await fb.AU.sendPasswordResetEmail(fb.auth,em);lerr('pwErr','Reset link sent. Check your email inbox and spam.')}
+ catch(e){lerr('pwErr',mapErr(e))}
+};
+/* first-time setup + link old phone-account data */
+async function tryMigrate(mob){
+ if(!mob||mob.length!==10)return 'nomob';
+ try{
+  var q=fb.FS.query(fb.FS.collectionGroup(fb.db,'profile'),fb.FS.where('mobile','==',mob));
+  var snap=await fb.FS.getDocs(q);
+  var old=null;
+  snap.forEach(function(d){var p=d.ref.parent&&d.ref.parent.parent;if(p&&p.id!==authUser.uid)old=p.id});
+  if(!old)return 'none';
+  var subs=['customers','invoices','expenses','items','unickDues'];
+  var moved=0;
+  for(var i=0;i<subs.length;i++){
+   var src=await fb.FS.getDocs(fb.FS.collection(fb.db,'unickPanelUsers',old,subs[i]));
+   var rows=[];src.forEach(function(d){rows.push({id:d.id,data:d.data()})});
+   for(var j=0;j<rows.length;j++){await fb.FS.setDoc(fb.FS.doc(fb.db,'unickPanelUsers',authUser.uid,subs[i],rows[j].id),rows[j].data);moved++}
+  }
+  return 'moved:'+moved;
+ }catch(e){return 'denied'}
+}
+$('finishRegBtn').onclick=async function(){
+ var n=$('regName').value.trim();if(!n){toast('Please enter your name');return}
+ var mob=($('regMobile').value||'').replace(/\D/g,'');
+ if(mob.length!==10){toast('Enter your 10-digit mobile number');return}
+ var u={name:n,biz:$('regBiz').value.trim(),gst:$('regGst').value.trim(),addr:'',mobile:mob,email:(authUser.email||''),terms:'Payment due within 7 days. Goods once sold will not be taken back.',invNext:1};
+ var btn=this;btn.disabled=true;btn.textContent='Setting up...';
+ try{await fb.FS.setDoc(fb.FS.doc(fb.db,'unickPanelUsers',authUser.uid,'meta','profile'),u)}catch(e){toast('Could not save: '+e.message);btn.disabled=false;btn.textContent='Open my dashboard →';return}
+ var res=await tryMigrate(mob);
+ if(res.indexOf('moved')===0)u.linkedFrom=mob;
+ D={user:u,customers:[],invoices:[],expenses:[],items:[],unickDues:[]};
+ if(res.indexOf('moved')===0){await loadAll()}
+ enterApp();
+ if(res==='denied'){$('regMsg').textContent='Your dashboard is ready. We will link your earlier records for this mobile number from our side.'}
+};
+function enterApp(){fillProfile();applyCustLogo();applyAvatar();renderAll();renderServices();show('view-app')}
+$('logoutBtn').onclick=function(){if(confirm('Logout from the dashboard?')){fb.AU.signOut(fb.auth).then(function(){location.reload()})}};
+fbInit();
+
+/* ---------- PREVIEW MODE (sample data, nothing saved) ---------- */
+var PREVIEW=new URLSearchParams(location.search).has('preview');
+if(PREVIEW){
+ window.fbInit=function(){return Promise.resolve(null)};
+ D={user:{name:'Rahul Sharma',biz:'Sharma Traders',gst:'19ABCDE1234F1Z5',addr:'12, MG Road, Kolkata 700001',mobile:'9845485437',email:'rahul@example.com',terms:'Payment due within 7 days. Goods once sold will not be taken back.'},
+    customers:[],invoices:[],expenses:[],items:[],unickDues:[]};
+ try{fillProfile()}catch(e){}
+ try{applyCustLogo()}catch(e){}
+ try{applyAvatar()}catch(e){}
+ try{renderAll()}catch(e){}
+ try{renderServices()}catch(e){}
+ show('view-app');
+ var pb=document.querySelector('#view-app .app-head .t small');
+ if(pb)pb.textContent='PREVIEW - sample data, nothing saved';
+ document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){
+   document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+   ['home','invoices','customers','more'].forEach(function(t){var el=document.getElementById('tab-'+t);if(el)el.style.display=(t===b.getAttribute('data-tab')?'':'none')});
+ })});
+ var goProf=document.querySelector('[data-go="profile"]');
+ if(goProf)goProf.addEventListener('click',function(){show('view-profile')});
+ var qs=new URLSearchParams(location.search).get('view');
+ if(qs==='profile')show('view-profile');
+}else{
+ fbInit();
+}
+</script>
+</body>
+</html>
