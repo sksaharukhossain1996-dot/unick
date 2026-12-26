@@ -371,6 +371,7 @@ tfoot td.r{text-align:right}
   <div class="f"><label>Password</label><input id="aPass" type="password" autocomplete="current-password"></div>
   <div class="err" id="aErr"></div>
   <div style="display:flex;gap:6px"><button class="btn pri" id="aLogin" style="flex:1">Sign in</button><button class="btn" id="aOut" style="display:none">Sign out</button></div>
+  <div style="margin-top:8px;text-align:center"><a href="#" id="aForgot" style="font-size:12px;color:#1d4ed8;text-decoration:underline">Forgot password?</a></div>
 </div></div>
 
 <input type="file" id="importPick" hidden accept=".csv,text/csv">
@@ -893,6 +894,22 @@ else{
     $('#aErr').textContent='';
     try{await AUM.signInWithEmailAndPassword(auth,$('#aEmail').value.trim(),$('#aPass').value);}
     catch(e){$('#aErr').textContent=e.code==='auth/invalid-credential'?'Wrong email or password.':e.message;}
+  };
+  $('#aForgot').onclick=async(e)=>{
+    e.preventDefault();
+    const em=$('#aEmail').value.trim();
+    $('#aErr').textContent='';
+    if(!em||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){$('#aErr').textContent='Pehle apna staff email likho, phir Forgot password dabao.';$('#aEmail').focus();return}
+    $('#aForgot').textContent='Sending...';
+    try{
+      await AUM.sendPasswordResetEmail(auth,em);
+      $('#aErr').style.color='#067647';
+      $('#aErr').textContent='Reset link bhej diya '+em+' par. Mail kholo, link se naya password set karo, phir yahan sign in karo.';
+    }catch(err){
+      $('#aErr').style.color='';
+      $('#aErr').textContent=(err&&err.code==='auth/user-not-found')?'Is email ka staff account nahi mila. Owner se check karwao.':((err&&err.message)||'Reset mail nahi ja saka, thodi der baad try karo.');
+    }
+    $('#aForgot').textContent='Forgot password?';
   };
   $('#aOut').onclick=()=>AUM.signOut(auth);
 }
