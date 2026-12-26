@@ -147,6 +147,7 @@ tfoot td.r{text-align:right}
   <div class="menu">
     <span class="m">File</span><span class="m">Edit</span><span class="m">View</span><span class="m">Reports</span><span class="m">Tools</span><span class="m">Help</span>
     <span class="tabs">
+      <button class="btn lite" id="logoutBtn" onclick="doLogout()" style="margin-left:8px">Log out</button>
       <button id="tbEntry" onclick="showView('entry')">Entry</button>
       <button class="on" id="tbLeads" onclick="showView('leads')">Search</button>
       <button id="tbAtt" onclick="showView('att')">Attendance</button>
@@ -164,6 +165,7 @@ tfoot td.r{text-align:right}
       <button data-v="att" onclick="showView('att')">Attendance</button>
       <button data-v="com" onclick="showView('com')">Commission 15%</button>
       <button data-v="help" onclick="showView('help')">Help</button>
+      <button onclick="doLogout()" style="color:#ffd9a0">Log out</button>
       <div class="foot" id="sideFoot">Staff sign-in required<br>15% commission, no fixed salary</div>
     </aside>
 
@@ -344,6 +346,13 @@ function showView(v){
   if(map[v])$('#'+map[v]).classList.add('on');
   setMsg('Viewing: '+v);
 }
+async function doLogout(){
+  if(!confirm('Log out karna hai?'))return;
+  try{await AUM.signOut(auth);}catch(e){}
+  try{localStorage.clear();sessionStorage.clear();}catch(e){}
+  location.href='/preview/uds-employee.html';
+}
+window.doLogout=doLogout;
 window.showView=showView;
 
 /* ---------- selects ---------- */

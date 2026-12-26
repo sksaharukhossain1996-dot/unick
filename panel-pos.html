@@ -147,7 +147,7 @@ td:has(.btn){white-space:nowrap}
     <span class="wbtn"><i>_</i><i>&#9744;</i><i>&#10005;</i></span></div>
   <div class="menu">
     <span class="m">File</span><span class="m">Edit</span><span class="m">View</span><span class="m">Reports</span><span class="m">Tools</span><span class="m">Help</span>
-    <span class="tabs"><button class="on" id="tabDocs" onclick="showView('documents')">Documents</button><button id="tabProfile" onclick="showView('profile')">Profile</button></span>
+    <span class="tabs"><button class="btn lite" id="logoutBtn" onclick="doLogout()" style="margin-left:8px">Log out</button><button class="on" id="tabDocs" onclick="showView('documents')">Documents</button><button id="tabProfile" onclick="showView('profile')">Profile</button></span>
   </div>
 
   <div class="body">
@@ -161,6 +161,7 @@ td:has(.btn){white-space:nowrap}
       <div class="grp">Account</div>
       <button data-v="profile" onclick="showView('profile')">Profile</button>
       <button data-v="help" onclick="showView('help')">Help &amp; contact</button>
+      <button onclick="doLogout()" style="color:#ffd9a0">Log out</button>
       <div class="foot">UNICK DIGITAL SOLUTIONS<br>GSTIN 19AODPH1519N1ZS<br>WhatsApp +91 98454 85437</div>
     </aside>
 
@@ -281,6 +282,13 @@ function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.r
  $('#tabDocs').classList.toggle('on',v==='documents'||v==='dashboard');
  $('#tabProfile').classList.toggle('on',v==='profile'||v==='help');
  setMsg('Viewing: '+v);}
+async function doLogout(){
+  if(!confirm('Log out karna hai?'))return;
+  try{await AU.signOut(auth);}catch(e){}
+  try{localStorage.clear();sessionStorage.clear();}catch(e){}
+  location.href='/panel.html';
+}
+window.doLogout=doLogout;
 window.showView=showView;window.reload=()=>boot(true);window.exportCsv=exportCsv;window.pick=pick;window.saveProfile=saveProfile;window.fillProfile=fillProfile;window.renderDocs=renderDocs;window.viewDoc=viewDoc;window.delDoc=delDoc;
 
 const user=await new Promise(res=>{const un=AU.onAuthStateChanged(auth,u=>{un();res(u);});});
