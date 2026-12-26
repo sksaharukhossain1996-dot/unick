@@ -151,8 +151,13 @@ input[type=text],input[type=tel]{width:100%;padding:10px 12px;border:1px solid v
       </section>
 
       <section class="page" id="page-svc">
-        <div class="card"><h2 class="sec">Service status</h2><table class="stack"><thead><tr><th>Service</th><th>Status</th><th>Documents</th></tr></thead><tbody id="svcBody"></tbody></table>
-        <div class="note" id="svcNote" style="margin-top:10px"></div></div>
+        <div class="card"><h2 class="sec">My services</h2><table class="stack"><thead><tr><th>Service</th><th>Status</th><th>Documents</th><th style="text-align:right">Action</th></tr></thead><tbody id="svcBody"></tbody></table></div>
+        <div class="card">
+          <h2 class="sec">Start or continue a service</h2>
+          <label>Choose a service</label>
+          <select id="svcPick" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff"></select>
+          <div id="svcForm" style="margin-top:12px"></div>
+        </div>
       </section>
 
       <section class="page" id="page-profile">
@@ -178,6 +183,7 @@ input[type=text],input[type=tel]{width:100%;padding:10px 12px;border:1px solid v
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<script src="/services.js"></script>
 <script type="module">
 const API='https://unick-docs.sksaharukhossain1996.workers.dev';
 const FBCFG={apiKey:'AIzaSyANRNCASxjGE-IZSLdCws_6W4VpjemO1aI',authDomain:'udecs-store.firebaseapp.com',projectId:'udecs-store',appId:'1:859203239571:web:e541cc2e68f880efa41766'};
@@ -186,6 +192,7 @@ const AU=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.j
 const app=A.getApps().length?A.getApp():A.initializeApp(FBCFG,'unick-panel');
 const auth=AU.getAuth(app);
 const SLOTS=[['pan','PAN card','Company or proprietor PAN'],['aadhaar','Aadhaar','Proprietor / director Aadhaar'],['gst','GST certificate','Existing GST registration certificate'],['udyam','Udyam / MSME','Udyam registration certificate'],['iec','IEC','Importer exporter code'],['address','Address proof','Electricity bill, rent agreement or NOC'],['photo','Photograph','Passport size photo'],['other','Other documents','Anything else we asked for']];
+const SLOT_META={pan:'PAN card',aadhaar:'Aadhaar',photo:'Passport size photo',address_proof:'Address proof',bank_proof:'Bank proof / cancelled cheque',noc:'NOC or rent agreement',rent_agreement:'Rent agreement',id_proof:'ID proof',product_list:'Food product list',logo_file:'Logo file',udyam_cert:'Udyam / MSME certificate',gst_cert:'GST certificate',company_docs:'Incorporation / firm documents',work_file:'Work file (artwork, code, book)'};
 const state={docs:[],profile:{}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -231,15 +238,47 @@ function renderRecent(){const rows=state.docs.slice().sort((a,b)=>b.at.localeCom
  $('#recentBody').innerHTML=rows.length?rows.map(d=>'<tr><td><b>'+(SLOTS.filter(s=>s[0]===d.slot)[0]||[d.slot,d.slot])[1]+'</b></td><td>'+esc(d.filename)+'<div class="note">'+fmt(d.size)+'</div></td><td>'+new Date(d.at).toLocaleDateString('en-IN')+'</td><td><span class="pill ok">received</span></td></tr>').join(''):'<tr><td colspan="4" class="note">No uploads yet.</td></tr>';}
 function renderBrand(){[['logo','logoPrev'],['signature','sigPrev']].forEach(([slot,id])=>{const d=have(slot);const el=document.getElementById(id);if(!el)return;
  if(d){el.outerHTML='<img id="'+id+'" src="'+API+'/file/'+d.id+'?t='+Date.now()+'" alt="">'}else{el.outerHTML='<div id="'+id+'" class="ph">'+(slot==='logo'?'No logo':'No signature')+'</div>'}})}
+function svcDocs(sid){return state.docs.filter(d=>d.service===sid)}
 function renderSvc(){const svcs=state.profile.services||[];
- $('#svcBody').innerHTML=svcs.length?svcs.map(s=>'<tr><td><b>'+esc(s.name||s)+'</b></td><td><span class="pill info">'+(s.status||'documents pending')+'</span></td><td>'+((s.docs||[]).length||0)+' received</td></tr>').join(''):'<tr><td colspan="3" class="note">No service selected yet. Choose a service on the site and it will appear here with its status.</td></tr>';}
-async function upload(slot,file){
+ $('#svcBody').innerHTML=svcs.length?svcs.map(sv=>{const got=svcDocs(sv.id).length;const need=(sv.slots||[]).length;
+  return '<tr><td><b>'+esc(sv.name)+'</b></td><td><span class="pill '+(got>=need&&need?'ok':'info')+'">'+(got>=need&&need?'ready to file':'documents pending')+'</span></td><td>'+got+' of '+need+'</td><td style="text-align:right"><button class="btn ghost sm" data-open="'+sv.id+'">Open</button></td></tr>'}).join(''):'<tr><td colspan="4" class="note">No service started yet. Pick one below.</td></tr>';
+ const pick=$('#svcPick');
+ if(pick&&!pick.dataset.done){const list=window.UNICK_SERVICES||[];pick.innerHTML='<option value="">Select a service...</option>'+list.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('');pick.dataset.done='1';
+  pick.onchange=()=>openService(pick.value);}
+}
+function openService(sid){
+ if(!sid){$('#svcForm').innerHTML='';return}
+ const sv=(window.UNICK_SERVICES||[]).filter(x=>x.id===sid)[0];if(!sv)return;
+ const got=svcDocs(sid);
+ const rows=(sv.slots||[]).map(k=>{const d=got.filter(x=>x.slot===k)[0];
+  return '<tr><td><b>'+(SLOT_META[k]||k)+'</b></td><td><span class="pill '+(d?'ok':'pend')+'">'+(d?'received':'pending')+'</span></td>'+
+  '<td>'+(d?esc(d.filename)+'<div class="note">'+fmt(d.size)+'</div>':'—')+'</td>'+
+  '<td style="text-align:right;white-space:nowrap">'+(d?'<button class="btn link" data-view="'+d.id+'">View</button>':'')+
+  '<button class="btn ghost sm" data-sup="'+sid+'|'+k+'">'+(d?'Replace':'Upload')+'</button></td></tr>'}).join('');
+ $('#svcForm').innerHTML='<div style="font-weight:700;margin-bottom:2px">'+esc(sv.name)+'</div><div class="note" style="margin-bottom:10px">'+esc(sv.note||'')+'</div>'+
+  '<label>Mobile number for this service</label><input id="svcMobile" type="tel" maxlength="10" inputmode="numeric" value="'+(state.profile.phone||'')+'">'+
+  '<table class="stack" style="margin-top:12px"><thead><tr><th>Document</th><th>Status</th><th>File</th><th style="text-align:right">Action</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+  '<div style="margin-top:12px"><button class="btn gold" id="svcStart">Save this service</button></div>';
+ $('#svcStart').onclick=()=>saveService(sv);
+}
+async function saveService(sv){
+ const mob=($('#svcMobile').value||'').replace(/\D/g,'');
+ if(mob.length!==10){toast('Enter the 10-digit mobile number for this service');return}
+ const list=(state.profile.services||[]).slice();
+ if(!list.filter(x=>x.id===sv.id).length)list.push({id:sv.id,name:sv.name,slots:sv.slots,status:'documents pending',at:new Date().toISOString()});
+ const body=Object.assign({},state.profile,{phone:mob,services:list});
+ const t=await tok();const r=await fetch(API+'/profile',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify(body)});
+ if(r.ok){state.profile=body;renderAll();toast('Service saved')}else toast('Could not save');
+}
+async function upload(slot,file,service){
  if(!file)return; if(file.size>8*1024*1024){toast('File is over 8 MB');return}
- const fd=new FormData();fd.append('file',file);fd.append('slot',slot);fd.append('service',(slot==='logo'||slot==='signature')?'branding':'general');
+ const fd=new FormData();fd.append('file',file);fd.append('slot',slot);fd.append('service',service||((slot==='logo'||slot==='signature')?'branding':'general'));
  const t=await tok();const r=await fetch(API+'/upload',{method:'POST',headers:{authorization:'Bearer '+t},body:fd});
  if(!r.ok){const j=await r.json().catch(()=>({}));toast(j.error||'Upload failed');return}
- toast('Uploaded');await load();}
+ toast('Uploaded');await load();const p=$('#svcPick');if(p&&p.value)openService(p.value);}
 document.addEventListener('click',async e=>{
+ const sup=e.target.closest('[data-sup]');if(sup){const [sid,k]=sup.dataset.sup.split('|');const i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg,image/webp,application/pdf';i.onchange=()=>upload(k,i.files[0],sid);i.click();return}
+ const op=e.target.closest('[data-open]');if(op){page('svc','Service status','Where each service stands');$('#svcPick').value=op.dataset.open;openService(op.dataset.open);return}
  const up=e.target.closest('[data-up]');if(up){const s=up.dataset.up;const i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg,image/webp,application/pdf';i.onchange=()=>upload(s,i.files[0]);i.click();return}
  const pk=e.target.closest('[data-pick]');if(pk){const s=pk.dataset.pick;const i=document.createElement('input');i.type='file';i.accept='image/png,image/jpeg,image/webp';i.onchange=()=>upload(s,i.files[0]);i.click();return}
  const dv=e.target.closest('[data-view]');if(dv){const t=await tok();const r=await fetch(API+'/file/'+dv.dataset.view,{headers:{authorization:'Bearer '+t}});const b=await r.blob();window.open(URL.createObjectURL(b),'_blank');return}

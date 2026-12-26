@@ -1,0 +1,33 @@
+/* UNICK service -> documents the customer must upload. Single source of truth.
+   Used by the customer panel (my-documents.html) and the service order step. */
+window.UNICK_SERVICES = [
+ {id:"whatsapp-automation", name:"WhatsApp Automation", cat:"Automation and AI", slots:["gst_cert","pan","address_proof"], note:"Business details and the WhatsApp number to connect."},
+ {id:"ai-chat-agent", name:"AI Chat Agent (website + WhatsApp)", cat:"Automation and AI", slots:["pan","address_proof","logo_file"], note:"Website or WhatsApp number where the agent goes live."},
+ {id:"ai-voice-agent", name:"AI Voice and Calling Agent", cat:"Automation and AI", slots:["pan","address_proof"], note:"Call flow and the number to connect."},
+ {id:"ai-video-reels", name:"AI Video and Reels Creation", cat:"Automation and AI", slots:["logo_file","photo"], note:"Brand assets, product photos and the script brief."},
+ {id:"business-website", name:"Business Website (design + hosting)", cat:"Digital products and software", slots:["pan","address_proof","logo_file"], note:"Content, product photos and domain preference."},
+ {id:"management-software", name:"Management Software (billing, stock, staff)", cat:"Digital products and software", slots:["gst_cert","pan"], note:"Item list and invoice format you use today."},
+ {id:"android-app", name:"Android App (APK)", cat:"Digital products and software", slots:["pan","logo_file"], note:"App name, screens needed and Play Store account if you have one."},
+ {id:"gst-hsn-tools", name:"GST and HSN Tools Setup", cat:"Digital products and software", slots:["gst_cert"], note:"Nothing else needed if your GSTIN is active."},
+ {id:"gst-registration", name:"GST registration", cat:"Tax", slots:["pan","aadhaar","address_proof","photo","bank_proof"], note:"Bank proof can be a cancelled cheque or statement first page."},
+ {id:"gst-filing-panel", name:"GST filing + Software Panel", cat:"Tax", slots:["gst_cert","pan"], note:"Portal login is set up with you on a call."},
+ {id:"pan", name:"PAN", cat:"Tax", slots:["aadhaar","photo","address_proof"], note:"Aadhaar name and date of birth must match."},
+ {id:"tan", name:"TAN application", cat:"Tax", slots:["pan","address_proof"], note:"Needed for TDS deduction."},
+ {id:"itr", name:"Income Tax return", cat:"Tax", slots:["pan","aadhaar","bank_proof"], note:"Form 16, capital gains or business books as applicable."},
+ {id:"gst-return", name:"GST return filing", cat:"Tax", slots:["gst_cert","bank_proof"], note:"Sales and purchase invoices for the period."},
+ {id:"company-registration", name:"Company registration", cat:"Setup", slots:["pan","aadhaar","photo","address_proof","noc"], note:"Director PAN and Aadhaar, plus NOC or rent agreement for the registered office."},
+ {id:"llp-registration", name:"LLP registration", cat:"Setup", slots:["pan","aadhaar","photo","address_proof","noc"], note:"Both partners' PAN and Aadhaar, plus office NOC or rent agreement."},
+ {id:"partnership-firm", name:"Partnership firm registration", cat:"Setup", slots:["pan","aadhaar","address_proof","noc"], note:"Partnership deed draft is prepared with you."},
+ {id:"startup-india", name:"Startup India (DPIIT)", cat:"Setup", slots:["pan","address_proof","company_docs"], note:"Certificate of incorporation or firm deed, and a short write-up on the innovation."},
+ {id:"iec", name:"Export Import Code (IEC)", cat:"Setup", slots:["pan","bank_proof","address_proof"], note:"Bank certificate or cancelled cheque, plus the DGFT login is created with you."},
+ {id:"dsc", name:"Digital Signature (DSC)", cat:"Setup", slots:["pan","aadhaar","photo"], note:"Video verification is done on a call."},
+ {id:"trade-license", name:"Trade license", cat:"Local and labour", slots:["address_proof","rent_agreement","id_proof"], note:"Municipality trade licence for your shop or godown."},
+ {id:"shop-establishment", name:"Shop and Establishment registration", cat:"Local and labour", slots:["address_proof","rent_agreement","id_proof"], note:"Employer details and number of staff."},
+ {id:"epf", name:"EPF registration", cat:"Local and labour", slots:["pan","address_proof","bank_proof"], note:"Employee count and salary structure."},
+ {id:"esi", name:"ESI registration", cat:"Local and labour", slots:["pan","address_proof","bank_proof"], note:"Employee count and salary structure."},
+ {id:"professional-tax", name:"Professional Tax registration", cat:"Local and labour", slots:["pan","address_proof"], note:"State-wise PT registration."},
+ {id:"fssai", name:"FSSAI (food license)", cat:"Local and labour", slots:["address_proof","photo","product_list"], note:"Food product list and the premises photo."},
+ {id:"trademark", name:"Trademark", cat:"IP and quality", slots:["logo_file","pan","address_proof","udyam_cert"], note:"Udyam or MSME certificate only if you claim the startup concession."},
+ {id:"copyright", name:"Copyright", cat:"IP and quality", slots:["pan","address_proof","work_file"], note:"The work itself: artwork, code, book or music file."},
+ {id:"iso", name:"ISO certificate", cat:"IP and quality", slots:["pan","address_proof","company_docs"], note:"Business process details for the audit."}
+];
