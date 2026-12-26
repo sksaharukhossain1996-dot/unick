@@ -415,10 +415,20 @@ function showView(v){
   setMsg('Viewing: '+v);
 }
 async function doLogout(){
-  if(!confirm('Log out karna hai?'))return;
-  try{await AUM.signOut(auth);}catch(e){}
-  try{localStorage.clear();sessionStorage.clear();}catch(e){}
-  location.href='/uds-employee.html';
+  setMsg('Signing out...');
+  try{ if(!auth||!AUM) await initFirebase(); }catch(e){}
+  try{ if(auth&&AUM) await AUM.signOut(auth); }catch(e){}
+  try{
+    if(auth&&auth.currentUser){
+      await new Promise(r=>setTimeout(r,700));
+      if(auth.currentUser){
+        try{ indexedDB.deleteDatabase('firebaseLocalStorageDb'); }catch(e){}
+        try{ Object.keys(localStorage).filter(k=>/^firebase:/i.test(k)).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+      }
+    }
+  }catch(e){}
+  try{ sessionStorage.clear(); }catch(e){}
+  location.replace('/uds-employee.html?signedout='+Date.now());
 }
 window.doLogout=doLogout;
 window.showView=showView;
@@ -913,6 +923,7 @@ else{
   };
   $('#aOut').onclick=()=>AUM.signOut(auth);
 }
+if(/[?&]signedout=/.test(location.search)){try{setMsg('Signed out - dobara sign in karo.');}catch(e){}}
 document.addEventListener('keydown',e=>{
   if(e.key==='F2'){e.preventDefault();if($('#v-entry').classList.contains('on'))saveLead(false);}
   if(e.key==='F3'){e.preventDefault();if($('#v-entry').classList.contains('on'))saveLead(true);}
