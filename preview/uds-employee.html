@@ -553,12 +553,17 @@ function clearForm(){
 window.clearForm=clearForm;
 
 async function nextLeadNo(){
-  const ref=FB.doc(db,'unickMeta','counters');
-  const no=await FB.runTransaction(db,async t=>{
-    const s=await t.get(ref);const v=((s.exists()?s.data().lead:0)||1000)+1;
-    t.set(ref,{lead:v},{merge:true});return v;
-  });
-  return 'UL-'+no;
+  try{
+    const ref=FB.doc(db,'unickMeta','counters');
+    const no=await FB.runTransaction(db,async t=>{
+      const s=await t.get(ref);const v=((s.exists()?s.data().lead:0)||1000)+1;
+      t.set(ref,{lead:v},{merge:true});return v;
+    });
+    return 'UL-'+no;
+  }catch(e){
+    // staff cannot write the shared counter; use a time-based number instead
+    return 'UL-'+Date.now().toString(36).toUpperCase().slice(-6);
+  }
 }
 async function saveLead(again){
   const name=$('#eName').value.trim(), phone=$('#ePhone').value.replace(/\D/g,'').slice(-10);
