@@ -401,7 +401,7 @@ async function initFirebase(){
     try{
       const qs=await FS.getDocs(FS.query(FS.collection(db,'unickStaff'),FS.where('authUid','==',u.uid),FS.limit(1)));
       let rec=qs.empty?null:{id:qs.docs[0].id,...qs.docs[0].data()};
-      if(!rec){const q2=await FS.getDocs(FS.query(FS.collection(db,'unickStaff'),FS.where('email','==',u.email),FS.limit(1)));rec=q2.empty?null:{id:q2.docs[0].id,...q2.docs[0].data()};}
+      if(!rec){try{const q2=await FS.getDocs(FS.query(FS.collection(db,'unickStaff'),FS.where('email','==',u.email),FS.limit(1)));rec=q2.empty?null:{id:q2.docs[0].id,...q2.docs[0].data()};}catch(e2){rec=null;}}
       if(!rec){
         $('#gate').classList.add('on');$('#aOut').style.display='block';
         $('#aErr').textContent='This account is not an approved UNICK staff account. Contact the owner.';
