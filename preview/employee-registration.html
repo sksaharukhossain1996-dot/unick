@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Employee Registration - UNICK DIGITAL SOLUTIONS (preview)</title>
+<style>
+:root{--navy:#0f2240;--navy2:#162f52;--gold:#c9a227;--gold2:#e2bd78;--ink:#233043;--muted:#5b6676;--line:#e3e7ee;--cream:#fbf7ee;--bg:#eef1f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);line-height:1.5}
+a{color:var(--navy)}
+.pvbar{background:#111827;color:#fff;font-size:12px;padding:7px 14px;text-align:center;letter-spacing:.02em}
+.pvbar b{color:var(--gold2)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.hin{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.hin img{height:34px;display:block}
+.hin .sp{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.pill{background:#eef3fb;color:var(--navy);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700}
+.goldline{height:3px;background:linear-gradient(90deg,#b8893b,#e2bd78 45%,#b8893b)}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.card{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(15,34,64,.08);overflow:hidden}
+.card .hd{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.card .hd h2{margin:0;font-size:15px;color:var(--navy)}
+.card .hd .n{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.card .bd{padding:16px 18px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.f{flex:1 1 220px;margin-bottom:12px}
+.f label{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px}
+.f input,.f select,.f textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:inherit;color:var(--ink);background:#fff}
+.f textarea{min-height:64px;resize:vertical}
+.f .hint{font-size:11px;color:#8b95a5;margin-top:4px}
+.up{border:1.5px dashed #c8d2e2;border-radius:11px;padding:12px;text-align:center;background:#fafcff;cursor:pointer}
+.up .ic{font-size:17px}
+.up b{display:block;font-size:12.5px;color:var(--navy);margin-top:3px}
+.up span{font-size:11px;color:#8b95a5}
+.edu{display:flex;gap:8px;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap}
+.edu .f{flex:1 1 150px;margin:0}
+.addbtn{background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+.delbtn{background:#fff;border:1px solid #f1c0c0;color:#b42318;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.terms{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted)}
+.terms input{margin-top:3px;width:16px;height:16px}
+.side{position:sticky;top:16px}
+.fee{background:var(--navy);color:#fff;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(15,34,64,.18)}
+.fee .k{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+.fee .amt{font-size:34px;font-weight:800;margin:4px 0 2px}
+.fee .sub{font-size:12px;color:#b9c7da}
+.fee ul{list-style:none;padding:0;margin:12px 0 14px;font-size:12.5px;color:#dbe4f0}
+.fee li{padding:4px 0 4px 18px;position:relative}
+.fee li:before{content:"\2713";position:absolute;left:0;color:var(--gold2)}
+.fee .pay{width:100%;background:var(--gold);color:#241a00;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:800;cursor:pointer}
+.fee .note{font-size:11px;color:#9fb0c6;margin-top:9px;line-height:1.6}
+.sidecard{background:#fff;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:12px;color:var(--muted);box-shadow:0 4px 18px rgba(15,34,64,.06)}
+.sidecard b{color:var(--navy)}
+.steps{background:#fff;border-radius:14px;padding:16px 18px;margin-top:18px;box-shadow:0 4px 18px rgba(15,34,64,.06)}
+.steps h3{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.steps ol{margin:0;padding-left:18px;font-size:13px;color:var(--ink)}
+.steps li{margin-bottom:6px}
+.after{margin-top:18px;display:grid;gap:12px}
+.aftercard{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 4px 18px rgba(15,34,64,.06)}
+.aftercard h4{margin:0 0 6px;font-size:13.5px;color:var(--navy)}
+.aftercard p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.mini{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--ink)}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.pinbox{display:flex;gap:8px;margin:6px 0}
+.pinbox i{width:42px;height:48px;border:1.5px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:var(--navy);font-style:normal;background:#fff}
+footer{background:#0b1a2b;color:#c3cddb;margin-top:26px;padding:18px 16px;font-size:11.5px;line-height:1.8}
+footer .in{max-width:1120px;margin:0 auto;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:#fff;font-size:12px;letter-spacing:.04em}
+footer span{color:var(--gold2)}
+@media (max-width:900px){
+ .wrap{grid-template-columns:1fr;padding:14px 12px 30px}
+ .side{position:static;order:-1}
+ .hin img{height:28px}
+ .hin .sp{display:none}
+}
+</style></head><body>
+
+<div class="pvbar">PREVIEW - Boss approval ke liye. Payment abhi live nahi hai, koi paisa nahi katega. <b>Rs 2,999</b> wala step sirf design hai.</div>
+
+<header>
+  <div class="hin">
+    <img src="../lockup-navy.png" alt="UNICK DIGITAL SOLUTIONS">
+    <div class="sp"><span class="pill">Employee Registration</span><span>unick.udecs.store</span></div>
+  </div>
+</header>
+<div class="goldline"></div>
+
+<div class="wrap">
+  <main>
+    <div class="card">
+      <div class="hd"><div class="n">1</div><h2>Personal details</h2></div>
+      <div class="bd">
+        <div class="row">
+          <div class="f"><label>Full name</label><input placeholder="As per Aadhaar"></div>
+          <div class="f"><label>Phone (WhatsApp)</label><input placeholder="+91 " inputmode="tel"></div>
+        </div>
+        <div class="row">
+          <div class="f"><label>Email</label><input placeholder="you@gmail.com" inputmode="email"><div class="hint">App login aur salary mail isi email par jayega.</div></div>
+          <div class="f"><label>City / area</label><input placeholder="Area, city"></div>
+        </div>
+        <div class="row">
+          <div class="f"><label>Full address</label><textarea placeholder="House, street, area, city, state, PIN"></textarea></div>
+        </div>
+        <div class="row">
+          <div class="f"><label>Photo</label><div class="up"><div class="ic">&#128247;</div><b>Upload photo</b><span>JPG / PNG, max 5 MB</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="hd"><div class="n">2</div><h2>Education</h2></div>
+      <div class="bd">
+        <div class="edu">
+          <div class="f"><label>Qualification</label><input placeholder="B.Com / BA / 12th"></div>
+          <div class="f"><label>Institute</label><input placeholder="School / college name"></div>
+          <div class="f"><label>Year</label><input placeholder="2024"></div>
+          <button class="delbtn" type="button">Remove</button>
+        </div>
+        <button class="addbtn" type="button">+ Add another qualification</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="hd"><div class="n">3</div><h2>Identity documents</h2></div>
+      <div class="bd">
+        <div class="row">
+          <div class="f"><label>Aadhaar number</label><input placeholder="XXXX XXXX XXXX" inputmode="numeric"><div class="up" style="margin-top:8px"><div class="ic">&#128196;</div><b>Aadhaar upload</b><span>Front + back, PDF / JPG</span></div></div>
+          <div class="f"><label>PAN number</label><input placeholder="ABCDE1234F"><div class="up" style="margin-top:8px"><div class="ic">&#128196;</div><b>PAN upload</b><span>PDF / JPG</span></div></div>
+        </div>
+        <div class="row">
+          <div class="f"><label>Voter ID number</label><input placeholder="EPIC number"><div class="up" style="margin-top:8px"><div class="ic">&#128196;</div><b>Voter ID upload</b><span>PDF / JPG</span></div></div>
+          <div class="f"><label>CV / resume</label><input placeholder="Optional note"><div class="up" style="margin-top:8px"><div class="ic">&#128188;</div><b>CV upload</b><span>PDF / DOC, max 5 MB</span></div></div>
+        </div>
+        <div class="mini">Ye documents sirf owner (UNICK) padh sakte hain. Public link se kabhi nahi khulte, aur file ka URL guess nahi ho sakta.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="hd"><div class="n">4</div><h2>Bank details (salary ke liye)</h2></div>
+      <div class="bd">
+        <div class="row">
+          <div class="f"><label>Account holder name</label><input placeholder="Name on account"></div>
+          <div class="f"><label>Bank name</label><input placeholder="Axis Bank / SBI"></div>
+        </div>
+        <div class="row">
+          <div class="f"><label>Account number</label><input placeholder="Account number" inputmode="numeric"></div>
+          <div class="f"><label>IFSC</label><input placeholder="UTIB0000000"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="hd"><div class="n">5</div><h2>Terms</h2></div>
+      <div class="bd">
+        <label class="terms"><input type="checkbox"><span>Main confirm karta hoon ki di gayi details sach hain. Main samajhta hoon ki <b>Rs 2,999</b> one-time registration aur Employee Auditor access fee hai - ye <b>non-refundable</b> hai aur naukri ki guarantee nahi deta.</span></label>
+      </div>
+    </div>
+
+    <div class="steps">
+      <h3>Payment ke baad kya hoga</h3>
+      <ol>
+        <li>Email par mail: UDS Employee app link + Windows .exe download link</li>
+        <li>Usi mail me password set karne ka link (employee apna password banata hai)</li>
+        <li>App / software me login, phir 4-digit PIN set (PIN permanent - device par save)</li>
+        <li>Owner dashboard me record: naam, contact, documents, payment status, PIN set ya nahi</li>
+      </ol>
+    </div>
+
+    <div class="after">
+      <div class="aftercard">
+        <h4>Mail jo employee ko jayega (English)</h4>
+        <div class="mini">
+          <b>Subject:</b> Employee registration confirmed - UDS Employee access<br><br>
+          Namaste,<br><br>
+          Your employee registration is confirmed. Employee ID: <b>UNS-XXXX</b><br><br>
+          UDS Employee app: <b>unick.udecs.store/uds-employee.html</b><br>
+          Windows software (.exe): <b>download link</b><br><br>
+          The Rs 2,999 is the one-time registration and Employee Auditor access fee. This fee is not refundable and does not guarantee employment.<br><br>
+          <a href="#" class="btn">Set your password</a>
+        </div>
+      </div>
+      <div class="aftercard">
+        <h4>Password set (Firebase link)</h4>
+        <p>Employee apna password khud banata hai - hum password kabhi store nahi karte.</p>
+        <div class="mini">unick.udecs.store par link khulta hai: "Choose a password (min 8)" + "Repeat password" -> Save.</div>
+      </div>
+      <div class="aftercard">
+        <h4>4-digit PIN (ek baar set, permanent)</h4>
+        <p>Login ke baad app PIN maangta hai. PIN device par save hota hai, expire nahi hota (UDECS Pay jaisa).</p>
+        <div class="pinbox"><i>&bull;</i><i>&bull;</i><i>&bull;</i><i>&bull;</i></div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="side">
+    <div class="fee">
+      <div class="k">One-time fee</div>
+      <div class="amt">&#8377; 2,999</div>
+      <div class="sub">Registration + Employee Auditor access</div>
+      <ul>
+        <li>UDS Employee app access</li>
+        <li>Windows software (.exe)</li>
+        <li>Employee Auditor role</li>
+        <li>Salary slips + attendance</li>
+      </ul>
+      <button class="pay" type="button">Pay Rs 2,999 &amp; submit</button>
+      <div class="note">Preview: payment live nahi hai. Live hone par UDECS Pay (Cashfree/PayU) se hoga aur server-side verify hoga - client ke "paid" par bharosa nahi.</div>
+    </div>
+    <div class="sidecard">
+      <b>Security</b><br>
+      Aadhaar / PAN / Voter ID / CV sirf owner padh sakta hai (Firestore rules owner-only). Form par Turnstile + rate limit lagega (keys aane par).
+    </div>
+    <div class="sidecard">
+      <b>Bina payment ke registration complete nahi hoti.</b> Payment verify hone ke baad hi record dashboard me "Paid" dikhta hai aur mail jata hai.
+    </div>
+  </aside>
+</div>
+
+<footer><div class="in">
+  <div><b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b><br>Garpurusottampur, Pratappur, Bahirgram, Purba Medinipur, West Bengal 721152<br><span>Call +91 8065588424</span> &middot; <span>WhatsApp +91 9845485437</span> &middot; unickdigitalsolutions@gmail.com</div>
+  <div style="text-align:right">GSTIN 19AODPH1519N1ZS<br><b>unick.udecs.store</b><br>Employee registration (preview)</div>
+</div></footer>
+</body></html>
