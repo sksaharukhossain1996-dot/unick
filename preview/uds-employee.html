@@ -399,9 +399,9 @@ async function initFirebase(){
     S.me=u;
     if(!u){$('#gate').classList.add('on');$('#aOut').style.display='none';$('#who').textContent='Not signed in';setMsg('Sign in needed');return;}
     try{
-      const qs=await FS.getDocs(FS.query(FS.collection(db,'unickStaff'),FS.where('authUid','==',u.uid),FS.limit(1)));
+      const qs=await FS.getDocs(FS.query(FS.collection(db,'unickStaff'),FS.where('authUid','==',u.uid),FS.where('status','==','Approved'),FS.limit(1)));
       let rec=qs.empty?null:{id:qs.docs[0].id,...qs.docs[0].data()};
-      if(!rec){try{const q2=await FS.getDocs(FS.query(FS.collection(db,'unickStaff'),FS.where('email','==',u.email),FS.limit(1)));rec=q2.empty?null:{id:q2.docs[0].id,...q2.docs[0].data()};}catch(e2){rec=null;}}
+      if(!rec){try{const q2=await FS.getDocs(FS.query(FS.collection(db,'unickStaff'),FS.where('email','==',u.email),FS.where('status','==','Approved'),FS.limit(1)));rec=q2.empty?null:{id:q2.docs[0].id,...q2.docs[0].data()};}catch(e2){rec=null;}}
       if(!rec){
         $('#gate').classList.add('on');$('#aOut').style.display='block';
         $('#aErr').textContent='This account is not an approved UNICK staff account. Contact the owner.';
@@ -415,7 +415,13 @@ async function initFirebase(){
       $('#sideFoot').innerHTML=esc(rec.unsId||'')+'<br>'+esc(rec.name||'')+'<br>15% commission';
       await Promise.all([reloadLeads(),reloadAtt(),reloadCom()]);
       setMsg('Loaded');
-    }catch(e){setMsg(e.message);toast(e.message);}
+    }catch(e){
+      const pend=/permission/i.test(e.message||'');
+      $('#gate').classList.add('on');$('#aOut').style.display='block';
+      $('#aErr').textContent=pend?'Your staff registration is waiting for owner approval.':e.message;
+      $('#who').textContent=u.email+(pend?' - pending approval':' - error');
+      setMsg(pend?'Pending owner approval':'Error');
+    }
   });
 }
 
