@@ -666,8 +666,8 @@ const attId=()=>S.me.uid+'_'+today();
 async function reloadAtt(){
   if(PREVIEW){renderAtt();return;}
   try{
-    const qs=await FB.getDocs(FB.query(FB.collection(db,'unickAttendance'),FB.where('uid','==',S.me.uid),FB.where('date','>=',month()+'-01'),FB.orderBy('date','desc'),FB.limit(31)));
-    S.att=qs.docs.map(d=>d.data());renderAtt();
+    const qs=await FB.getDocs(FB.query(FB.collection(db,'unickAttendance'),FB.where('uid','==',S.me.uid),FB.limit(62)));
+    S.att=qs.docs.map(d=>d.data()).filter(a=>String(a.date||'')>=month()+'-01').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));renderAtt();
   }catch(e){$('#attBody').innerHTML='<tr><td colspan="5" class="empty">'+esc(e.message)+'</td></tr>';}
 }
 window.reloadAtt=reloadAtt;
@@ -700,7 +700,7 @@ window.checkIn=checkIn;window.checkOut=checkOut;
 async function reloadCom(){
   if(PREVIEW){renderCom();return;}
   try{
-    const qs=await FB.getDocs(FB.query(FB.collection(db,'unickCommissions'),FB.where('staffId','==',S.staff.unsId||''),FB.limit(24)));
+    const qs=await FB.getDocs(FB.query(FB.collection(db,'unickCommissions'),FB.where('staffUid','==',S.me.uid),FB.limit(24)));
     S.com=qs.docs.map(d=>d.data()).sort((a,b)=>String(b.month||'').localeCompare(String(a.month||'')));
     renderCom();
   }catch(e){$('#comBody').innerHTML='<tr><td colspan="5" class="empty">'+esc(e.message)+'</td></tr>';}
