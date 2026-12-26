@@ -68,7 +68,7 @@ table.kv td:last-child{text-align:right;font-weight:700;color:var(--navy)}
 </div>
 <script>
 const q=new URLSearchParams(location.search);
-const m=n=>'\u20b9'+Number(n||0).toLocaleString('en-IN');
+const m=n=>'\u20b9'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const total=Number(q.get('total')||899), now=Number(q.get('now')||0), bal=Number(q.get('bal')||0);
 const plan=q.get('plan')||'full', mode=q.get('mode')||'bank';
 const name=q.get('name')||'Rahul Sharma', svc=q.get('service')||'GST registration';
