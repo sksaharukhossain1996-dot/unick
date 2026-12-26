@@ -104,9 +104,34 @@ table.tot tr.grand td{border-top:.35mm solid var(--navy);padding-top:2.2mm;font-
 .foot .l{font-size:2.35mm;line-height:1.75}
 .foot .l b{color:#fff;font-size:2.6mm;letter-spacing:.05em}
 .foot .l span{color:var(--gold2)}
+.sheet{padding-bottom:5mm}
+.foot .r{font-size:2.2mm;line-height:1.7}
+.foot{padding:3mm 13mm 3.4mm}
+.foot .l{line-height:1.6}
+.signrow{margin-top:3.5mm}
+.body{padding:7mm 13mm 0;min-height:0}
+.terms{margin-top:4mm}
+h3.sec{margin:5.5mm 0 1.8mm}
+.terms{font-size:2.4mm;line-height:1.55}
+.sign .line{margin:4mm 0 1.2mm}
+.pay{margin-top:5mm}
 .foot .r{text-align:right;font-size:2.3mm;line-height:1.8;color:#9fb0c6}
 .foot .r b{color:var(--gold2)}
 
+.wm-mark{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:112mm;opacity:.045;z-index:0;pointer-events:none}
+.sheet>.strip,.sheet>.goldline,.sheet>.body,.sheet>.foot,.sheet>.sample{position:relative;z-index:1}
+.sigwrap{position:relative;height:22mm;margin-top:1mm}
+.sigwrap img.stamp{position:absolute;right:0;bottom:-2mm;width:27mm;transform:rotate(-7deg)}
+.foot .l span{color:var(--gold2)}
+.foot{padding:3mm 13mm 3.4mm}
+.foot .l{line-height:1.6}
+.signrow{margin-top:3.5mm}
+.body{padding:7mm 13mm 0;min-height:0}
+.terms{margin-top:4mm}
+h3.sec{margin:5.5mm 0 1.8mm}
+.terms{font-size:2.4mm;line-height:1.55}
+.sign .line{margin:4mm 0 1.2mm}
+.pay{margin-top:5mm}
 @media print{
   html,body{background:#fff;width:210mm;height:297mm;overflow:hidden}
   .wrap{padding:0;max-width:none}
@@ -170,6 +195,7 @@ table.tot tr.grand td{border-top:.35mm solid var(--navy);padding-top:2.2mm;font-
       <div class="hint" style="margin:0 0 8px">Preview phone par chhota dikhega - Print / Save PDF se poora A4 page milta hai.</div>
       <div class="sheetwrap">
         <div class="sheet" id="sheet">
+          <img class="wm-mark" src="mark-512.png" alt="">
           <div class="strip">
             <div class="lock">
               <svg viewBox="0 0 512 512" aria-label="UNICK Digital Solutions" role="img">
@@ -276,6 +302,7 @@ table.tot tr.grand td{border-top:.35mm solid var(--navy);padding-top:2.2mm;font-
                 Service fees are professional charges; government and third-party fees are billed separately at actuals.</div>
               <div class="sign">
                 <div class="for">For <b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b></div>
+                <div class="sigwrap"><img class="stamp" src="stamp-round.png" alt=""></div>
                 <div class="line"></div>
                 <div class="who">Authorised Signatory</div>
                 <div class="role">UNICK DIGITAL SOLUTIONS</div>
@@ -286,7 +313,8 @@ table.tot tr.grand td{border-top:.35mm solid var(--navy);padding-top:2.2mm;font-
           <div class="foot">
             <div class="l"><b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b><br>
               Garpurusottampur, Pratappur, Bahirgram, Purba Medinipur, West Bengal 721152, India<br>
-              <span>GSTIN 19AODPH1519N1ZS</span> · PAN AODPH1519N · unickdigitalsolutions@gmail.com · +91 98454 85437</div>
+              <span>Call +91 8065588424</span> · <span>WhatsApp +91 9845485437</span> · Gmail unickdigitalsolutions@gmail.com<br>
+              <span>GSTIN 19AODPH1519N1ZS</span> · PAN AODPH1519N</div>
             <div class="r"><b>unick.udecs.store</b><br>Tax invoice · <span id="v_no2">UNICK/26-27/001</span></div>
           </div>
         </div>
