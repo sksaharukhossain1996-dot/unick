@@ -15,6 +15,7 @@
     ["Free GST tools", "/gst-tools.html"],
     ["HSN code finder", "https://hsn.udecs.store"],
     ["Customer login", "/panel.html"],
+    ["My documents", "/my-documents.html"],
     ["Management portal", "/dashboard.html"],
     ["Contact", "/#contact"]
   ];
