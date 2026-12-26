@@ -139,6 +139,7 @@ body{padding:28px 0}
 .ph-hint{font-size:11.5px;color:#5b6676;margin-top:6px;line-height:1.6}
 .ic{width:1.15em;height:1.15em;vertical-align:-0.18em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -153,6 +154,7 @@ body{padding:28px 0}
     <div class="field"><label>GMAIL / EMAIL ADDRESS</label>
       <input id="emInput" type="email" autocomplete="email" placeholder="you@gmail.com" inputmode="email">
     </div>
+    <div class="cf-turnstile" data-sitekey="sksaharukhossain1996@gmail.com" data-theme="light" style="margin:2px 0 10px"></div>
     <button class="btn" id="sendEmailOtpBtn">Get 6-digit code by email &rarr;</button>
     <div class="login-note" id="otpNote">Most customers use this. The code comes from UNICK DIGITAL SOLUTIONS and works for any email, Gmail included.</div>
 
@@ -673,7 +675,7 @@ $('sendEmailOtpBtn').onclick=async function(){
  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){lerr('loginErr','Enter a valid email address, for example you@gmail.com.');return}
  var btn=this;btn.disabled=true;btn.textContent='Sending code...';
  try{
-  var r=await fetch(OTP_API+'/otp/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em})});
+  var r=await fetch(OTP_API+'/otp/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,token:(function(){var e=document.querySelector('[name=\"cf-turnstile-response\"]');return e?e.value:''})()})});
   var j=await r.json().catch(function(){return{}});
   if(!r.ok){lerr('loginErr',j.error||'We could not email the code just now. Try again in a moment.');btn.disabled=false;btn.textContent='Get 6-digit code by email →';return}
   otpEmail=em;$('otpEmailShow').textContent=em;lerr('otpErr','');showStep('loginStep2');
