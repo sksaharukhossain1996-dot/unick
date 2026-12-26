@@ -9,12 +9,12 @@ body{margin:0;background:#eef1f6;font-family:system-ui,-apple-system,'Segoe UI',
 .tools button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .sheet{width:210mm;min-height:297mm;background:#fff;margin:14px auto;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 24px rgba(15,34,64,.12)}
 .wm{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:112mm;opacity:.045;pointer-events:none}
-.strip{background:var(--navy);color:#fff;padding:8mm 13mm 8mm;display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;position:relative;z-index:1}
+.strip{background:#fff;color:var(--navy);padding:9mm 13mm 6mm;display:flex;justify-content:space-between;align-items:flex-start;gap:10mm;position:relative;z-index:1}
 .strip img{width:58mm;display:block}
 .strip .r{text-align:right}
 .strip .r .t{font-family:Georgia,serif;font-size:7.4mm;letter-spacing:.06em}
-.strip .r .s{font-size:2.6mm;line-height:1.7;color:#c3cddb;margin-top:1.5mm}
-.goldline{height:1.2mm;background:linear-gradient(90deg,#b8893b,#e2bd78 45%,#b8893b);position:relative;z-index:1}
+.strip .r .s{font-size:2.6mm;line-height:1.7;color:var(--muted);margin-top:1.5mm}
+.goldline{height:.5mm;background:linear-gradient(90deg,#b8893b,#e2bd78 45%,#b8893b);position:relative;z-index:1}
 .body{flex:1;padding:8mm 13mm 0;position:relative;z-index:1}
 h1{font-size:5.4mm;margin:0 0 1mm;color:var(--navy);letter-spacing:.02em}
 .sub{font-size:2.6mm;color:var(--muted);margin-bottom:6mm}
@@ -59,7 +59,7 @@ table.t tr.tot td{font-weight:800;color:var(--navy);background:var(--cream);bord
 <div class="sheet" id="sheet">
   <img class="wm" src="assets/mark-512.png" alt="">
   <div class="strip">
-    <img src="../lockup-light.png" alt="UNICK DIGITAL SOLUTIONS">
+    <img src="../lockup-navy.png" alt="UNICK DIGITAL SOLUTIONS">
     <div class="r">
       <div class="t">SALARY SLIP</div>
       <div class="s">SAMPLE - not a real payment<br>Pay period: December 2026</div>
