@@ -72,8 +72,15 @@ input[type=text],input[type=tel]{width:100%;padding:10px 12px;border:1px solid v
  .scrim.on{display:block}
  .burger{display:block}
  .content{padding:12px}
- .topbar{padding:9px 12px}
- .topbar h1{font-size:13.5px}
+ .topbar{padding:9px 12px;gap:8px}
+ .topbar h1{font-size:13.5px;white-space:nowrap}
+ .topbar .sub{display:none}
+ .topbar .who{gap:7px}
+ #whoMail{display:none}
+ .avatar{width:26px;height:26px;font-size:11px}
+ #logout{padding:6px 9px;font-size:11px}
+ .who>div{min-width:0}
+ #whoName{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  table.stack thead{display:none}
  table.stack td{display:block;border:0;padding:4px 0}
  table.stack tr{display:block;border-bottom:1px solid #f2efe7;padding:10px 0}
@@ -183,7 +190,7 @@ const state={docs:[],profile:{}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2000)}
-function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB'}
+function fmt(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':(n>=1024?Math.round(n/1024)+' KB':n+' bytes')}
 function have(slot){return state.docs.filter(d=>d.slot===slot)[0]||null}
 async function tok(){const u=auth.currentUser;return u?await u.getIdToken():''}
 function page(id,title,sub){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+id));document.querySelectorAll('.navi').forEach(b=>b.classList.toggle('on',b.dataset.page===id));$('#pgTitle').textContent=title;$('#pgSub').textContent=sub;document.body.classList.remove('nav');$('#side').classList.remove('on');$('#scrim').classList.remove('on')}
