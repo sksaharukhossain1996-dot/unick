@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UDS Employee - UNICK DIGITAL SOLUTIONS</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a246a">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/uds-employee.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="UDS Employee">
+<style>
+:root{--navy:#0f2240;--navy2:#16305a;--navy3:#1d3c6e;--gold:#c9a227;--gold2:#e2bd78;--ink:#16233a;--line:#c9d2e0;--bg:#dfe4ec;--panel:#f4f7fb;--cream:#fbf6ea;--cream2:#fffdf7;--cline:#e3d9c2}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.35 "Segoe UI",system-ui,Tahoma,Arial,sans-serif;padding:10px}
+.win{max-width:1440px;margin:0 auto;background:#fff;border:1px solid #93a5bf;border-radius:7px;box-shadow:0 12px 34px rgba(15,34,64,.22);overflow:hidden;display:flex;flex-direction:column;min-height:calc(100vh - 20px)}
+.tbar{display:flex;align-items:center;gap:9px;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;padding:6px 10px;font-weight:600}
+.tbar .dot{width:18px;height:18px;border-radius:4px;display:block;flex:0 0 18px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.tbar .t{flex:1;font-size:13px}
+.tbar .wbtn{display:flex;gap:6px}
+.tbar .wbtn i{width:22px;height:18px;border:1px solid rgba(255,255,255,.5);border-radius:3px;display:grid;place-items:center;font-style:normal;font-size:10px;cursor:default}
+.menu{display:flex;align-items:center;gap:14px;background:#e8edf5;border-bottom:1px solid var(--line);padding:4px 10px;font-size:12px;color:#2f4059}
+.menu span.m{font-weight:600;cursor:default}
+.menu span.m:hover{color:var(--navy)}
+.menu .tabs{margin-left:auto;display:flex;gap:2px}
+.menu .tabs button{border:1px solid var(--line);background:#f3f6fb;padding:3px 14px;font:inherit;font-weight:600;color:#3a4a63;border-radius:4px;cursor:pointer}
+.menu .tabs button.on{background:#fff;color:var(--navy);box-shadow:0 -2px 0 var(--gold) inset}
+.body{display:flex;flex:1;min-height:0}
+.side{width:186px;flex:0 0 186px;background:linear-gradient(180deg,#16305a,#0f2240);color:#dbe5f5;padding:8px 0;display:flex;flex-direction:column}
+.side .brand{display:flex;align-items:center;gap:8px;padding:6px 12px 12px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:6px}
+.side .brand img{width:28px;height:28px;border-radius:6px;display:block}
+.side .brand div{font-size:11px;line-height:1.2}
+.side .brand b{display:block;color:#fff;font-size:12px;letter-spacing:.4px}
+.side .grp{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#8fa6c8;padding:8px 12px 4px}
+.side button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:#dbe5f5;font:inherit;padding:7px 12px;cursor:pointer;border-left:3px solid transparent}
+.side button:hover{background:rgba(255,255,255,.07)}
+.side button.on{background:rgba(255,255,255,.12);border-left-color:var(--gold);color:#fff;font-weight:700}
+.side .foot{margin-top:auto;padding:10px 12px;font-size:10px;color:#93a8c7;border-top:1px solid rgba(255,255,255,.12);line-height:1.45}
+.main{flex:1;min-width:0;overflow:auto;background:#fff}
+.view{display:none}
+.view.on{display:block}
+.vbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--panel);border-bottom:1px solid var(--line);padding:7px 10px}
+.vbar h3{margin:0;font-size:13px;color:var(--navy);letter-spacing:.3px;flex:1;min-width:130px}
+.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:700;padding:5px 12px;border-radius:4px;cursor:pointer;font-size:12px}
+.btn:hover{background:var(--navy3)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1f04;border-color:var(--gold)}
+.btn.lite{background:#fff;color:var(--navy);border-color:#a9b8cd}
+.btn.green{background:#1f6b45;border-color:#1f6b45}
+.btn.red{background:#fff;color:#b0343c;border-color:#d9a3a7}
+.btn[disabled]{opacity:.5;cursor:default}
+.f{display:flex;flex-direction:column;gap:3px}
+.f label{font-size:10px;font-weight:700;color:#4a5a75;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{font:inherit;color:var(--ink);border:1px solid #b7c3d4;border-radius:4px;padding:5px 7px;background:#fff;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(201,162,39,.45);border-color:var(--gold)}
+input[readonly]{background:#eef2f7;color:#33445f;font-weight:600}
+.entrygrid{display:grid;grid-template-columns:1fr 320px;gap:10px;padding:10px;background:#fff}
+.colL{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--cream2);border:1px solid var(--cline);border-radius:6px;padding:9px 10px 11px}
+.card h4{margin:0 0 8px;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#8a6a14;border-bottom:1px solid var(--cline);padding-bottom:5px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+.fgrid .wide{grid-column:1/-1}
+.colR{min-width:0}
+.sumcard{background:linear-gradient(180deg,#fffdf7,#fbf6ea);border-color:#e0d3b3}
+.sumcard .kv{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;border-bottom:1px dotted #e0d6c0}
+.sumcard .kv b{color:var(--navy)}
+.sumcard .amt{font-size:18px;font-weight:800;color:var(--navy)}
+.docchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{background:#fff;border:1px solid #d8cba9;border-radius:11px;padding:1px 8px;font-size:10.5px;color:#6b5312}
+.chip.got{background:#e6f4ec;border-color:#a9d4bb;color:#1f6b45}
+.actions{display:flex;flex-wrap:wrap;gap:7px;padding:9px 10px;background:var(--panel);border-top:1px solid var(--line)}
+.actions .btn{flex:1 1 130px;min-width:112px;text-align:center;padding:7px 8px}
+.gridwrap{overflow-x:auto;padding:0 10px 10px}
+table{width:100%;border-collapse:collapse;min-width:980px;background:#fff}
+th{background:linear-gradient(180deg,#f2f5fa,#e3e9f2);color:#31415c;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;padding:6px;border:1px solid #dde4ee;text-align:left;white-space:nowrap}
+td{border:1px solid #e6ebf3;padding:5px 6px;font-size:12.5px;background:#fff;vertical-align:middle}
+tbody tr:nth-child(even) td{background:#fdfbf6}
+tbody tr.sel td{background:var(--navy);color:#fff}
+tbody tr:hover td{background:#f4f8ff}
+td.r{text-align:right}
+td:has(.btn){white-space:nowrap}
+tfoot td{background:#f2f5fa;font-weight:700;border-top:1px solid var(--line)}
+tfoot td.r{text-align:right}
+.empty{color:#7c8798;font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:9px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.stat{border:1px solid var(--cline);border-radius:5px;background:var(--cream);padding:7px 9px}
+.stat b{display:block;font-size:19px;color:var(--navy);line-height:1.1}
+.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:#5b6b85}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10.5px;font-weight:700;border:1px solid}
+.badge.b0{background:#e8f0ff;color:#2a4f8a;border-color:#b6c8e8}
+.badge.b1{background:#fdf3e0;color:#8a5a10;border-color:#e8cd9a}
+.badge.b2{background:#ffe9d6;color:#8a4200;border-color:#e8b98a}
+.badge.b3{background:#e6f4ec;color:#1f6b45;border-color:#a9d4bb}
+.badge.b4{background:#ece9ff;color:#3a2f8a;border-color:#c0b6e8}
+.badge.b5{background:#e6f4ec;color:#1f6b45;border-color:#a9d4bb}
+.badge.b6{background:#f9e5e5;color:#8a1f1f;border-color:#e0b3b3}
+.warn{border:1px solid #d9b84a;background:#fff8e1;color:#6b4a00;padding:6px 9px;font-size:12px;border-radius:5px;margin:0 10px 10px;display:none}
+.warn.on{display:block}
+.sect{padding:9px 10px;border-top:1px solid var(--line)}
+.hint{color:#5b6b85;font-size:11.5px;line-height:1.5}
+.status{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--navy);color:#e8eefb;padding:6px 12px;font-size:11.5px}
+.status b{color:var(--gold2)}
+.status #msg{margin-right:auto}
+.gate{position:fixed;inset:0;background:rgba(15,34,64,.55);display:none;align-items:center;justify-content:center;padding:12px;z-index:50}
+.gate.on{display:flex}
+.gate .box{background:#fff;border:1px solid #93a5bf;border-radius:8px;box-shadow:0 16px 40px rgba(15,34,64,.3);max-width:380px;width:100%;overflow:hidden}
+.gate .box h2{margin:0;padding:8px 12px;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;font-size:12.5px;display:flex;justify-content:space-between}
+.gate .box .in{padding:12px}
+.gate .box p{font-size:12px;line-height:1.5;margin:0 0 10px;color:#33445f}
+.gate .f{margin-bottom:8px}
+.gate .err{color:#b0343c;font-size:11.5px;min-height:15px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;background:#0f2240;color:#fff;border-radius:6px;padding:7px 14px;font-size:12px;display:none;z-index:60;box-shadow:0 8px 22px rgba(15,34,64,.35);max-width:92vw}
+.toast.on{display:block}
+.printonly{display:none}
+@media print{body{background:#fff;padding:0}.side,.menu,.tbar,.vbar,.status,.actions,.stats{display:none}.win{border:0;box-shadow:none}.gridwrap{overflow:visible;padding:0}table{min-width:0}.printonly{display:block;font-weight:700;margin:0 0 6px}}
+@media (max-width:900px){
+ body{padding:5px}
+ .win{min-height:calc(100vh - 10px)}
+ .tbar .wbtn{display:none}
+ .menu{overflow-x:auto;gap:10px;white-space:nowrap}
+ .menu .tabs{margin-left:0}
+ .body{flex-direction:column}
+ .side{width:auto;flex:none;display:grid;grid-template-columns:1fr 1fr;padding:0;border-bottom:2px solid var(--gold)}
+ .side .brand,.side .grp,.side .foot{display:none}
+ .side button{border-left:0;border-bottom:3px solid transparent;white-space:nowrap;padding:9px 12px;font-size:12px}
+ .side button.on{border-left:0;border-bottom-color:var(--gold)}
+ .entrygrid{grid-template-columns:1fr;padding:8px}
+ .fgrid{grid-template-columns:1fr}
+ .fgrid .wide{grid-column:1/-1}
+ .stats{grid-template-columns:1fr 1fr}
+ .actions .btn{flex:1 1 45%;font-size:12px}
+ .gridwrap{padding:0 8px 8px}
+ .vbar h3{flex:1 1 100%;font-size:12.5px}
+ .status{font-size:10.5px;gap:8px}
+}
+
+/* ---------- payment step ---------- */
+.paywrap{display:grid;grid-template-columns:1fr;gap:8px;padding:8px}
+@media(min-width:760px){.paywrap{grid-template-columns:1fr 1fr}}
+.paymodes{display:grid;grid-template-columns:1fr;gap:7px}
+@media(min-width:560px){.paymodes{grid-template-columns:1fr 1fr 1fr}}
+.pm{display:block;border:1.5px solid var(--cline);background:#fff;border-radius:6px;padding:8px 9px;cursor:pointer;font-size:11px;line-height:1.5;color:#33415c}
+.pm.on{border-color:#0f2240;background:#f4f7fc;box-shadow:0 0 0 1px #0f2240 inset}
+.pm input{margin:0 6px 0 0;vertical-align:-2px}
+.pm b{display:block;font-size:12px;color:#0f2240;margin-bottom:2px}
+.pm span{color:#5b6a85}
+.amtbig{font-size:20px;font-weight:800;color:#0f2240}
+#v-pay .kv{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:4px 0;border-bottom:1px dashed #e6e2d6}
+#v-pay .kv span{color:#5b6a85;font-size:12px}
+#v-pay .kv b{color:#0f2240;font-size:13px}
+#v-pay .kv b.amtbig{font-size:20px}
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="tbar"><img class="dot" src="/mark-square.png" alt=""><span class="t" id="tbarTitle">UDS Employee - UNICK DIGITAL SOLUTIONS</span>
+    <span class="wbtn"><i>_</i><i>&#9744;</i><i>&#10005;</i></span></div>
+
+  <div class="menu">
+    <span class="m">File</span><span class="m">Edit</span><span class="m">View</span><span class="m">Reports</span><span class="m">Tools</span><span class="m">Help</span>
+    <span class="tabs">
+      <button class="btn lite" id="logoutBtn" onclick="doLogout()" style="margin-left:8px">Log out</button>
+      <button id="tbEntry" onclick="showView('entry')">Entry</button>
+      <button class="on" id="tbLeads" onclick="showView('leads')">Search</button>
+      <button id="tbAtt" onclick="showView('att')">Attendance</button>
+      <button id="tbCom" onclick="showView('com')">Commission</button>
+    </span>
+  </div>
+
+  <div class="body">
+    <aside class="side">
+      <div class="brand"><img src="/mark-square.png" alt="UNICK"><div><b>UDS Employee</b>UNICK Digital Solutions</div></div>
+      <div class="grp">Leads</div>
+      <button class="on" data-v="leads" onclick="showView('leads')">Search leads</button>
+      <button data-v="entry" onclick="showView('entry')">New lead entry</button>
+      <div class="grp">Me</div>
+      <button data-v="att" onclick="showView('att')">Attendance</button>
+      <button data-v="com" onclick="showView('com')">Commission 15%</button>
+      <button data-v="help" onclick="showView('help')">Help</button>
+      <button onclick="doLogout()" style="color:#ffd9a0">Log out</button>
+      <div class="foot" id="sideFoot">Staff sign-in required<br>15% commission, no fixed salary</div>
+    </aside>
+
+    <main class="main">
+      <!-- LEADS -->
+      <div class="view on" id="v-leads">
+        <div class="vbar"><h3 id="leadsHead">My leads</h3>
+          <input id="q" placeholder="Search name / mobile / lead no" style="max-width:180px">
+          <select id="fStatus" style="max-width:130px"><option value="">All status</option></select>
+          <select id="fService" style="max-width:170px"><option value="">All services</option></select>
+          <input id="fFrom" type="date" style="width:128px" title="From date">
+          <input id="fTo" type="date" style="width:128px" title="To date">
+          <button class="btn" onclick="reloadLeads()">Refresh</button>
+          <button class="btn" onclick="exportCsv()">Export CSV</button>
+          <button class="btn" onclick="printSheet('pdf')">Export PDF</button>
+          <button class="btn" onclick="printSheet('print')">Print</button>
+          <button class="btn" onclick="importCsv()">Import CSV</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="sTotal">0</b><span>My leads</span></div>
+          <div class="stat"><b id="sOpen">0</b><span>Open (not delivered / cancelled)</span></div>
+          <div class="stat"><b id="sDue">0</b><span>Follow-up today or overdue</span></div>
+          <div class="stat"><b id="sAmt">&#8377;0</b><span>Amount on my leads</span></div>
+        </div>
+        <div class="gridwrap">
+          <table id="leadTable">
+            <thead><tr><th style="width:34px">No.</th><th style="width:74px">Date</th><th>Lead</th><th style="width:110px">Mobile</th><th>Service</th><th>Area</th><th style="width:112px">Status</th><th style="width:70px">Docs</th><th style="width:88px">Follow-up</th><th class="r" style="width:80px">Amount</th><th style="width:150px">Action</th></tr></thead>
+            <tbody id="leadBody"></tbody>
+            <tfoot><tr><td colspan="9">Total shown</td><td class="r" id="tAmt">&#8377;0</td><td id="tCount">0</td></tr></tfoot>
+          </table>
+        </div>
+        <div class="sect"><div class="hint" id="leadsHint">Only the leads you entered are shown here. Same records the owner's dashboard shows.</div></div>
+      </div>
+
+      <!-- ENTRY -->
+      <div class="view" id="v-entry">
+        <div class="vbar"><h3>New lead entry</h3><span class="hint" id="entryNo">Lead no: auto</span><span class="hint">Documents service ke hisaab se apne aap aate hain</span></div>
+        <div class="entrygrid">
+          <div class="colL">
+            <div class="card">
+              <h4>Customer details</h4>
+              <div class="fgrid">
+                <div class="f"><label>Lead name *</label><input id="eName" maxlength="60" placeholder="Customer name"></div>
+                <div class="f"><label>Business / company</label><input id="eCompany" maxlength="80" placeholder="Firm name"></div>
+                <div class="f"><label>Mobile *</label><input id="ePhone" inputmode="tel" maxlength="15" placeholder="10 digit mobile"></div>
+                <div class="f"><label>Gmail id *</label><input id="eEmail" type="email" maxlength="80" placeholder="name@gmail.com"></div>
+                <div class="f"><label>City / area</label><input id="eCity" maxlength="60" placeholder="City or area"></div>
+                <div class="f"><label>State</label><input id="eState" maxlength="40" placeholder="State"></div>
+                <div class="f"><label>PIN code</label><input id="ePin" maxlength="6" inputmode="numeric" placeholder="700001"></div>
+                <div class="f"><label>GSTIN (optional)</label><input id="eGst" maxlength="15" style="text-transform:uppercase" placeholder="19AODPH1519N1ZS"></div>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Lead and service details</h4>
+              <div class="fgrid">
+                <div class="f"><label>Service *</label><select id="eService" onchange="showDocsNeeded()"></select></div>
+                <div class="f"><label>Amount (&#8377;)</label><input id="eAmount" inputmode="decimal" placeholder="0"></div>
+                <div class="f"><label>Source</label><select id="eSource"></select></div>
+                <div class="f"><label>Status</label><select id="eStatus"></select></div>
+                <div class="f"><label>Follow-up date</label><input id="eFollow" type="date"></div>
+                <div class="f"><label>Assigned to</label><input id="eAssigned" readonly></div>
+                <div class="f wide"><label>Note</label><textarea id="eNote" rows="3" maxlength="500" placeholder="What was discussed, what is pending"></textarea></div>
+              </div>
+            </div>
+          </div>
+          <aside class="colR">
+            <div class="card sumcard">
+              <h4>Summary</h4>
+              <div class="kv"><span>Lead no</span><b id="sumNo">auto</b></div>
+              <div class="kv"><span>Service</span><b id="sumSvc">-</b></div>
+              <div class="kv"><span>Documents needed</span><b id="sumDocs">0</b></div>
+              <div class="kv"><span>Status</span><b id="sumStatus">New</b></div>
+              <div class="kv"><span>Amount</span><b class="amt" id="sumAmt">&#8377;0</b></div>
+              <div style="margin-top:8px">
+                <div style="font-size:10px;font-weight:700;color:#4a5a75;text-transform:uppercase;letter-spacing:.4px">Documents for this service</div>
+                <div class="docchips" id="docList"><span class="hint">Service select karo.</span></div>
+              </div>
+              <div class="hint" id="docHead" style="margin-top:8px">Service-wise config se documents aate hain (services.js).</div>
+            </div>
+          </aside>
+        </div>
+        <div class="warn" id="dupWarn" style="margin:6px"></div>
+        <div class="actions">
+          <button class="btn green" id="btnSave" onclick="saveLead(false)">Save - F2</button>
+          <button class="btn" onclick="saveLead(true)">Save &amp; new - F3</button>
+          <button class="btn red" onclick="clearForm()">Cancel - Esc</button>
+          <button class="btn lite" onclick="printSheet('print')">Print</button>
+          <button class="btn gold" onclick="showView('leads')">Search leads</button>
+        </div>
+      </div>
+
+
+      <!-- PAYMENT STEP -->
+      <div class="view" id="v-pay">
+        <div class="vbar"><h3>Payment step</h3><span class="hint" id="payLeadLine">Lead: -</span></div>
+        <div class="paywrap">
+          <div class="card">
+            <h4>1. Plan</h4>
+            <div class="f"><label>Payment plan</label>
+              <select id="pPlan" onchange="payCalc()">
+                <option value="full">Full payment - 10% discount</option>
+                <option value="down30">30% down payment - 70% later</option>
+              </select>
+            </div>
+            <div class="f" id="pNextWrap" style="display:none"><label>Next payment</label>
+              <select id="pNext" onchange="payCalc()">
+                <option value="30">After 30 days</option>
+                <option value="60">After 60 days</option>
+                <option value="90">After 90 days</option>
+                <option value="custom">Custom date</option>
+              </select>
+            </div>
+            <div class="f" id="pCustomWrap" style="display:none"><label>Custom next payment date</label><input id="pCustom" type="date" onchange="payCalc()"></div>
+            <div class="f"><label>Reference / UTR (optional)</label><input id="pRef" placeholder="UTR, UPI ref ya receipt no" onchange="payCalc()"></div>
+          </div>
+          <div class="card">
+            <h4>2. Amount</h4>
+            <div class="kv"><span>Lead amount</span><b id="pTotal">&#8377;0</b></div>
+            <div class="kv" id="pDiscRow"><span>Discount 10%</span><b id="pDisc">-&#8377;0</b></div>
+            <div class="kv"><span>Payable now</span><b class="amtbig" id="pNow">&#8377;0</b></div>
+            <div class="kv" id="pBalRow" style="display:none"><span>Balance later</span><b id="pBal">&#8377;0</b></div>
+            <div class="kv" id="pDueRow" style="display:none"><span>Next payment date</span><b id="pDue">-</b></div>
+          </div>
+        </div>
+        <div class="card" style="margin:0 8px 8px">
+          <h4>3. Payment mode</h4>
+          <div class="paymodes">
+            <label class="pm on" id="pmBank"><input type="radio" name="pmode" value="bank" checked onchange="payMode()"><b>Bank transfer</b><span>UNICK DIGITAL SOLUTIONS<br>A/c 94262550UNICK<br>IFSC UTIB0CCH274 (Axis)</span></label>
+            <label class="pm" id="pmQr"><input type="radio" name="pmode" value="qr" onchange="payMode()"><b>QR payment</b><span>Scan &amp; pay<br>manual verification</span></label>
+            <label class="pm" id="pmUpi"><input type="radio" name="pmode" value="udecs" onchange="payMode()"><b>UDECS Pay</b><span>PayU / Cashfree link<br>auto verified</span></label>
+          </div>
+          <div class="hint" id="pmNote" style="margin-top:7px">Bank transfer aur UDECS Pay auto verify hote hain. QR payment manual - paisa aane ke baad owner approve karega, tab hi "Payment received" mail jayegi.</div>
+        </div>
+        <div class="warn" id="payWarn" style="margin:0 8px 8px"></div>
+        <div class="actions">
+          <button class="btn green" onclick="savePayment()">Save payment</button>
+          <button class="btn gold" onclick="openMailPreview()">Payment Received mail sample</button>
+          <button class="btn" onclick="showView('entry')">Back to entry</button>
+          <button class="btn lite" onclick="showView('leads')">Search leads</button>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE -->
+      <div class="view" id="v-att">
+        <div class="vbar"><h3>My attendance</h3>
+          <button class="btn pri" id="btnIn" onclick="checkIn()">Check in</button>
+          <button class="btn" id="btnOut" onclick="checkOut()">Check out</button>
+          <button class="btn" onclick="reloadAtt()">Refresh</button>
+        </div>
+        <div class="sect"><div class="hint" id="todayLine">Not checked in today.</div></div>
+        <div class="gridwrap"><table style="min-width:520px">
+          <thead><tr><th style="width:100px">Date</th><th style="width:90px">In</th><th style="width:90px">Out</th><th style="width:70px">Hours</th><th>Note</th></tr></thead>
+          <tbody id="attBody"></tbody></table></div>
+      </div>
+
+      <!-- COMMISSION -->
+      <div class="view" id="v-com">
+        <div class="vbar"><h3>My commission (15%)</h3><button class="btn" onclick="reloadCom()">Refresh</button></div>
+        <div class="sect"><div class="hint">15% of the payments received from your leads. Commission statements are prepared by the owner at month end; the figures below are the statements issued to you.</div></div>
+        <div class="gridwrap"><table style="min-width:560px">
+          <thead><tr><th style="width:100px">Month</th><th class="r" style="width:110px">Collections</th><th class="r" style="width:110px">Commission 15%</th><th style="width:120px">Status</th><th>Note</th></tr></thead>
+          <tbody id="comBody"></tbody>
+          <tfoot><tr><td>Total</td><td class="r" id="comColl">&#8377;0</td><td class="r" id="comTot">&#8377;0</td><td colspan="2"></td></tr></tfoot>
+        </table></div>
+      </div>
+
+      <!-- HELP -->
+      <div class="view" id="v-help">
+        <div class="vbar"><h3>Help</h3></div>
+        <div class="sect"><h4>How this app works</h4><div class="hint">
+          Enter every lead the same day you get it, with the mobile number and the service. You only see the leads you entered; the owner sees all of them in the dashboard.<br>
+          Follow-up date set karo to lead list me due dikhega. Payment aane par status "Payment done" karo - commission usi payment par 15% banta hai.<br>
+          Same mobile number dobara daalne par warning aati hai - pehle purana lead kholo aur update karo.
+        </div></div>
+        <div class="sect"><h4>Contact</h4><div class="hint">Owner: WhatsApp +91 98454 85437 &middot; unickdigitalsolutions@gmail.com<br>Working hours: Monday to Saturday, 10:00 to 19:00 IST</div></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="status"><span id="msg">Loading</span><span id="who">Not signed in</span></div>
+</div>
+
+<div class="gate" id="gate"><div class="box">
+  <h2><span>UDS Employee - staff sign in</span><span>&#10005;</span></h2>
+  <p><b>Approved UNICK staff only.</b> Use the email and password given to you after your staff registration was approved. Customer accounts cannot open this app.</p>
+  <div class="f"><label>Staff email</label><input id="aEmail" type="email" autocomplete="username" placeholder="yourname@gmail.com"></div>
+  <div class="f"><label>Password</label><input id="aPass" type="password" autocomplete="current-password"></div>
+  <div class="err" id="aErr"></div>
+  <div style="display:flex;gap:6px"><button class="btn pri" id="aLogin" style="flex:1">Sign in</button><button class="btn" id="aOut" style="display:none">Sign out</button></div>
+</div></div>
+
+<input type="file" id="importPick" hidden accept=".csv,text/csv">
+<div class="toast" id="toast"></div>
+
+<script src="/services.js"></script>
+<script type="module">
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'\u20b9'+Number(n||0).toLocaleString('en-IN');
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+const dmy=s=>{if(!s)return '-';const p=String(s).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s;};
+const month=()=>today().slice(0,7);
+const PREVIEW=new URLSearchParams(location.search).has('preview');
+
+const STATUS=['New','Discussed','Payment pending','Payment done','Order processed','Delivered','Cancelled'];
+const SOURCES=['Walk-in','WhatsApp','Call','Referral','Social','Other'];
+const SERVICES=(window.UNICK_SERVICES||[]).map(s=>s.name);
+const SVC=window.UNICK_SERVICES||[];
+/* document slot labels - same ids services.js uses, so customer panel, dashboard and this app read one config */
+const SLOTL={pan:'PAN card',aadhaar:'Aadhaar',gst_cert:'GST certificate',udyam_cert:'Udyam / MSME certificate',iec:'IEC certificate',
+ address_proof:'Address proof',photo:'Photograph',bank_proof:'Bank proof',noc:'NOC / rent agreement',rent_agreement:'Rent agreement',
+ id_proof:'ID proof',company_docs:'Company documents',logo_file:'Logo file',product_list:'Product list',work_file:'Work / artwork file'};
+const slotLabel=id=>SLOTL[id]||id;
+const svcSlots=name=>{const x=SVC.find(s=>s.name===name);return x?(x.slots||[]):[];};
+const API_APP={apiKey:'AIzaSyANRNCASxjGE-IZSLdCws_6W4VpjemO1aI',authDomain:'udecs-store.firebaseapp.com',projectId:'udecs-store',appId:'1:859203239571:web:e541cc2e68f880efa41766'};
+
+let S={me:null,staff:null,leads:[],att:[],com:[],filtered:[],editId:''};
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);}
+function setMsg(m){$('#msg').textContent=m;}
+
+function showView(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  const el=document.getElementById('v-'+v);if(el)el.classList.add('on');
+  document.querySelectorAll('.side button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  const map={leads:'tbLeads',entry:'tbEntry',att:'tbAtt',com:'tbCom',help:'tbLeads'};
+  ['tbLeads','tbEntry','tbAtt','tbCom'].forEach(id=>$('#'+id).classList.remove('on'));
+  if(map[v])$('#'+map[v]).classList.add('on');
+  setMsg('Viewing: '+v);
+}
+async function doLogout(){
+  if(!confirm('Log out karna hai?'))return;
+  try{await AUM.signOut(auth);}catch(e){}
+  try{localStorage.clear();sessionStorage.clear();}catch(e){}
+  location.href='/uds-employee.html';
+}
+window.doLogout=doLogout;
+window.showView=showView;
+
+/* ---------- selects ---------- */
+function fillSelects(){
+  $('#eService').innerHTML='<option value="">Select service...</option>'+SERVICES.map(s=>'<option>'+esc(s)+'</option>').join('');
+  $('#eSource').innerHTML=SOURCES.map(s=>'<option>'+s+'</option>').join('');
+  $('#eStatus').innerHTML=STATUS.map(s=>'<option>'+s+'</option>').join('');
+  $('#fStatus').innerHTML='<option value="">All status</option>'+STATUS.map(s=>'<option>'+s+'</option>').join('');
+  $('#fService').innerHTML='<option value="">All services</option>'+SERVICES.map(s=>'<option>'+esc(s)+'</option>').join('');
+}
+fillSelects();
+
+/* ---------- preview sample data ---------- */
+function seed(){
+  const d=n=>{const x=new Date(Date.now()-n*864e5);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());};
+  S.staff={unsId:'UNS-0007',name:'Imran Shaikh',phone:'+91 98300 77123'};
+  S.me={uid:'preview',email:'staff.preview@unick.udecs.store'};
+  S.leads=[
+   {id:'p1',leadNo:'UL-1041',createdAt:d(0),name:'Rahul Sharma',phone:'9830011111',company:'Sharma Traders',requestedService:'GST registration',area:'Howrah',state:'West Bengal',source:'Walk-in',status:'New',followUp:d(-1),quotedAmount:899,note:'Documents aane wale hain'},
+   {id:'p2',leadNo:'UL-1042',createdAt:d(1),name:'Priya Verma',phone:'9830022222',company:'Verma Boutique',requestedService:'Trademark',area:'Salt Lake',state:'West Bengal',source:'WhatsApp',status:'Discussed',followUp:d(-2),quotedAmount:1755,note:'Logo + wordmark dono chahiye'},
+   {id:'p3',leadNo:'UL-1043',createdAt:d(2),name:'Amit Patel',phone:'9830033333',company:'Patel Exports',requestedService:'Export Import Code (IEC)',area:'Kolkata',state:'West Bengal',source:'Call',status:'Payment pending',followUp:d(0),quotedAmount:1349,note:'Advance 30% baaki'},
+   {id:'p4',leadNo:'UL-1044',createdAt:d(3),name:'Sneha Reddy',phone:'9830044444',company:'Reddy Foods',requestedService:'FSSAI (food license)',area:'Bhubaneswar',state:'Odisha',source:'Referral',status:'Payment done',followUp:d(-4),quotedAmount:2100,note:'Payment UPI se aaya'},
+   {id:'p5',leadNo:'UL-1045',createdAt:d(5),name:'Mohit Jain',phone:'9830055555',company:'Jain Steel',requestedService:'Company registration',area:'Durgapur',state:'West Bengal',source:'Social',status:'Order processed',followUp:d(-6),quotedAmount:3000,note:'Private limited, 2 directors'},
+   {id:'p6',leadNo:'UL-1046',createdAt:d(8),name:'Kavita Das',phone:'9830066666',company:'Das Handicrafts',requestedService:'Business Website (design + hosting)',area:'Siliguri',state:'West Bengal',source:'Walk-in',status:'Delivered',followUp:'',quotedAmount:8500,note:'Site live, hosting 1 year'},
+   {id:'p7',leadNo:'UL-1047',createdAt:d(11),name:'Suresh Kumar',phone:'9830077777',company:'Kumar Transport',requestedService:'Udyam / MSME',area:'Asansol',state:'West Bengal',source:'Other',status:'Cancelled',followUp:'',quotedAmount:0,note:'Customer ne mana kar diya'},
+   {id:'p8',leadNo:'UL-1048',createdAt:d(14),name:'Farhan Ali',phone:'9830088888',company:'Ali Mobile Shop',requestedService:'GST filing + Software Panel',area:'Park Circus',state:'West Bengal',source:'WhatsApp',status:'New',followUp:d(-3),quotedAmount:1200,note:''}
+  ].map(l=>{
+    const slots=svcSlots(l.requestedService);
+    const docs={};
+    if(['Payment done','Order processed','Delivered'].includes(l.status)){slots.slice(0,Math.max(1,slots.length-1)).forEach((sl,i)=>{docs[sl]={filename:sl+'.pdf',at:new Date(Date.now()-(14-i)*864e5).toISOString()};});}
+    return {...l,email:(l.name.split(' ')[0].toLowerCase()+'@gmail.com'),city:l.area,pin:'7000'+(10+Number(l.leadNo.slice(-2))%80),gst:'',
+      requiredDocs:slots,docs,staffId:'UNS-0007',staffName:'Imran Shaikh',assignedTo:'UNS-0007',assignedName:'Imran Shaikh',source_page:'uds_employee'};
+  });
+  S.att=[{date:d(0),checkIn:new Date().toISOString(),checkOut:'',hours:0}];
+  S.com=[{month:'2026-11',collections:24500,commission:3675,status:'Paid',note:'November statement'},{month:'2026-12',collections:12400,commission:1860,status:'Draft',note:'December, month not closed'}];
+  $('#tbarTitle').textContent='UDS Employee - PREVIEW (sample rows, nothing saved)';
+  $('#who').textContent='PREVIEW - not signed in';
+  $('#eAssigned').value=S.staff.name+' (you)';
+  $('#sideFoot').innerHTML='PREVIEW MODE<br>Sample rows only - nothing is saved';
+  $('#leadsHint').textContent='PREVIEW: sample rows. Live app me sirf aapke entered leads dikhenge, aur save hote hi wahi lead owner ke dashboard Leads tab me (do-tarfa sync) - dashboard me status badle to yahan bhi turant badlega.';
+  renderAll();setMsg('Preview loaded');
+}
+
+/* ---------- firebase ---------- */
+let FB=null,auth=null,db=null,AUM=null;
+async function initFirebase(){
+  const A=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js');
+  const AU=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js');
+  const FS=await import('https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js');
+  const app=A.getApps().length?A.getApp():A.initializeApp(API_APP,'uds-employee');
+  AUM=AU;auth=AU.getAuth(app);db=FS.getFirestore(app);FB=FS;
+  AU.onAuthStateChanged(auth,async u=>{
+    S.me=u;
+    if(!u){$('#gate').classList.add('on');$('#aOut').style.display='none';$('#who').textContent='Not signed in';setMsg('Sign in needed');return;}
+    try{
+      const qs=await FS.getDocs(FS.query(FS.collection(db,'unickStaff'),FS.where('authUid','==',u.uid),FS.where('status','==','Approved'),FS.limit(1)));
+      let rec=qs.empty?null:{id:qs.docs[0].id,...qs.docs[0].data()};
+      if(!rec){try{const q2=await FS.getDocs(FS.query(FS.collection(db,'unickStaff'),FS.where('email','==',u.email),FS.where('status','==','Approved'),FS.limit(1)));rec=q2.empty?null:{id:q2.docs[0].id,...q2.docs[0].data()};}catch(e2){rec=null;}}
+      if(!rec){
+        $('#gate').classList.add('on');$('#aOut').style.display='block';
+        $('#aErr').textContent='This account is not an approved UNICK staff account. Contact the owner.';
+        $('#who').textContent=u.email+' - not staff';setMsg('Access denied');
+        return;
+      }
+      S.staff=rec;
+      $('#gate').classList.remove('on');
+      $('#who').textContent=(rec.unsId||'')+' - '+(rec.name||u.email);
+      $('#eAssigned').value=(rec.name||u.email)+' (you)';
+      $('#sideFoot').innerHTML=esc(rec.unsId||'')+'<br>'+esc(rec.name||'')+'<br>15% commission';
+      await Promise.all([reloadLeads(),reloadAtt(),reloadCom()]);
+      setMsg('Loaded');
+    }catch(e){
+      const pend=/permission/i.test(e.message||'');
+      $('#gate').classList.add('on');$('#aOut').style.display='block';
+      $('#aErr').textContent=pend?'Your staff registration is waiting for owner approval.':e.message;
+      $('#who').textContent=u.email+(pend?' - pending approval':' - error');
+      setMsg(pend?'Pending owner approval':'Error');
+    }
+  });
+}
+
+/* ---------- leads ---------- */
+async function reloadLeads(){
+  if(PREVIEW){S.leads=S.leads.slice();renderLeads();return;}
+  try{
+    if(!S.leadSub){
+      /* live listener: owner ke dashboard me status/note badle to yahan turant dikhega, aur yahan save kiya lead dashboard me */
+      S.leadSub=FB.onSnapshot(FB.query(FB.collection(db,'serviceLeads'),FB.where('staffUid','==',S.me.uid),FB.limit(400)),snap=>{
+        S.leads=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+        renderLeads();setMsg('Leads synced: '+S.leads.length);
+      },err=>{setMsg('Sync error: '+err.message);});
+    }else{setMsg('Leads synced: '+S.leads.length);}
+  }catch(e){setMsg('Could not load leads: '+e.message);toast(e.message);}
+}
+window.reloadLeads=reloadLeads;
+
+function leadDate(l){return String(l.createdAt||'').slice(0,10);}
+function docCount(l){const need=(l.requiredDocs||svcSlots(l.requestedService)).length;const got=Object.keys(l.docs||{}).length;return {need,got};}
+function syncSummary(){
+  $('#sumStatus').textContent=$('#eStatus').value||'New';
+  $('#sumAmt').textContent=inr($('#eAmount').value||0);
+}
+function showDocsNeeded(){
+  const name=$('#eService').value;const slots=svcSlots(name);
+  $('#sumSvc').textContent=name||'-';
+  $('#sumDocs').textContent=slots.length;
+  $('#docHead').textContent=slots.length?('Is service ke liye '+slots.length+(slots.length===1?' document chahiye':' documents chahiye')+'.'):'Service-wise config se documents aate hain (services.js).';
+  $('#docList').innerHTML=slots.length?slots.map((id,i)=>'<span class="chip">'+(i+1)+'. '+esc(slotLabel(id))+'</span>').join(''):'<span class="hint">Service select karo.</span>';
+  syncSummary();
+}
+['#eAmount','#eStatus'].forEach(sel=>{$(sel).addEventListener('input',syncSummary);$(sel).addEventListener('change',syncSummary);});
+window.showDocsNeeded=showDocsNeeded;
+function openDocs(id){
+  const l=S.leads.find(x=>x.id===id);if(!l)return;
+  const slots=l.requiredDocs||svcSlots(l.requestedService);const docs=l.docs||{};
+  const lines=slots.map(s=>'\u2022 '+slotLabel(s)+': '+(docs[s]?('received - '+(docs[s].filename||'file')+' ('+dmy(String(docs[s].at||'').slice(0,10))+')'):'pending')).join('\n');
+  toast((l.leadNo||'')+' - documents '+Object.keys(docs).length+' of '+slots.length);
+  alert((l.leadNo||'')+' - '+l.name+'\n'+l.requestedService+'\n\nDocuments '+Object.keys(docs).length+' of '+slots.length+'\n\n'+(lines||'No documents needed for this service.'));
+}
+window.openDocs=openDocs;
+function applyFilter(){
+  const q=($('#q').value||'').trim().toLowerCase();
+  const st=$('#fStatus').value, sv=$('#fService').value, f=$('#fFrom').value, t=$('#fTo').value;
+  S.filtered=S.leads.filter(l=>{
+    if(st&&l.status!==st)return false;
+    if(sv&&l.requestedService!==sv)return false;
+    const d=leadDate(l);
+    if(f&&d<f)return false;
+    if(t&&d>t)return false;
+    if(q){const hay=[l.name,l.phone,l.leadNo,l.company,l.area].join(' ').toLowerCase();if(!hay.includes(q))return false;}
+    return true;
+  });
+}
+function renderLeads(){
+  applyFilter();
+  const rows=S.filtered;
+  $('#leadBody').innerHTML=rows.length?rows.map((l,i)=>{
+    const bi=STATUS.indexOf(l.status);
+    return '<tr data-id="'+l.id+'"><td>'+(i+1)+'</td><td>'+dmy(leadDate(l))+'</td><td><b>'+esc(l.name||'')+'</b>'+(l.company?'<br><span style="font-size:9.5px;color:#555">'+esc(l.company)+'</span>':'')+'</td>'+
+    '<td>'+esc(l.phone||'')+'</td><td>'+esc(l.requestedService||'')+'</td><td>'+esc(l.area||'')+(l.state?', '+esc(l.state):'')+'</td>'+
+    '<td><span class="badge b'+(bi<0?0:bi)+'">'+esc(l.status||'')+'</span></td>'+
+    '<td>'+(l.requiredDocs&&l.requiredDocs.length?docCount(l).got+' of '+docCount(l).need:'-')+'</td><td>'+dmy(l.followUp)+'</td><td class="r">'+inr(l.quotedAmount)+'</td>'+
+    '<td><button class="btn" data-edit="'+l.id+'">Edit</button> <button class="btn" data-docs="'+l.id+'">Docs</button> <button class="btn" data-del="'+l.id+'">Delete</button></td></tr>';
+  }).join(''):'<tr><td colspan="11" class="empty">No leads match. Enter a new lead from "New lead entry".</td></tr>';
+  $('#leadBody').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editLead(b.dataset.edit));
+  $('#leadBody').querySelectorAll('[data-docs]').forEach(b=>b.onclick=()=>openDocs(b.dataset.docs));
+  $('#leadBody').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>delLead(b.dataset.del));
+  $('#leadBody').querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=e=>{if(e.target.tagName!=='BUTTON'){document.querySelectorAll('#leadBody tr').forEach(x=>x.classList.remove('sel'));tr.classList.add('sel');}});
+  const sum=rows.reduce((s,l)=>s+(+l.quotedAmount||0),0);
+  $('#tAmt').textContent=inr(sum);$('#tCount').textContent=rows.length+' shown';
+  $('#sTotal').textContent=S.leads.length;
+  $('#sOpen').textContent=S.leads.filter(l=>l.status!=='Delivered'&&l.status!=='Cancelled').length;
+  const td=today();
+  $('#sDue').textContent=S.leads.filter(l=>l.followUp&&String(l.followUp).slice(0,10)<=td&&l.status!=='Delivered'&&l.status!=='Cancelled').length;
+  $('#sAmt').textContent=inr(S.leads.reduce((s,l)=>s+(+l.quotedAmount||0),0));
+  $('#leadsHead').textContent='My leads - '+rows.length+' of '+S.leads.length;
+}
+['#q','#fStatus','#fService','#fFrom','#fTo'].forEach(s=>{$(s).addEventListener('input',renderLeads);$(s).addEventListener('change',renderLeads);});
+
+function editLead(id){
+  const l=S.leads.find(x=>x.id===id);if(!l)return;
+  S.editId=id;
+  $('#eName').value=l.name||'';$('#ePhone').value=l.phone||'';$('#eCompany').value=l.company||'';
+  $('#eEmail').value=l.email||'';$('#eCity').value=l.city||l.area||'';$('#eState').value=l.state||'';
+  $('#ePin').value=l.pin||'';$('#eGst').value=l.gst||'';
+  $('#eService').value=l.requestedService||'';$('#eAmount').value=l.quotedAmount||'';
+  $('#eSource').value=l.source||'Walk-in';$('#eStatus').value=l.status||'New';
+  $('#eFollow').value=String(l.followUp||'').slice(0,10);$('#eNote').value=l.note||'';
+  $('#entryNo').textContent='Lead no: '+(l.leadNo||'');$('#sumNo').textContent=l.leadNo||'auto';
+  $('#dupWarn').classList.remove('on');showDocsNeeded();
+  showView('entry');$('#btnSave').textContent='Save changes - F2';
+}
+window.editLead=editLead;
+
+async function delLead(id){
+  const l=S.leads.find(x=>x.id===id);if(!l)return;
+  if(PREVIEW){toast('Preview mode: nothing saved');return;}
+  if(!confirm('Delete lead '+(l.leadNo||'')+' - '+(l.name||'')+'?'))return;
+  try{await FB.deleteDoc(FB.doc(db,'serviceLeads',id));toast('Lead deleted');await reloadLeads();}
+  catch(e){toast('Not deleted: '+e.message);}
+}
+window.delLead=delLead;
+
+/* duplicate mobile check */
+$('#ePhone').addEventListener('blur',async()=>{
+  const v=String($('#ePhone').value||'').replace(/\D/g,'').slice(-10);
+  $('#dupWarn').classList.remove('on');
+  if(v.length<10)return;
+  const hit=S.leads.find(l=>String(l.phone||'').replace(/\D/g,'').slice(-10)===v&&l.id!==S.editId);
+  if(hit){$('#dupWarn').textContent='Warning: is mobile par pehle se lead '+(hit.leadNo||'')+' hai - '+(hit.name||'')+' ('+(hit.status||'')+', '+(hit.staffName||'')+'). Naya lead save karne se pehle purana update karo.';$('#dupWarn').classList.add('on');}
+});
+
+$('#eEmail').addEventListener('blur',()=>{
+  const v=String($('#eEmail').value||'').trim().toLowerCase();
+  if(!v)return;
+  const hit=S.leads.find(l=>String(l.email||'').toLowerCase()===v&&l.id!==S.editId);
+  if(hit&&!$('#dupWarn').classList.contains('on')){$('#dupWarn').textContent='Warning: is Gmail par pehle se lead '+(hit.leadNo||'')+' hai - '+(hit.name||'')+' ('+(hit.status||'')+'). Same lead dobara save nahi hoga - purana lead edit karo.';$('#dupWarn').classList.add('on');}
+});
+function clearForm(){
+  S.editId='';
+  ['#eName','#ePhone','#eCompany','#eEmail','#eCity','#eState','#ePin','#eGst','#eAmount','#eFollow','#eNote'].forEach(s=>$(s).value='');
+  showDocsNeeded();
+  $('#eService').value='';$('#eSource').value='Walk-in';$('#eStatus').value='New';
+  $('#entryNo').textContent='Lead no: auto';$('#sumNo').textContent='auto';$('#btnSave').textContent='Save - F2';
+  $('#dupWarn').classList.remove('on');setMsg('Form cleared');
+}
+window.clearForm=clearForm;
+
+async function nextLeadNo(){
+  try{
+    const ref=FB.doc(db,'unickMeta','counters');
+    const no=await FB.runTransaction(db,async t=>{
+      const s=await t.get(ref);const v=((s.exists()?s.data().lead:0)||1000)+1;
+      t.set(ref,{lead:v},{merge:true});return v;
+    });
+    return 'UL-'+no;
+  }catch(e){
+    // staff cannot write the shared counter; use a time-based number instead
+    return 'UL-'+Date.now().toString(36).toUpperCase().slice(-6);
+  }
+}
+async function saveLead(again){
+  const name=$('#eName').value.trim(), phone=$('#ePhone').value.replace(/\D/g,'').slice(-10);
+  const svc=$('#eService').value;
+  if(!name){toast('Lead name likho');$('#eName').focus();return;}
+  if(phone.length<10){toast('10 digit mobile number likho');$('#ePhone').focus();return;}
+  if(!svc){toast('Service select karo');$('#eService').focus();return;}
+  const email=$('#eEmail').value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)){toast('Sahi Gmail id likho');$('#eEmail').focus();return;}
+  const slots=svcSlots(svc);
+  const dupM=S.leads.find(l=>String(l.phone||'').replace(/\D/g,'').slice(-10)===phone&&l.id!==S.editId);
+  const dupE=S.leads.find(l=>String(l.email||'').toLowerCase()===email&&l.id!==S.editId);
+  if(dupM&&dupE){toast('Same lead already hai: '+(dupM.leadNo||'')+' - '+dupM.name+'. Purana lead edit karo.');showView('leads');return;}
+  const body={
+    name, phone:'+91 '+phone, email, company:$('#eCompany').value.trim(), requestedService:svc,
+    area:$('#eCity').value.trim(), city:$('#eCity').value.trim(), state:$('#eState').value.trim(),
+    pin:$('#ePin').value.trim(), gst:$('#eGst').value.trim().toUpperCase(),
+    source:$('#eSource').value, status:$('#eStatus').value,
+    followUp:$('#eFollow').value||'', note:$('#eNote').value.trim(),
+    quotedAmount:Number(String($('#eAmount').value||'0').replace(/[^\d.]/g,''))||0,
+    requiredDocs:slots,
+    staffId:S.staff?S.staff.unsId:'', staffName:S.staff?S.staff.name:'', staffUid:S.me?S.me.uid:'',
+    assignedTo:S.staff?S.staff.unsId:'', assignedName:S.staff?S.staff.name:''
+  };
+  if(PREVIEW){toast('Preview mode: nothing saved - payment step dikha rahe hain');
+    $('#sumNo').textContent='UL-1049';$('#sumSvc').textContent=svc;$('#sumAmt').textContent='\u20b9'+(body.quotedAmount||0);
+    openPay({leadNo:'UL-1049',name,requestedService:svc,quotedAmount:body.quotedAmount,phone,email});return;}
+  try{
+    if(S.editId){
+      await FB.updateDoc(FB.doc(db,'serviceLeads',S.editId),{...body,updatedAt:new Date().toISOString(),updatedBy:S.staff.unsId||''});
+      toast('Lead updated');setMsg('Updated '+name);
+    }else{
+      const leadNo=await nextLeadNo();
+      await FB.addDoc(FB.collection(db,'serviceLeads'),{...body,leadNo,createdAt:new Date().toISOString(),
+        receivedAmount:0,paymentStatus:'Not paid',source_page:'uds_employee',
+        statusHistory:[{stage:body.status,at:new Date().toISOString(),by:S.staff.unsId||''}]});
+      $('#sumNo').textContent=leadNo;toast('Lead saved: '+leadNo);setMsg('Saved '+leadNo);
+    }
+    await reloadLeads();
+    if(again){clearForm();showView('entry');}else{showView('leads');}
+  }catch(e){toast('Not saved: '+e.message);setMsg('Not saved: '+e.message);}
+}
+window.saveLead=saveLead;
+
+
+/* ---------- payment step ---------- */
+let PAY={lead:null};
+const payMoney=n=>'\u20b9 '+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function openPay(lead){
+  PAY.lead=lead||{leadNo:($('#sumNo').textContent||'UL-1049'),name:($('#eName').value||'Rahul Sharma'),
+    requestedService:($('#eService').value||'GST registration'),
+    quotedAmount:Number(String($('#eAmount').value||'0').replace(/[^\d.]/g,''))||899,
+    phone:($('#ePhone').value||'9830011111'),email:($('#eEmail').value||'rahul@gmail.com')};
+  $('#payLeadLine').textContent='Lead: '+(PAY.lead.leadNo||'-')+' \u00b7 '+(PAY.lead.name||'')+' \u00b7 '+(PAY.lead.requestedService||'');
+  $('#pPlan').value='full';$('#pNext').value='30';$('#pCustom').value='';$('#pRef').value='';
+  const b=document.querySelector('input[name=pmode][value=bank]');if(b)b.checked=true;
+  payCalc();showView('pay');
+}
+function payCalc(){
+  const total=Number(PAY.lead&&PAY.lead.quotedAmount||0);
+  const plan=$('#pPlan').value;
+  const disc=plan==='full'?Math.round(total*10)/100:0;
+  const now=plan==='full'?Math.round((total-disc)*100)/100:Math.round(total*30)/100;
+  const bal=plan==='full'?0:Math.round((total-now)*100)/100;
+  $('#pTotal').textContent=payMoney(total);
+  $('#pDiscRow').style.display=plan==='full'?'':'none';
+  $('#pDisc').textContent='- '+payMoney(disc);
+  $('#pNow').textContent=payMoney(now);
+  $('#pBalRow').style.display=plan==='full'?'none':'';
+  $('#pBal').textContent=payMoney(bal);
+  $('#pDueRow').style.display=plan==='full'?'none':'';
+  $('#pNextWrap').style.display=plan==='full'?'none':'';
+  const cust=$('#pNext').value==='custom';
+  $('#pCustomWrap').style.display=(plan==='down30'&&cust)?'':'none';
+  let due='-';
+  if(plan==='down30'){
+    if(cust&&$('#pCustom').value)due=$('#pCustom').value;
+    else if(!cust){const d=new Date(Date.now()+Number($('#pNext').value)*864e5);due=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  }
+  $('#pDue').textContent=due;
+  payMode();
+  window.PAYSTATE={leadNo:PAY.lead.leadNo,name:PAY.lead.name,service:PAY.lead.requestedService,
+    total,plan,discount:disc,payableNow:now,balance:bal,nextDue:due,
+    mode:(document.querySelector('input[name=pmode]:checked')||{}).value||'bank',ref:$('#pRef').value.trim()};
+}
+function payMode(){
+  ['bank','qr','udecs'].forEach(m=>{
+    const box={bank:'#pmBank',qr:'#pmQr',udecs:'#pmUpi'}[m];
+    const r=document.querySelector('input[name=pmode][value='+m+']');
+    $(box).classList.toggle('on',!!(r&&r.checked));
+  });
+  const m=(document.querySelector('input[name=pmode]:checked')||{}).value||'bank';
+  $('#pmNote').textContent = m==='qr'
+    ? 'QR payment manual verification: paisa aane ke baad owner dashboard se approve karega, tab hi "Payment received" mail jayegi. Koi auto charge nahi.'
+    : (m==='udecs'
+      ? 'UDECS Pay (PayU / Cashfree link) auto verify hota hai - payment confirm hote hi owner ko mail chali jayegi. Link sirf customer ko bhejna hai.'
+      : 'Bank transfer: UTR daal do, match hote hi owner ko mail chali jayegi. Koi auto charge nahi - ye sirf record hai.');
+}
+async function savePayment(){
+  const st=window.PAYSTATE||{};const lead=PAY.lead||{};
+  if(!lead.leadNo){toast('Pehle lead save karo');return;}
+  const body={paymentPlan:st.plan==='full'?'Full payment':'30% down payment',
+    quotedAmount:st.total,discountAmount:st.discount,payableNow:st.payableNow,balanceAmount:st.balance,
+    nextPaymentDate:st.nextDue==='-'?'':st.nextDue,paymentMode:st.mode,paymentRef:st.ref,
+    receivedAmount:st.payableNow,paymentStatus:st.mode==='qr'?'Awaiting verification':'Received'};
+  if(PREVIEW){toast('PREVIEW: payment record ready - nothing saved');$('#payWarn').style.display='block';
+    $('#payWarn').textContent='PREVIEW MODE - kuch save nahi hua. Live app me ye record lead ke saath save hota hai aur '+ (st.mode==='qr'?'owner approve karne ke baad ':'') +'owner ko "Payment Received" mail jati hai.';return;}
+  try{
+    await FB.updateDoc(FB.doc(db,'serviceLeads',lead.id),{...body,updatedAt:new Date().toISOString(),updatedBy:S.staff?S.staff.unsId:''});
+    toast('Payment saved');setMsg('Payment saved: '+lead.leadNo);
+    await reloadLeads();showView('leads');
+  }catch(e){toast('Not saved: '+e.message);}
+}
+function openMailPreview(){
+  const st=window.PAYSTATE||{};
+  const q=new URLSearchParams({plan:st.plan||'full',mode:st.mode||'bank',name:st.name||'',service:st.service||'',
+    total:String(st.total||0),now:String(st.payableNow||0),bal:String(st.balance||0),due:st.nextDue==='-'?'':(st.nextDue||''),ref:st.ref||''});
+  window.open('/mail-payment-received.html?'+q.toString(),'_blank');
+}
+window.openPay=openPay;window.payCalc=payCalc;window.payMode=payMode;window.savePayment=savePayment;window.openMailPreview=openMailPreview;
+
+/* ---------- export / print / import ---------- */
+function exportCsv(){
+  applyFilter();
+  const rows=[['Lead no','Date','Lead','Mobile','Company','Service','Area','State','Status','Follow-up','Amount','Note']]
+    .concat(S.filtered.map(l=>[l.leadNo||'',leadDate(l),l.name||'',l.phone||'',l.company||'',l.requestedService||'',l.area||'',l.state||'',l.status||'',l.followUp||'',l.quotedAmount||0,l.note||'']));
+  const csv=rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='uds-leads-'+(S.staff?S.staff.unsId:'staff')+'-'+today()+'.csv';a.click();
+  setMsg('Exported CSV: '+S.filtered.length+' rows');
+}
+window.exportCsv=exportCsv;
+
+function printSheet(kind){
+  const h=document.createElement('div');h.className='printonly';
+  h.textContent='UDS Employee - Leads register - '+(S.staff?S.staff.name+' ('+S.staff.unsId+')':'')+' - '+dmy(today());
+  document.querySelector('#v-leads').prepend(h);
+  if(kind==='pdf')setMsg('Print dialog: choose "Save as PDF"');
+  setTimeout(()=>{window.print();setTimeout(()=>h.remove(),500);},60);
+}
+window.printSheet=printSheet;
+
+function importCsv(){
+  const f=$('#importPick');f.value='';f.click();
+}
+window.importCsv=importCsv;
+$('#importPick').addEventListener('change',async ev=>{
+  const file=ev.target.files&&ev.target.files[0];if(!file)return;
+  const text=await file.text();
+  const lines=text.split(/\r?\n/).filter(x=>x.trim());
+  if(lines.length<2){toast('CSV me rows nahi mile');return;}
+  const head=lines[0].split(',').map(s=>s.replace(/^"|"$/g,'').trim().toLowerCase());
+  const ix=n=>head.findIndex(h=>h.includes(n));
+  const rows=lines.slice(1).map(line=>{
+    const c=line.match(/("[^"]*"|[^,]*)(,|$)/g)||[];
+    const v=c.map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').trim());
+    const get=n=>{const i=ix(n);return i<0?'':(v[i]||'');};
+    return {name:get('name')||get('lead'),phone:get('mobile')||get('phone'),email:get('gmail')||get('email'),company:get('company')||get('business'),
+      requestedService:get('service'),area:get('area')||get('city'),state:get('state'),source:get('source')||'Other',
+      status:get('status')||'New',followUp:get('follow'),quotedAmount:Number(get('amount')||0)||0,note:get('note')||''};
+  }).filter(r=>r.name&&r.phone);
+  if(!rows.length){toast('Koi valid row nahi mila (name + mobile chahiye)');return;}
+  if(PREVIEW){toast('Preview mode: '+rows.length+' rows ready, nothing saved');return;}
+  if(!confirm(rows.length+' leads import karne hain? Sab aapke naam par save honge.'))return;
+  let ok=0,fail=0;
+  for(const r of rows){
+    try{const leadNo=await nextLeadNo();
+      await FB.addDoc(FB.collection(db,'serviceLeads'),{...r,phone:'+91 '+String(r.phone).replace(/\D/g,'').slice(-10),leadNo,
+        createdAt:new Date().toISOString(),staffId:S.staff.unsId||'',staffName:S.staff.name||'',staffUid:S.me.uid,source_page:'uds_employee_import',
+        receivedAmount:0,paymentStatus:'Not paid',statusHistory:[{stage:r.status,at:new Date().toISOString(),by:S.staff.unsId||''}]});
+      ok++;
+    }catch(e){fail++;}
+  }
+  toast('Imported '+ok+(fail?', failed '+fail:''));
+  await reloadLeads();
+});
+
+/* ---------- attendance ---------- */
+const attId=()=>S.me.uid+'_'+today();
+async function reloadAtt(){
+  if(PREVIEW){renderAtt();return;}
+  try{
+    const qs=await FB.getDocs(FB.query(FB.collection(db,'unickAttendance'),FB.where('uid','==',S.me.uid),FB.limit(62)));
+    S.att=qs.docs.map(d=>d.data()).filter(a=>String(a.date||'')>=month()+'-01').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));renderAtt();
+  }catch(e){$('#attBody').innerHTML='<tr><td colspan="5" class="empty">'+esc(e.message)+'</td></tr>';}
+}
+window.reloadAtt=reloadAtt;
+function renderAtt(){
+  const t=S.att.find(a=>a.date===today());
+  $('#todayLine').textContent=t?('Today: in '+String(t.checkIn||'').slice(11,16)+(t.checkOut?' - out '+String(t.checkOut).slice(11,16):' (working)')):'Not checked in today.';
+  $('#btnIn').disabled=!!t;$('#btnOut').disabled=!(t&&!t.checkOut);
+  $('#attBody').innerHTML=S.att.length?S.att.map(a=>'<tr><td>'+dmy(a.date)+'</td><td>'+String(a.checkIn||'').slice(11,16)+'</td><td>'+(a.checkOut?String(a.checkOut).slice(11,16):'-')+'</td><td>'+(a.hours||0)+'</td><td>'+esc(a.note||'')+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">No records this month.</td></tr>';
+}
+async function checkIn(){
+  if(PREVIEW){toast('Preview mode: nothing saved');return;}
+  const now=new Date().toISOString();
+  try{await FB.setDoc(FB.doc(db,'unickAttendance',attId()),{staffId:S.staff.unsId||'',staffName:S.staff.name||'',uid:S.me.uid,date:today(),checkIn:now,checkOut:'',hours:0,updatedAt:now,source:'uds_employee'});
+    await reloadAtt();toast('Checked in');}catch(e){toast('Not saved: '+e.message);}
+}
+async function checkOut(){
+  if(PREVIEW){toast('Preview mode: nothing saved');return;}
+  try{
+    const d=await FB.getDoc(FB.doc(db,'unickAttendance',attId()));
+    if(!d.exists())return;
+    const now=new Date().toISOString();
+    const hrs=Math.round(((Date.now()-new Date(d.data().checkIn).getTime())/3600000)*100)/100;
+    await FB.updateDoc(FB.doc(db,'unickAttendance',attId()),{checkOut:now,hours:hrs,updatedAt:now});
+    await reloadAtt();toast('Checked out: '+hrs+'h');
+  }catch(e){toast('Not saved: '+e.message);}
+}
+window.checkIn=checkIn;window.checkOut=checkOut;
+
+/* ---------- commission ---------- */
+async function reloadCom(){
+  if(PREVIEW){renderCom();return;}
+  try{
+    const qs=await FB.getDocs(FB.query(FB.collection(db,'unickCommissions'),FB.where('staffUid','==',S.me.uid),FB.limit(24)));
+    S.com=qs.docs.map(d=>d.data()).sort((a,b)=>String(b.month||'').localeCompare(String(a.month||'')));
+    renderCom();
+  }catch(e){$('#comBody').innerHTML='<tr><td colspan="5" class="empty">'+esc(e.message)+'</td></tr>';}
+}
+window.reloadCom=reloadCom;
+function renderCom(){
+  let cc=0,ct=0;
+  $('#comBody').innerHTML=S.com.length?S.com.map(c=>{
+    const coll=+(c.collections||0),com=+(c.commission||0);cc+=coll;ct+=com;
+    return '<tr><td>'+esc(c.month||'')+'</td><td class="r">'+inr(coll)+'</td><td class="r">'+inr(com)+'</td><td>'+esc(c.status||'')+'</td><td>'+esc(c.note||'')+'</td></tr>';
+  }).join(''):'<tr><td colspan="5" class="empty">No commission statement yet. Owner month end par banata hai.</td></tr>';
+  $('#comColl').textContent=inr(cc);$('#comTot').textContent=inr(ct);
+}
+
+/* ---------- render all ---------- */
+function renderAll(){renderLeads();renderAtt();renderCom();}
+
+/* ---------- boot ---------- */
+if(PREVIEW){seed();
+  const _q=new URLSearchParams(location.search);
+  if(_q.get('view')==='pay'){
+    openPay(S.leads[2]);
+    if(_q.get('plan'))$('#pPlan').value=_q.get('plan');
+    if(_q.get('next'))$('#pNext').value=_q.get('next');
+    if(_q.get('custom'))$('#pCustom').value=_q.get('custom');
+    const _m=document.querySelector('input[name=pmode][value='+(_q.get('mode')||'bank')+']');if(_m)_m.checked=true;
+    if(_q.get('ref'))$('#pRef').value=_q.get('ref');
+    payCalc();
+  }
+}
+else{
+  $('#gate').classList.add('on');
+  initFirebase();
+  $('#aLogin').onclick=async()=>{
+    $('#aErr').textContent='';
+    try{await AUM.signInWithEmailAndPassword(auth,$('#aEmail').value.trim(),$('#aPass').value);}
+    catch(e){$('#aErr').textContent=e.code==='auth/invalid-credential'?'Wrong email or password.':e.message;}
+  };
+  $('#aOut').onclick=()=>AUM.signOut(auth);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='F2'){e.preventDefault();if($('#v-entry').classList.contains('on'))saveLead(false);}
+  if(e.key==='F3'){e.preventDefault();if($('#v-entry').classList.contains('on'))saveLead(true);}
+  if(e.key==='Escape'){if($('#v-entry').classList.contains('on')){clearForm();showView('leads');}}
+});
+</script>
+</body>
+</html>
