@@ -14,7 +14,7 @@
     ["GST Software", "/gst-software/"],
     ["Free GST tools", "/gst-tools.html"],
     ["HSN code finder", "https://hsn.udecs.store"],
-    ["New Employee registration", "/preview/employee-registration.html"],
+    ["New Employee registration", "/employee-registration.html"],
     ["Customer login", "/panel.html"],
     ["My documents", "/my-documents.html"],
     ["Management portal", "/dashboard.html"],
