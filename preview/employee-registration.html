@@ -255,13 +255,11 @@ document.getElementById('payBtn').addEventListener('click',async function(){
     const r=await fetch(API+'/reg/submit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
     const j=await r.json();
     if(!r.ok||!j.regId)throw new Error(j.error||'submit failed');
-    const p=await fetch(API+'/reg/pay',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({regId:j.regId})});
+    const p=await fetch(API+'/reg/link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({regId:j.regId})});
     const pj=await p.json();
-    if(!p.ok||!pj.paymentSessionId)throw new Error(pj.error||'payment failed');
+    if(!p.ok||!pj.url)throw new Error(pj.error||'payment failed');
     localStorage.setItem('unick-reg',j.regId);
-    const cf=await import('https://sdk.cashfree.com/js/v3/cashfree.js');
-    const cashfree=(cf.default||cf)();
-    await cashfree.checkout({paymentSessionId:pj.paymentSessionId,redirectTarget:'_self'});
+    window.location.href=pj.url;
   }catch(e){ msg(e.message||'Could not start payment.',false); btn.disabled=false; btn.textContent='Pay Rs 2,999 & submit'; }
 });
 /* return from payment */
