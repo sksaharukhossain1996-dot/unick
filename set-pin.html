@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Set your 4-digit PIN - UNICK</title>
+<style>
+:root{--navy:#0f2240;--gold:#c9a227;--ink:#233043;--muted:#5b6676;--line:#dfe5ee;--bg:#eef1f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);font-size:14px}
+header{background:#fff}.hd{max-width:520px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px}.hd img{height:34px}
+.rule{height:3px;background:var(--gold)}
+main{max-width:520px;margin:22px auto;padding:0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+h1{font-size:18px;margin:0 0 4px;color:var(--navy)}
+.sub{font-size:13px;color:var(--muted);line-height:1.6}
+.pinbox{display:flex;gap:10px;justify-content:center;margin:18px 0 6px}
+.pinbox input{width:52px;height:58px;text-align:center;font-size:22px;font-weight:800;color:var(--navy);border:1.5px solid #d5dcec;border-radius:12px}
+.pinbox input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #c9a22722}
+button{width:100%;padding:13px;border:0;border-radius:11px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;margin-top:14px;cursor:pointer}
+button:disabled{opacity:.5}
+.msg{font-size:13px;margin-top:10px;min-height:18px}.err{color:#b91c1c}.ok{color:#12683a}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 4px}
+input.txt{width:100%;padding:11px 12px;border:1.5px solid #d5dcec;border-radius:10px;font-size:14px;font-family:inherit}
+footer{max-width:520px;margin:18px auto 30px;padding:12px 18px;background:var(--navy);color:#cbd5e6;font-size:12px;border-radius:12px}
+</style></head>
+<body>
+<header><div class="hd"><img src="lockup-navy.png" alt="UNICK"><div><b style="color:var(--navy)">UNICK DIGITAL SOLUTIONS</b><div class="sub" style="font-size:12px">Employee access</div></div></div><div class="rule"></div></header>
+<main>
+  <div class="card" id="step1">
+    <h1>Sign in to set your PIN</h1>
+    <div class="sub">Use the email your registration was confirmed on, with the password you set from the mail.</div>
+    <label>Email</label><input class="txt" id="em" type="email" autocomplete="username">
+    <label>Password</label><input class="txt" id="pw" type="password" autocomplete="current-password">
+    <button id="go">Continue</button>
+    <div class="msg err" id="m1"></div>
+  </div>
+  <div class="card" id="step2" style="display:none">
+    <h1>Set your 4-digit PIN</h1>
+    <div class="sub">This PIN unlocks the UDS Employee app on this device. It stays on the device - the office cannot see it. Choose 4 digits you will remember.</div>
+    <div class="pinbox" id="pin1"></div>
+    <div class="sub" style="text-align:center;margin-top:8px">Enter it again to confirm</div>
+    <div class="pinbox" id="pin2"></div>
+    <button id="save" disabled>Save PIN</button>
+    <div class="msg" id="m2"></div>
+  </div>
+  <div class="card" id="step3" style="display:none">
+    <h1>PIN saved</h1>
+    <div class="sub">Open the UDS Employee app on this device and enter your 4-digit PIN. If you forget it, sign in here again and set a new one.</div>
+    <button id="openApp">Open UDS Employee app</button>
+  </div>
+</main>
+<footer>UNICK DIGITAL SOLUTIONS &middot; the PIN stays on your device. Support: WhatsApp +91 98454 85437</footer>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
+const app = initializeApp({ apiKey:'AIzaSyANRNCASxjGE-IZSLdCws_6W4VpjemO1aI', authDomain:'udecs-store.firebaseapp.com', projectId:'udecs-store', appId:'1:859203239571:web:e541cc2e68f880efa41766' }, 'unick-setpin');
+const auth = getAuth(app);
+const $ = s => document.querySelector(s);
+const KEY = e => 'unick-pin:' + String(e||'').toLowerCase();
+function boxes(host, id){
+  host.innerHTML = '';
+  for(let i=0;i<4;i++){ const inp=document.createElement('input'); inp.maxLength=1; inp.inputMode='numeric'; inp.dataset.k=id; inp.dataset.i=i;
+    inp.addEventListener('input',()=>{ inp.value=inp.value.replace(/\D/g,''); if(inp.value && i<3) host.children[i+1].focus(); check(); });
+    inp.addEventListener('keydown',e=>{ if(e.key==='Backspace' && !inp.value && i>0) host.children[i-1].focus(); });
+    host.appendChild(inp);
+  }
+}
+function val(host){ return [...host.querySelectorAll('input')].map(i=>i.value).join(''); }
+function check(){ const a=val($('#pin1')), b=val($('#pin2')); $('#save').disabled = !(a.length===4 && a===b); $('#m2').textContent = (a.length===4 && b.length===4 && a!==b) ? 'The two PINs do not match.' : ''; }
+boxes($('#pin1'),'a'); boxes($('#pin2'),'b');
+let user = null;
+$('#go').onclick = async () => {
+  $('#m1').textContent='';
+  const em = $('#em').value.trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ $('#m1').textContent='Enter your email.'; return; }
+  try{ await signInWithEmailAndPassword(auth, em, $('#pw').value); }
+  catch(e){ $('#m1').textContent = 'Sign-in failed: ' + (e.message||'check your password'); }
+};
+$('#save').onclick = () => {
+  const pin = val($('#pin1'));
+  if(!user || pin.length!==4) return;
+  try{ localStorage.setItem(KEY(user.email), pin); localStorage.setItem('unick-pin-email', user.email); }catch(e){}
+  $('#step2').style.display='none'; $('#step3').style.display='block';
+};
+$('#openApp').onclick = () => location.href='/uds-employee.html';
+onAuthStateChanged(auth, u => {
+  user = u;
+  if(u){ $('#step1').style.display='none'; $('#step2').style.display='block'; }
+  else { $('#step1').style.display='block'; $('#step2').style.display='none'; $('#step3').style.display='none'; }
+});
+</script>
+</body></html>

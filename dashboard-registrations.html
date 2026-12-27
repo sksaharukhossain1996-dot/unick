@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Employee Registrations - UNICK Dashboard</title>
+<style>
+:root{--navy:#0f2240;--gold:#c9a227;--ink:#233043;--muted:#5b6676;--line:#dfe5ee;--bg:#eef1f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);font-size:14px}
+header{background:#fff;border-bottom:1px solid #eceff4}
+.hd{max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.hd img{height:38px}
+.rule{height:3px;background:var(--gold)}
+h1{font-size:18px;margin:0;color:var(--navy)}
+.sub{font-size:12px;color:var(--muted)}
+main{max-width:1100px;margin:18px auto;padding:0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+input{width:100%;padding:11px 12px;border:1.5px solid #d5dcec;border-radius:10px;font-size:14px;font-family:inherit}
+button{padding:11px 18px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin-top:14px}
+button.ghost{background:#fff;color:var(--navy);border:1.5px solid #d5dcec}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding:8px 6px}
+td{border-bottom:1px solid #f0f3f8;padding:9px 6px;vertical-align:top}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.ok{background:#e8f7ee;color:#12683a}.warn{background:#fff4e5;color:#8a4b00}
+.msg{font-size:13px;margin-top:10px}
+.err{color:#b91c1c}
+footer{max-width:1100px;margin:24px auto;padding:14px 18px;background:var(--navy);color:#cbd5e6;font-size:12px;border-radius:12px}
+</style></head>
+<body>
+<header><div class="hd"><img src="lockup-navy.png" alt="UNICK"><div><h1>Employee Registrations</h1><div class="sub">Paid employees from the registration flow - Employee ID, fee, joined date</div></div></div><div class="rule"></div></header>
+<main>
+  <div id="gate" class="card">
+    <b>Owner sign-in</b>
+    <div class="sub" style="margin-top:4px">This page shows employee records. Sign in with the owner account.</div>
+    <label>Email</label><input id="em" type="email" autocomplete="username" placeholder="owner email">
+    <label>Password</label><input id="pw" type="password" autocomplete="current-password">
+    <button id="go">Sign in</button>
+    <div id="gmsg" class="msg err"></div>
+  </div>
+  <div id="view" style="display:none">
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <input id="q" placeholder="Search name, email, Employee ID" style="max-width:320px">
+        <button class="ghost" id="out" style="margin:0 0 0 auto">Sign out</button>
+      </div>
+      <div id="count" class="sub" style="margin:12px 0 6px"></div>
+      <div style="overflow:auto"><table><thead><tr><th>Employee ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div id="vmsg" class="msg"></div>
+    </div>
+  </div>
+</main>
+<footer>UNICK DIGITAL SOLUTIONS &middot; Employee registration records &middot; only owner accounts can open this page</footer>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js';
+import { getFirestore, collection, getDocs } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js';
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js';
+const app = initializeApp({ apiKey:'AIzaSyANRNCASxjGE-IZSLdCws_6W4VpjemO1aI', authDomain:'udecs-store.firebaseapp.com', projectId:'udecs-store', appId:'1:859203239571:web:e541cc2e68f880efa41766' }, 'unick-regs');
+const db = getFirestore(app), auth = getAuth(app);
+const OWNERS = ['sksaharukhossain1996@gmail.com','ecommerceunickdigital@gmail.com'];
+const $ = s => document.querySelector(s);
+let rows = [];
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){
+  const q = ($('#q').value||'').toLowerCase().trim();
+  const list = rows.filter(r => !q || [r.employeeId,r.registrationId,r.name,r.email,r.phone].join(' ').toLowerCase().includes(q));
+  $('#count').textContent = list.length + ' employee record' + (list.length===1?'':'s');
+  $('#tb').innerHTML = list.map(r => '<tr><td>'+esc(r.employeeId||r.registrationId||'-')+'</td><td>'+esc(r.name||'-')+'</td><td>'+esc(r.phone||'-')+'</td><td>'+esc(r.email||'-')+'</td><td>'+esc(r.role||'-')+'</td><td><span class="pill '+(String(r.status).toLowerCase()==='approved'?'ok':'warn')+'">'+esc(r.status||'-')+'</span></td><td>'+esc(r.joinedAt||'-')+'</td></tr>').join('') || '<tr><td colspan="7" class="sub">No records yet.</td></tr>';
+}
+async function load(){
+  try{
+    const snap = await getDocs(collection(db,'unickStaff'));
+    rows = snap.docs.map(d => d.data()).filter(r => r.source === 'employee_registration' || r.registrationId);
+    rows.sort((a,b)=> String(b.joinedAtIso||'').localeCompare(String(a.joinedAtIso||'')));
+    $('#gate').style.display='none'; $('#view').style.display='block'; draw();
+  }catch(e){
+    $('#vmsg').textContent = 'Records could not be read: ' + (e && e.message ? e.message : 'permission denied');
+  }
+}
+$('#go').onclick = async () => {
+  $('#gmsg').textContent='';
+  const em = $('#em').value.trim().toLowerCase();
+  if(!OWNERS.includes(em)){ $('#gmsg').textContent='This account is not an owner account.'; return; }
+  try{ await signInWithEmailAndPassword(auth, em, $('#pw').value); }
+  catch(e){ $('#gmsg').textContent='Sign-in failed: ' + (e.message||'check the password'); }
+};
+$('#out').onclick = () => signOut(auth);
+$('#q').oninput = draw;
+onAuthStateChanged(auth, u => {
+  if(u && OWNERS.includes(String(u.email||'').toLowerCase())) load();
+  else { $('#gate').style.display='block'; $('#view').style.display='none'; }
+});
+</script>
+</body></html>
