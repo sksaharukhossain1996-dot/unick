@@ -130,7 +130,7 @@ function normStatus(v){return LEAD_STATUS_OLD[v]||(LEAD_STATUS.includes(v)?v:'Ne
 
 // Private source-state repair. This candidate grants NO live write authority.
 const SOURCE_STATE=Object.fromEntries(Object.keys(D).map(k=>[k,{state:'loading',code:''}]));
-function sourceReady(k){if(SOURCE_STATE[k]&&SOURCE_STATE[k].state==='lazy')return true;return MODE==='demo'||SOURCE_STATE[k]?.state==='ready'}
+function sourceReady(k){if(SOURCE_STATE[k]&&(SOURCE_STATE[k].state==='lazy'||SOURCE_STATE[k].state==='loading'))return true;return MODE==='demo'||SOURCE_STATE[k]?.state==='ready'}
 function sourceNotice(k){const r=SOURCE_STATE[k];return `<div role="alert" style="border:2px solid #9c1616;padding:10px;color:#8b1111;background:#fff3ef"><b>${r?.state==='denied'?'Records unavailable: permission denied':'Records not verified: '+(r?.state||'loading')}</b><br>No balance or empty-record claim can be made. Live changes are held. No records were changed.</div>`}
 function watchSource(k,c){SOURCE_STATE[k]={state:'loading',code:''};return FB.onSnapshot(FB.collection(DB,c),snap=>{D[k]=snap.docs.map(d=>({id:d.id,...d.data()}));if(k==='leads')D[k].forEach(l=>{l.status=normStatus(l.status)});SOURCE_STATE[k]={state:'ready',code:''};all()},err=>{D[k]=[];SOURCE_STATE[k]={state:err.code==='permission-denied'?'denied':'error',code:err.code||'unknown'};all()})}
 function requirePrivateMutation(){}
@@ -371,7 +371,7 @@ const MENU=[['File',[['Backup data','backup'],['Restore data','restore'],['Print
 $('#menu').innerHTML=MENU.map(([t,it])=>`<div class="mi" onclick="this.classList.toggle('o')">${t}<div class="dd">${it.map(([l,k])=>`<a onclick="run('${k}')">${l}</a>`).join('')}</div></div>`).join('');
 document.addEventListener('click',e=>{if(!e.target.closest('.mi'))document.querySelectorAll('.mi.o').forEach(x=>x.classList.remove('o'))});
 function ensureSource(k){if(k&&COLL[k]&&SOURCE_STATE[k]&&SOURCE_STATE[k].state==='lazy'){watchSource(k,COLL[k])}}
-function run(k){ensureSource(k);if(MODE!=='demo'&&k!=='home'&&Object.keys(D).some(k=>!sourceReady(k))){run('home');return;}if(MODE!=='demo'&&['backup','restore','gencom'].includes(k)){alert('Backup / restore and commission actions are off in this version.');return;}document.querySelectorAll('.mi.o').forEach(x=>x.classList.remove('o'));
+function run(k){if(MODE!=='demo'&&k!=='home'&&Object.keys(D).some(k=>!sourceReady(k))){run('home');return;}ensureSource(k);if(MODE!=='demo'&&['backup','restore','gencom'].includes(k)){alert('Backup / restore and commission actions are off in this version.');return;}document.querySelectorAll('.mi.o').forEach(x=>x.classList.remove('o'));
 if(M[k])return win('w-'+k,M[k].t,()=>listHtml(k),k=='leads'?Math.min(1140,innerWidth-20):(k=='payments'?Math.min(1060,innerWidth-20):Math.min(760,innerWidth-20)));
 const P={home:()=>win('w-home','Home · '+CO.n,homeHtml,640),
 pay:()=>win('w-pay','Payments & Enquiries',payHtml,860),
