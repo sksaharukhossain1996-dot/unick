@@ -3157,7 +3157,7 @@ $t.placeholder = T('placeholder');
 let db = null;
 function getDb(){ if (!db) { try { db = getFirestore(initializeApp({ apiKey: 'AIzaSyANRNCASxjGE-IZSLdCws_6W4VpjemO1aI', authDomain: 'udecs-store.firebaseapp.com', projectId: 'udecs-store', appId: '1:859203239571:web:e541cc2e68f880efa41766' }, 'unick-payel')); } catch(e){} } return db; }
 function esc(s){ const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
-function fmt(s){ return esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>'); }
+function fmt(s){ return esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#0b3d91;word-break:break-all;text-decoration:underline">$1</a>'); }
 function addMsg(text, who){ const d = document.createElement('div'); d.className = 'm ' + who; d.innerHTML = who === 'p' ? fmt(text) : esc(text); $m.appendChild(d); $m.scrollTop = $m.scrollHeight; return d; }
 function addChips(list){ const c = document.createElement('div'); c.className = 'chips'; list.forEach(x => { const b = document.createElement('button'); b.textContent = x.t; if (x.gold) b.className = 'gold'; b.onclick = () => { c.remove(); if (x.url) { window.open(x.url, '_blank'); } else { userSay(x.t, x.act); } }; c.appendChild(b); }); $m.appendChild(c); $m.scrollTop = $m.scrollHeight; }
 function typing(cb, ms){ const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>'; $m.appendChild(t); $m.scrollTop = $m.scrollHeight; setTimeout(() => { t.remove(); cb(); }, ms || (450 + Math.random() * 500)); }
@@ -3176,7 +3176,7 @@ function handleLead(text){
 }
 function payelSession(){ try { let s = localStorage.getItem('payel_sid'); if (!s) { s = 'web-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); localStorage.setItem('payel_sid', s); } return s; } catch (e) { return 'web-anon'; } }
 async function brain(text){
- if (PAYEL_API) { try { const r = await fetch(PAYEL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text, name: st.lead.name || '', session: payelSession() }) }); const d = await r.json(); if (d && d.reply) return payelSay(d.reply, HOME_CHIPS()); } catch (e) {} }
+ if (PAYEL_API) { try { const r = await fetch(PAYEL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text, name: st.lead.name || '', session: payelSession() }) }); const d = await r.json(); if (d && d.reply) { const ch = d.pay_url ? [{ t: 'Pay ' + (d.amount ? '\u20b9' + Number(d.amount).toLocaleString('en-IN') : '') + ' securely (PayU)', url: d.pay_url, gold: true }].concat(HOME_CHIPS()) : HOME_CHIPS(); return payelSay(d.reply, ch); } } catch (e) {} }
  const q = text.toLowerCase().trim();
  if (/^(hi+|hello+|hey+|namaste|namaskar|hola|good (morning|afternoon|evening))\b/.test(q)) return payelSay(T('greeting_back', { name: st.lead.name ? ' ' + st.lead.name : '' }), HOME_CHIPS());
  if (q.includes('hsn') || q.includes('sac code') || q.includes('hsn code')) return payelSay(T('hsn_reply'), [{ t: T('hsn_open_chip'), url: 'hsn.html' }, { t: T('hsn_rate_chip'), url: waUrl('Hi, mujhe ek HSN code ka GST rate jaanna hai: ') , gold: true }, { t: T('home_chip'), act: 'home' }]);
