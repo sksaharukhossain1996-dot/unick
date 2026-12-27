@@ -29,6 +29,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .f .hint{font-size:11px;color:#8b95a5;margin-top:4px}
 .up{border:1.5px dashed #c8d2e2;border-radius:11px;padding:12px;text-align:center;background:#fafcff;cursor:pointer}
 .up .ic{font-size:17px}
+.up .fn{display:block;font-size:11px;color:#067647;margin-top:3px;font-style:normal}
 .up b{display:block;font-size:12.5px;color:var(--navy);margin-top:3px}
 .up span{font-size:11px;color:#8b95a5}
 .edu{display:flex;gap:8px;align-items:flex-end;margin-bottom:8px;flex-wrap:wrap}
@@ -91,18 +92,18 @@ footer span{color:var(--gold2)}
       <div class="hd"><div class="n">1</div><h2>Personal details</h2></div>
       <div class="bd">
         <div class="row">
-          <div class="f"><label>Full name</label><input placeholder="As per Aadhaar"></div>
-          <div class="f"><label>Phone (WhatsApp)</label><input placeholder="+91 " inputmode="tel"></div>
+          <div class="f"><label>Full name</label><input id="rName" placeholder="As per Aadhaar"></div>
+          <div class="f"><label>Phone (WhatsApp)</label><input id="rPhone" placeholder="+91 " inputmode="tel"></div>
         </div>
         <div class="row">
-          <div class="f"><label>Email</label><input placeholder="you@gmail.com" inputmode="email"><div class="hint">App login and salary mail will go to this email.</div></div>
-          <div class="f"><label>City / area</label><input placeholder="Area, city"></div>
+          <div class="f"><label>Email</label><input id="rEmail" placeholder="you@gmail.com" inputmode="email"><div class="hint">App login and salary mail will go to this email.</div></div>
+          <div class="f"><label>City / area</label><input id="rCity" placeholder="Area, city"></div>
         </div>
         <div class="row">
           <div class="f"><label>Full address</label><textarea placeholder="House, street, area, city, state, PIN"></textarea></div>
         </div>
         <div class="row">
-          <div class="f"><label>Photo</label><div class="up"><div class="ic">&#128247;</div><b>Upload photo</b><span>JPG / PNG, max 5 MB</span></div></div>
+          <div class="f"><label>Photo</label><label class="up" data-kind="photo"><input type="file" hidden accept=".jpg,.jpeg,.png,.webp,.pdf"><div class="ic">&#128196;</div><b>Upload photo</b><span>JPG / PNG, max 5 MB</span><i class="fn"></i></label></div>
         </div>
       </div>
     </div>
@@ -124,12 +125,12 @@ footer span{color:var(--gold2)}
       <div class="hd"><div class="n">3</div><h2>Identity documents</h2></div>
       <div class="bd">
         <div class="row">
-          <div class="f"><label>Aadhaar number</label><input placeholder="XXXX XXXX XXXX" inputmode="numeric"><div class="up" style="margin-top:8px"><div class="ic">&#128196;</div><b>Aadhaar upload</b><span>Front + back, PDF / JPG</span></div></div>
-          <div class="f"><label>PAN number</label><input placeholder="ABCDE1234F"><div class="up" style="margin-top:8px"><div class="ic">&#128196;</div><b>PAN upload</b><span>PDF / JPG</span></div></div>
+          <div class="f"><label>Aadhaar number</label><input id="rAadhaar" placeholder="XXXX XXXX XXXX" inputmode="numeric"><label class="up" data-kind="aadhaar"><input type="file" hidden accept=".jpg,.jpeg,.png,.webp,.pdf"><div class="ic">&#128196;</div><b>Aadhaar upload</b><span>Front + back, PDF / JPG</span><i class="fn"></i></label></div>
+          <div class="f"><label>PAN number</label><input id="rPan" placeholder="ABCDE1234F"><label class="up" data-kind="pan"><input type="file" hidden accept=".jpg,.jpeg,.png,.webp,.pdf"><div class="ic">&#128196;</div><b>PAN upload</b><span>PDF / JPG</span><i class="fn"></i></label></div>
         </div>
         <div class="row">
-          <div class="f"><label>Voter ID number</label><input placeholder="EPIC number"><div class="up" style="margin-top:8px"><div class="ic">&#128196;</div><b>Voter ID upload</b><span>PDF / JPG</span></div></div>
-          <div class="f"><label>CV / resume</label><input placeholder="Optional note"><div class="up" style="margin-top:8px"><div class="ic">&#128188;</div><b>CV upload</b><span>PDF / DOC, max 5 MB</span></div></div>
+          <div class="f"><label>Voter ID number</label><input id="rVoter" placeholder="EPIC number"><label class="up" data-kind="voter"><input type="file" hidden accept=".jpg,.jpeg,.png,.webp,.pdf"><div class="ic">&#128196;</div><b>Voter ID upload</b><span>PDF / JPG</span><i class="fn"></i></label></div>
+          <div class="f"><label>CV / resume</label><input placeholder="Optional note"><label class="up" data-kind="cv"><input type="file" hidden accept=".jpg,.jpeg,.png,.webp,.pdf"><div class="ic">&#128196;</div><b>CV upload</b><span>PDF / DOC, max 5 MB</span><i class="fn"></i></label></div>
         </div>
         <div class="mini">These documents can be read only by the owner (UNICK). They are never exposed through a public link, and the file URL cannot be guessed.</div>
       </div>
@@ -139,12 +140,12 @@ footer span{color:var(--gold2)}
       <div class="hd"><div class="n">4</div><h2>Bank details (for salary)</h2></div>
       <div class="bd">
         <div class="row">
-          <div class="f"><label>Account holder name</label><input placeholder="Name on account"></div>
-          <div class="f"><label>Bank name</label><input placeholder="Axis Bank / SBI"></div>
+          <div class="f"><label>Account holder name</label><input id="rHolder" placeholder="Name on account"></div>
+          <div class="f"><label>Bank name</label><input id="rBankName" placeholder="Axis Bank / SBI"></div>
         </div>
         <div class="row">
-          <div class="f"><label>Account number</label><input placeholder="Account number" inputmode="numeric"></div>
-          <div class="f"><label>IFSC</label><input placeholder="UTIB0000000"></div>
+          <div class="f"><label>Account number</label><input id="rAc" placeholder="Account number" inputmode="numeric"></div>
+          <div class="f"><label>IFSC</label><input id="rIfsc" placeholder="UTIB0000000"></div>
         </div>
       </div>
     </div>
@@ -152,7 +153,7 @@ footer span{color:var(--gold2)}
     <div class="card" style="margin-top:16px">
       <div class="hd"><div class="n">5</div><h2>Terms</h2></div>
       <div class="bd">
-        <label class="terms"><input type="checkbox"><span>I confirm that the details I have given are true. I understand that the <b>Rs 2,999</b> is the one-time registration and Employee Auditor access fee - this is <b>non-refundable</b> and does not guarantee employment.</span></label>
+        <label class="terms"><input type="checkbox" id="rTerms"><span>I confirm that the details I have given are true. I understand that the <b>Rs 2,999</b> is the one-time registration and Employee Auditor access fee - this is <b>non-refundable</b> and does not guarantee employment.</span></label>
       </div>
     </div>
 
@@ -203,8 +204,8 @@ footer span{color:var(--gold2)}
         <li>Employee Auditor role</li>
         <li>Salary slips + attendance</li>
       </ul>
-      <button class="pay" type="button">Pay Rs 2,999 &amp; submit</button>
-      <div class="note">Preview: payment is not live. When live it will run through UDECS Pay (Cashfree/PayU) and be verified server-side - a client's "paid" claim is never trusted.</div>
+      <button class="pay" type="button" id="payBtn">Pay Rs 2,999 &amp; submit</button>
+      <div class="note" id="payNote">Payment runs on UDECS Pay (Cashfree) and is verified server-side - a client's "paid" claim is never trusted.</div>
     </div>
     <div class="sidecard">
       <b>Security</b><br>
@@ -220,4 +221,71 @@ footer span{color:var(--gold2)}
   <div><b>UNICK DIGITAL E-COMMERCE SOLUTIONS</b><br>Garpurusottampur, Pratappur, Bahirgram, Purba Medinipur, West Bengal 721152<br><span>Call +91 8065588424</span> &middot; <span>WhatsApp +91 9845485437</span> &middot; unickdigitalsolutions@gmail.com</div>
   <div style="text-align:right">GSTIN 19AODPH1519N1ZS<br><b>unick.udecs.store</b><br>Employee registration (preview)</div>
 </div></footer>
+
+<script>
+const API='https://unick-docs.sksaharukhossain1996.workers.dev';
+const docs={};
+document.querySelectorAll('.up[data-kind]').forEach(function(tile){
+  const inp=tile.querySelector('input[type=file]');
+  inp.addEventListener('change',async function(){
+    const f=inp.files[0]; if(!f)return;
+    const fn=tile.querySelector('.fn');
+    fn.textContent='Uploading…';
+    const fd=new FormData(); fd.append('kind',tile.dataset.kind); fd.append('file',f);
+    try{
+      const r=await fetch(API+'/reg/upload',{method:'POST',body:fd});
+      const j=await r.json();
+      if(!r.ok||!j.key)throw new Error(j.error||'upload failed');
+      docs[tile.dataset.kind]=j.key; fn.textContent='Uploaded';
+    }catch(e){ fn.textContent='Failed - try again'; delete docs[tile.dataset.kind]; }
+  });
+});
+function val(id){const el=document.getElementById(id);return el?el.value.trim():''}
+function msg(t,ok){const n=document.getElementById('payNote'); n.textContent=t; n.style.color=ok?'#067647':'#b42318'}
+document.getElementById('payBtn').addEventListener('click',async function(){
+  const btn=this;
+  const body={name:val('rName'),phone:val('rPhone'),email:val('rEmail'),city:val('rCity'),address:val('rAddr'),
+    aadhaarNo:val('rAadhaar'),panNo:val('rPan'),voterNo:val('rVoter'),
+    bank:{holder:val('rHolder'),name:val('rBankName'),ac:val('rAc'),ifsc:val('rIfsc')},
+    docs:docs,terms:document.getElementById('rTerms').checked};
+  if(!body.terms){msg('Please accept the terms.',false);return}
+  if(!Object.keys(docs).length){msg('Upload at least one document.',false);return}
+  btn.disabled=true; btn.textContent='Starting payment…';
+  try{
+    const r=await fetch(API+'/reg/submit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json();
+    if(!r.ok||!j.regId)throw new Error(j.error||'submit failed');
+    const p=await fetch(API+'/reg/pay',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({regId:j.regId})});
+    const pj=await p.json();
+    if(!p.ok||!pj.paymentSessionId)throw new Error(pj.error||'payment failed');
+    localStorage.setItem('unick-reg',j.regId);
+    const cf=await import('https://sdk.cashfree.com/js/v3/cashfree.js');
+    const cashfree=(cf.default||cf)();
+    await cashfree.checkout({paymentSessionId:pj.paymentSessionId,redirectTarget:'_self'});
+  }catch(e){ msg(e.message||'Could not start payment.',false); btn.disabled=false; btn.textContent='Pay Rs 2,999 & submit'; }
+});
+/* return from payment */
+(async function(){
+  const q=new URLSearchParams(location.search);
+  const reg=q.get('reg')||localStorage.getItem('unick-reg');
+  if(!reg)return;
+  const box=document.createElement('div');
+  box.style.cssText='position:fixed;inset:0;background:rgba(11,26,43,.75);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px';
+  box.innerHTML='<div style="background:#fff;border-radius:14px;max-width:420px;padding:22px;text-align:center;font-family:system-ui,Arial,sans-serif"><h3 style="margin:0 0 8px;color:#0f2240">Checking payment…</h3><p id="st" style="font-size:13px;color:#5b6676">Please wait, this takes a few seconds.</p></div>';
+  document.body.appendChild(box);
+  const st=box.querySelector('#st');
+  let paid=null;
+  for(let i=0;i<10;i++){
+    try{ const r=await fetch(API+'/reg/status?id='+encodeURIComponent(reg)); const j=await r.json();
+      if(j.status==='paid'){paid=j.registration;break}
+      if(j.status==='expired'){st.textContent='Payment expired. Please start again.';return}
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,3000));
+  }
+  if(paid){
+    localStorage.removeItem('unick-reg');
+    box.innerHTML='<div style="background:#fff;border-radius:14px;max-width:440px;padding:24px;font-family:system-ui,Arial,sans-serif"><h3 style="margin:0 0 6px;color:#0f2240">Registration confirmed</h3><p style="font-size:13px;color:#5b6676;margin:0 0 10px">Employee ID: <b>'+paid.id+'</b></p><p style="font-size:13px;color:#233043;line-height:1.7">The confirmation mail with the UDS Employee app link, the Windows download link and the set-password button has been sent to <b>'+paid.email+'</b>.</p><p style="font-size:12px;color:#5b6676">After setting the password, open the app and set your 4-digit PIN.</p></div>';
+  } else { st.textContent='Payment is not confirmed yet. If money was deducted, it will confirm shortly - the record stays pending.'; }
+})();
+</script>
 </body></html>
