@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 <title>Pay - UDECS Pay | UNICK DIGITAL SOLUTIONS</title>
 <style>
 :root{--navy:#0f2240;--gold:#c9a227;--gold2:#e2bd78;--ink:#233043;--muted:#5b6676;--line:#e3e7ee}
@@ -49,8 +50,8 @@ document.getElementById('payBtn').addEventListener('click',async function(){
     const j=await r.json();
     if(!r.ok||!j.paymentSessionId) throw new Error(j.error||'Could not start payment.');
     document.getElementById('amt').innerHTML='Rs '+Number(j.amount).toFixed(2);
-    const cf=await import('https://sdk.cashfree.com/js/v3/cashfree.js');
-    const cashfree=(cf.default||cf)();
+    if(typeof window.Cashfree!=='function') throw new Error('Payment SDK did not load. Check the internet connection and reload the page.');
+    const cashfree=window.Cashfree({mode:'production'});
     await cashfree.checkout({paymentSessionId:j.paymentSessionId,redirectTarget:'_self'});
   }catch(e){ msg(e.message||'Payment could not start. Try again.'); btn.disabled=false; btn.textContent='Pay now'; }
 });
