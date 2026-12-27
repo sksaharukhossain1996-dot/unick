@@ -75,7 +75,7 @@ footer span{color:var(--gold2)}
 }
 </style></head><body>
 
-<div class="pvbar">PREVIEW - Boss approval ke liye. Payment abhi live nahi hai, koi paisa nahi katega. <b>Rs 2,999</b> wala step sirf design hai.</div>
+<div class="pvbar">PREVIEW for approval. Payment is not live yet - no money will be charged. <b>Rs 2,999</b> step is design only.</div>
 
 <header>
   <div class="hin">
@@ -95,7 +95,7 @@ footer span{color:var(--gold2)}
           <div class="f"><label>Phone (WhatsApp)</label><input placeholder="+91 " inputmode="tel"></div>
         </div>
         <div class="row">
-          <div class="f"><label>Email</label><input placeholder="you@gmail.com" inputmode="email"><div class="hint">App login aur salary mail isi email par jayega.</div></div>
+          <div class="f"><label>Email</label><input placeholder="you@gmail.com" inputmode="email"><div class="hint">App login and salary mail will go to this email.</div></div>
           <div class="f"><label>City / area</label><input placeholder="Area, city"></div>
         </div>
         <div class="row">
@@ -131,12 +131,12 @@ footer span{color:var(--gold2)}
           <div class="f"><label>Voter ID number</label><input placeholder="EPIC number"><div class="up" style="margin-top:8px"><div class="ic">&#128196;</div><b>Voter ID upload</b><span>PDF / JPG</span></div></div>
           <div class="f"><label>CV / resume</label><input placeholder="Optional note"><div class="up" style="margin-top:8px"><div class="ic">&#128188;</div><b>CV upload</b><span>PDF / DOC, max 5 MB</span></div></div>
         </div>
-        <div class="mini">Ye documents sirf owner (UNICK) padh sakte hain. Public link se kabhi nahi khulte, aur file ka URL guess nahi ho sakta.</div>
+        <div class="mini">These documents can be read only by the owner (UNICK). They are never exposed through a public link, and the file URL cannot be guessed.</div>
       </div>
     </div>
 
     <div class="card" style="margin-top:16px">
-      <div class="hd"><div class="n">4</div><h2>Bank details (salary ke liye)</h2></div>
+      <div class="hd"><div class="n">4</div><h2>Bank details (for salary)</h2></div>
       <div class="bd">
         <div class="row">
           <div class="f"><label>Account holder name</label><input placeholder="Name on account"></div>
@@ -152,26 +152,26 @@ footer span{color:var(--gold2)}
     <div class="card" style="margin-top:16px">
       <div class="hd"><div class="n">5</div><h2>Terms</h2></div>
       <div class="bd">
-        <label class="terms"><input type="checkbox"><span>Main confirm karta hoon ki di gayi details sach hain. Main samajhta hoon ki <b>Rs 2,999</b> one-time registration aur Employee Auditor access fee hai - ye <b>non-refundable</b> hai aur naukri ki guarantee nahi deta.</span></label>
+        <label class="terms"><input type="checkbox"><span>I confirm that the details I have given are true. I understand that the <b>Rs 2,999</b> is the one-time registration and Employee Auditor access fee - this is <b>non-refundable</b> and does not guarantee employment.</span></label>
       </div>
     </div>
 
     <div class="steps">
-      <h3>Payment ke baad kya hoga</h3>
+      <h3>What happens after payment</h3>
       <ol>
-        <li>Email par mail: UDS Employee app link + Windows .exe download link</li>
-        <li>Usi mail me password set karne ka link (employee apna password banata hai)</li>
-        <li>App / software me login, phir 4-digit PIN set (PIN permanent - device par save)</li>
-        <li>Owner dashboard me record: naam, contact, documents, payment status, PIN set ya nahi</li>
+        <li>Email with the UDS Employee app link and the Windows .exe download link</li>
+        <li>The same mail carries a password setup link (the employee sets their own password)</li>
+        <li>Login to the app or software, then set a 4-digit PIN (permanent, saved on the device)</li>
+        <li>Owner dashboard record: name, contact, documents, payment status, whether the PIN is set</li>
       </ol>
     </div>
 
     <div class="after">
       <div class="aftercard">
-        <h4>Mail jo employee ko jayega (English)</h4>
+        <h4>Mail sent to the employee (English)</h4>
         <div class="mini">
           <b>Subject:</b> Employee registration confirmed - UDS Employee access<br><br>
-          Namaste,<br><br>
+          Hello,<br><br>
           Your employee registration is confirmed. Employee ID: <b>UNS-XXXX</b><br><br>
           UDS Employee app: <b>unick.udecs.store/uds-employee.html</b><br>
           Windows software (.exe): <b>download link</b><br><br>
@@ -180,13 +180,13 @@ footer span{color:var(--gold2)}
         </div>
       </div>
       <div class="aftercard">
-        <h4>Password set (Firebase link)</h4>
-        <p>Employee apna password khud banata hai - hum password kabhi store nahi karte.</p>
-        <div class="mini">unick.udecs.store par link khulta hai: "Choose a password (min 8)" + "Repeat password" -> Save.</div>
+        <h4>Password setup (Firebase link)</h4>
+        <p>The employee sets their own password - we never store it.</p>
+        <div class="mini">The link opens on unick.udecs.store: "Choose a password (min 8)" + "Repeat password" -> Save.</div>
       </div>
       <div class="aftercard">
         <h4>4-digit PIN (ek baar set, permanent)</h4>
-        <p>Login ke baad app PIN maangta hai. PIN device par save hota hai, expire nahi hota (UDECS Pay jaisa).</p>
+        <p>After login the app asks for a PIN. The PIN is saved on the device and does not expire (same as UDECS Pay).</p>
         <div class="pinbox"><i>&bull;</i><i>&bull;</i><i>&bull;</i><i>&bull;</i></div>
       </div>
     </div>
@@ -204,14 +204,14 @@ footer span{color:var(--gold2)}
         <li>Salary slips + attendance</li>
       </ul>
       <button class="pay" type="button">Pay Rs 2,999 &amp; submit</button>
-      <div class="note">Preview: payment live nahi hai. Live hone par UDECS Pay (Cashfree/PayU) se hoga aur server-side verify hoga - client ke "paid" par bharosa nahi.</div>
+      <div class="note">Preview: payment is not live. When live it will run through UDECS Pay (Cashfree/PayU) and be verified server-side - a client's "paid" claim is never trusted.</div>
     </div>
     <div class="sidecard">
       <b>Security</b><br>
-      Aadhaar / PAN / Voter ID / CV sirf owner padh sakta hai (Firestore rules owner-only). Form par Turnstile + rate limit lagega (keys aane par).
+      Aadhaar / PAN / Voter ID / CV can be read only by the owner (Firestore rules are owner-only). The form will use Turnstile and rate limiting once the keys are in place.
     </div>
     <div class="sidecard">
-      <b>Bina payment ke registration complete nahi hoti.</b> Payment verify hone ke baad hi record dashboard me "Paid" dikhta hai aur mail jata hai.
+      <b>Registration is not complete without payment. Only after the payment is verified does the record show as Paid in the dashboard and the mail go out.</b> Only after the payment is verified does the record show as Paid in the dashboard and the mail go out.
     </div>
   </aside>
 </div>

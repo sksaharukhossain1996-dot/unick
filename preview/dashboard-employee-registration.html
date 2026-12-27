@@ -50,7 +50,7 @@ footer .in{max-width:1120px;margin:0 auto;display:flex;justify-content:space-bet
 footer b{color:#fff}footer span{color:var(--gold2)}
 @media (max-width:860px){.body{grid-template-columns:1fr}.side{display:none}}
 </style></head><body>
-<div class="pvbar">PREVIEW - dashboard ka naya "Employee Registration" tab. Data dummy hai. <b>Boss approval</b> ke liye.</div>
+<div class="pvbar">PREVIEW - the new Employee Registration tab in the dashboard. Data is dummy. <b>Boss approval</b> </div>
 
 <div class="win">
   <div class="tb"><img src="../lockup-navy.png" alt="UNICK"> UNICK - Management Dashboard<span class="x"><i></i><i></i><i></i></span></div>
@@ -94,14 +94,14 @@ footer b{color:#fff}footer span{color:var(--gold2)}
         <div class="h">Rahul Sharma &middot; UNS-014 <span class="badge ok" style="margin-left:auto">Payment verified</span></div>
         <div class="c">
           <div class="kv"><b>Contact</b>98300 11111<br>rahul@example.com</div>
-          <div class="kv"><b>Documents (owner only)</b><span class="doc">Aadhaar</span><span class="doc">PAN</span><span class="doc">Voter ID</span><span class="doc">CV</span><br><span style="color:#8b95a5;font-size:11px">click = private view, link share nahi hota</span></div>
+          <div class="kv"><b>Documents (owner only)</b><span class="doc">Aadhaar</span><span class="doc">PAN</span><span class="doc">Voter ID</span><span class="doc">CV</span><br><span style="color:#8b95a5;font-size:11px">click = private view, the link is not shareable</span></div>
           <div class="kv"><b>Bank</b>Axis Bank<br>A/C XXXX4471 &middot; UTIB0000194</div>
           <div class="kv"><b>Payment</b>&#8377; 2,999 &middot; UDECS Pay<br>Order PAID-XXXX &middot; 26/12/2026</div>
-          <div class="kv"><b>PIN</b>Set on device &middot; permanent<br><span style="color:#8b95a5;font-size:11px">reset sirf owner kar sakta hai</span></div>
+          <div class="kv"><b>PIN</b>Set on device &middot; permanent<br><span style="color:#8b95a5;font-size:11px">only the owner can reset it</span></div>
           <div class="kv"><b>Actions</b><button class="b" style="margin-top:3px">Reset PIN</button> <button class="b alt" style="margin-top:3px">Resend mail</button></div>
         </div>
       </div>
-      <div class="note">Documents sirf owner dekh sakta hai - Firestore rules owner-only, files private (URL guess nahi ho sakta). Payment status sirf server-side verify se "Paid" hota hai, client ke claim se nahi.</div>
+      <div class="note">Documents can be seen only by the owner - Firestore rules are owner-only and the files are private (the URL cannot be guessed). Payment status becomes Paid only through server-side verification, never from a client claim.</div>
     </div>
   </div>
 </div>
