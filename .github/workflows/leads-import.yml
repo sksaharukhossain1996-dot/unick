@@ -1,0 +1,20 @@
+name: Apply leads import to dashboard
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch dashboard.html
+        run: python3 apply_leads_import.py
+      - name: Commit the change
+        run: |
+          git config user.name "UNICK deploy"
+          git config user.email "unickdigitalsolutions@gmail.com"
+          git add dashboard.html
+          if git diff --cached --quiet; then echo "nothing to change"; exit 0; fi
+          git commit -m "Leads: client list import button (clientLeadChunks; enquiries untouched)"
+          git push
