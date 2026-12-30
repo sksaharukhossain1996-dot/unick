@@ -253,7 +253,7 @@ function clImportReview(parsed,fname){if(MODE!=='demo'&&clState!=='ready'){alert
  if(countries.length>1){alert('Nothing imported: one country per file please. This file has '+countries.join(', ')+'.');return}
  const d=CLIMP.dedupe(v.rows,CL);
  if(!d.fresh.length){alert('Nothing imported: all '+v.rows.length+' rows are already in the client lists.');return}
- const chunkId=CLIMP.nextChunkId(clDocs,countries[0]),seq=CLIMP.nextSeq(clDocs);
+ const chunkId=CLIMP.nextChunkId(clDocs,countries[0]),seq=CLIMP.nextSeq(clDocs,countries[0]);
  const msg='Import into the '+countries[0]+' client list\n\nFile: '+(fname||'')+'\nRows in file: '+v.rows.length+'\nAlready in the list (skipped): '+d.dupes.length+'\nTo be added: '+d.fresh.length+'\nNew chunk: '+chunkId+' (seq '+seq+')\n\nFirst rows:\n'+d.fresh.slice(0,5).map(r=>'- '+r[1]+(r[3]?' ('+r[3]+')':'')).join('\n')+(d.fresh.length>5?'\n...':'')+'\n\nWrite now?';
  if(!confirm(msg))return;
  clImportCommit(d.fresh,chunkId,seq)}
