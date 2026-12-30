@@ -1,11 +1,14 @@
-import io, sys, pathlib
+import sys, pathlib
 
 p = pathlib.Path('dashboard.html')
 src = p.read_text(encoding='utf-8')
-orig_len = len(src)
+orig = len(src)
 
-def rep(old, new, label):
+def rep(old, new, marker, label):
     global src
+    if marker in src:
+        print('already', label)
+        return
     n = src.count(old)
     if n != 1:
         print('FAILED', label, 'matches =', n)
@@ -13,25 +16,22 @@ def rep(old, new, label):
     src = src.replace(old, new)
     print('ok', label)
 
-rep(
-    '<script src="1-owner-fees.js?v=1db9e10"></script>',
+rep('<script src="1-owner-fees.js?v=1db9e10"></script>',
     '<script src="dashboard-import.js?v=1"></script><script src="1-owner-fees.js?v=1db9e10"></script>',
-    'script tag')
+    'dashboard-import.js?v=1', 'script tag')
 
-rep(
-    "let clLog=[],LG={},clSel='',clView='list',clS='',clSaving=false,clState='loading',CL=[],clSrc='all',clQ='',clC='',clW='',clE='',clPage=0;",
+rep("let clLog=[],LG={},clSel='',clView='list',clS='',clSaving=false,clState='loading',CL=[],clSrc='all',clQ='',clC='',clW='',clE='',clPage=0;",
     "let clLog=[],LG={},clSel='',clView='list',clS='',clSaving=false,clState='loading',CL=[],clSrc='all',clQ='',clC='',clW='',clE='',clPage=0,clDocs=[],clImpBusy=false;",
-    'state vars')
+    'clDocs=[],clImpBusy=false', 'state vars')
 
-rep(
-    "const out=[];snap.docs.sort((a,b)=>a.id>b.id?1:-1).forEach(d=>{try{out.push(...JSON.parse(d.data().data))}catch(e){}});CL=out;clIndex();clState='ready';paint(document.getElementById('w-leads'))",
+rep("const out=[];snap.docs.sort((a,b)=>a.id>b.id?1:-1).forEach(d=>{try{out.push(...JSON.parse(d.data().data))}catch(e){}});CL=out;clIndex();clState='ready';paint(document.getElementById('w-leads'))",
     "const out=[];clDocs=[];snap.docs.sort((a,b)=>a.id>b.id?1:-1).forEach(d=>{let rr=[];try{rr=JSON.parse(d.data().data)}catch(e){};out.push(...rr);clDocs.push({id:d.id,seq:d.data().seq,country:(rr[0]||[])[0]||d.data().country||''})});CL=out;clIndex();clState='ready';paint(document.getElementById('w-leads'))",
-    'chunk metadata')
+    'clDocs.push({id:d.id', 'chunk metadata')
 
 rep(
     r"""${CLST.map(c=>`<option ${clS==c?'selected':''}>${c}</option>`).join('')}</select></div>`;""",
     r"""${CLST.map(c=>`<option ${clS==c?'selected':''}>${c}</option>`).join('')}</select><button type="button" onclick="clImportPick()" title="Add businesses to a country list from a JSON or CSV file">Import client list</button><input type="file" id="cl-file" accept=".json,.csv,text/csv,application/json" style="display:none" onchange="clImportRead(this)"></div>`;""",
-    'filter bar button')
+    'Import client list</button>', 'filter bar button')
 
 anchor = "function clPick(k){clSel=k;clView='list';paint(document.getElementById('w-leads'))}"
 funcs = r"""// ---------- client list import: adds rows to clientLeadChunks only; website enquiries are never touched ----------
@@ -57,7 +57,9 @@ async function clImportCommit(rows,chunkId,seq){if(clImpBusy)return;clImpBusy=tr
  try{await FB.setDoc(FB.doc(DB,'clientLeadChunks',chunkId),payload);clImpBusy=false;alert('Imported '+rows.length+' rows into the '+country+' client list as '+chunkId+'.')}
  catch(e){clImpBusy=false;alert('Import failed: '+((e&&(e.code||e.message))||e)+'\nNothing was written.')}}
 """
-rep(anchor, funcs + anchor, 'import functions')
+rep(anchor, funcs + anchor, 'function clImportPick()', 'import functions')
+
+rep("seq=CLIMP.nextSeq(clDocs);", "seq=CLIMP.nextSeq(clDocs,countries[0]);", 'CLIMP.nextSeq(clDocs,countries[0])', 'seq per country')
 
 p.write_text(src, encoding='utf-8')
-print('length', orig_len, '->', len(src))
+print('length', orig, '->', len(src))
