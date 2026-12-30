@@ -16,9 +16,13 @@ def rep(old, new, marker, label):
     src = src.replace(old, new)
     print('ok', label)
 
+rep('<script src="dashboard-import.js?v=1"></script>',
+    '<script src="dashboard-import.js?v=2"></script>',
+    'dashboard-import.js?v=2', 'script version bump')
+
 rep('<script src="1-owner-fees.js?v=1db9e10"></script>',
-    '<script src="dashboard-import.js?v=1"></script><script src="1-owner-fees.js?v=1db9e10"></script>',
-    'dashboard-import.js?v=1', 'script tag')
+    '<script src="dashboard-import.js?v=2"></script><script src="1-owner-fees.js?v=1db9e10"></script>',
+    'dashboard-import.js?v=2', 'script tag')
 
 rep("let clLog=[],LG={},clSel='',clView='list',clS='',clSaving=false,clState='loading',CL=[],clSrc='all',clQ='',clC='',clW='',clE='',clPage=0;",
     "let clLog=[],LG={},clSel='',clView='list',clS='',clSaving=false,clState='loading',CL=[],clSrc='all',clQ='',clC='',clW='',clE='',clPage=0,clDocs=[],clImpBusy=false;",
