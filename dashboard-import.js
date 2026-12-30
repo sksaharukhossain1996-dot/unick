@@ -147,9 +147,10 @@
     return prefix + '-' + String(max + 1).padStart(2, '0');
   }
 
-  function nextSeq(docs) {
+  function nextSeq(docs, country) {
     var max = -1;
     (docs || []).forEach(function (d) {
+      if (country && normName(d && d.country) !== normName(country)) return;
       var n = Number(d && d.seq);
       if (isFinite(n) && n > max) max = n;
     });
