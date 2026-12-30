@@ -65,5 +65,43 @@ rep(anchor, funcs + anchor, 'function clImportPick()', 'import functions')
 
 rep("seq=CLIMP.nextSeq(clDocs);", "seq=CLIMP.nextSeq(clDocs,countries[0]);", 'CLIMP.nextSeq(clDocs,countries[0])', 'seq per country')
 
+
+PIN_OLD = """function pinUnlock(){
+  const o=q('#pinlayer');if(o)o.remove();
+  document.body.classList.remove('loginopen');
+  run('home');
+}"""
+
+PIN_NEW = """function pinUnlock(){
+  const o=q('#pinlayer');if(o)o.remove();
+  document.body.classList.remove('loginopen');
+  var hasUser=false;try{hasUser=!!(AUTH&&AUTH.currentUser)}catch(e){hasUser=false}
+  if(!hasUser){
+    try{localStorage.removeItem('unick-pin')}catch(e){}
+    document.body.classList.add('loginopen');
+    loginWin();
+    var w=q('#w-login');
+    if(w&&!w.querySelector('#login-note')){
+      var n=document.createElement('div');
+      n.id='login-note';
+      n.textContent='Session expired - sign in once with your password.';
+      n.style.cssText='margin:4px 0 0;font-size:12px;color:#8b1111;line-height:1.35';
+      var box=w.querySelector('.fl');
+      if(box)box.prepend(n);else w.appendChild(n);
+    }
+    return;
+  }
+  run('home');
+}"""
+
+if 'login-note' in src:
+    print('already pin guard')
+else:
+    if src.count(PIN_OLD) != 1:
+        print('FAILED pinUnlock matches =', src.count(PIN_OLD))
+        sys.exit(1)
+    src = src.replace(PIN_OLD, PIN_NEW)
+    print('ok pin unlock guard')
+
 p.write_text(src, encoding='utf-8')
 print('length', orig, '->', len(src))
